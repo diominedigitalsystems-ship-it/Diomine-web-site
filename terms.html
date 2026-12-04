@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use | Diomine Digital Systems</title>
+    <link rel="icon" type="image/x-icon" href="Diomine-26-4.ico">
+    <meta name="description" content="Terms of Use and Disclaimer for Diomine Digital Systems website and software products.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/terms.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --ink: #15100c;
+            --bedrock: #211710;
+            --hairline: #3a2c1c;
+            --quartz: #f3ecdf;
+            --quartz-dim: #c2b8a4;
+            --ochre: #d9802c;
+            --ochre-soft: #8c5420;
+            --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--ink);
+            color: var(--quartz);
+            margin: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--ochre); }
+        .lang-fr, [data-lang="en"] .lang-fr { display: none; }
+        [data-lang="fr"] .lang-en { display: none; }
+
+        /* ---------- NAV ---------- */
+        .nav-shell {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(21, 16, 12, 0.86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        nav.primary {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px var(--edge); max-width: 1180px; margin: 0 auto; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--quartz); }
+        .brand img { width: 30px; height: 30px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+        .brand-main { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-style: italic; }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a {
+            text-decoration: none; color: var(--quartz-dim); font-size: 0.84rem;
+            font-weight: 500; letter-spacing: 0.01em; transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--quartz); }
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .lang-toggle {
+            background: transparent; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+            padding: 6px 12px; border-radius: 30px; cursor: pointer;
+        }
+        .nav-burger {
+            display: none; background: transparent; border: 1px solid var(--hairline);
+            color: var(--quartz); font-size: 1.3rem; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- CONTENT ---------- */
+        .wrap { max-width: 800px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--edge); }
+        .eyebrow {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre);
+        }
+        h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 600; margin: 12px 0 20px; line-height: 1.15; }
+        h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--gold-vein); margin: 36px 0 14px; }
+        p, li { color: var(--quartz-dim); text-align: justify; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .updated { font-family: var(--font-mono); font-size: 0.78rem; color: var(--quartz-dim); margin-bottom: 28px; }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--hairline);
+            padding: 30px var(--edge); text-align: center;
+            font-size: 0.85rem; color: var(--quartz-dim);
+        }
+        footer a { color: var(--quartz-dim); text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: var(--ochre); }
+
+        /* ---------- COOKIE CONSENT ---------- */
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 18px var(--edge);
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.85rem; color: var(--quartz-dim); max-width: 60ch; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: #1a1206; border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim);
+            border: 1px solid var(--hairline); padding: 9px 20px;
+            font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--bedrock);
+                border-bottom: 1px solid var(--hairline); padding: 16px var(--edge); gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="Diomine-26-4.ico" alt="Diomine Digital Systems">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a></li>
+                <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="index.html#training" class="lang-en">Training</a><a href="index.html#training" class="lang-fr">Formation</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <button class="nav-burger" id="burgerBtn" aria-label="Open menu">&#9776;</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="wrap">
+        <p class="eyebrow lang-en">Legal</p>
+        <p class="eyebrow lang-fr">Mentions legales</p>
+
+        <h1 class="lang-en">Terms of Use &amp; Disclaimer</h1>
+        <h1 class="lang-fr">Conditions d'Utilisation &amp; Avertissement</h1>
+
+        <p class="updated lang-en">Last updated: December 2026</p>
+        <p class="updated lang-fr">Derniere mise a jour : decembre 2026</p>
+
+        <!-- EN -->
+        <div class="lang-en">
+            <p>Welcome to the Diomine Digital Systems website (<strong>www.diominedigitalsystems.com</strong>). By accessing or using this website and our software products, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, please do not use this website.</p>
+
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing this website, downloading our software, enrolling in our training courses, or using any of our services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use, as well as our <a href="privacy.html">Privacy Policy</a>. We reserve the right to modify these terms at any time, and any changes will be effective immediately upon posting on this page.</p>
+
+            <h2>2. Website Content</h2>
+            <p>All content on this website — including text, images, graphics, software descriptions, training course descriptions, videos, and other materials — is the property of Diomine Digital Systems Sarl and is protected by applicable intellectual property laws. You may view, download for personal use, and print pages from this website, provided that you do not modify the content and do not use it for commercial purposes without our prior written consent.</p>
+
+            <h2>3. Software License</h2>
+            <p>Diomine 26.4 and other software products distributed through this website are provided free of charge for personal and commercial use. The software is provided "as is" without warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. You may not reverse engineer, decompile, disassemble, or create derivative works from the software without our express written permission.</p>
+
+            <h2>4. User Responsibilities</h2>
+            <p>When using our website and services, you agree to:</p>
+            <ul>
+                <li>Provide accurate information when registering for training courses or contacting us.</li>
+                <li>Use our software and services in compliance with all applicable laws and regulations.</li>
+                <li>Not attempt to interfere with the proper functioning of this website or our services.</li>
+                <li>Not use automated tools to scrape, download, or otherwise copy the content of this website.</li>
+                <li>Not misrepresent your identity or affiliation when communicating with us.</li>
+            </ul>
+
+            <h2>5. Training Courses</h2>
+            <p>Our training courses are subject to availability. Course fees, schedules, and content are described on our website and may be updated at any time. Training materials provided during courses are for the personal use of enrolled participants and may not be reproduced, distributed, or shared without our prior written consent. Certificates of completion are issued based on successful participation in the course as determined by our trainers.</p>
+
+            <h2>6. Consulting Services</h2>
+            <p>Consulting engagements are governed by separate agreements between Diomine Digital Systems Sarl and the client. Geological consulting services are provided based on our professional judgment and the information available to us. While we strive for accuracy and completeness, geological interpretation inherently involves uncertainty, and we do not guarantee specific outcomes from our consulting work.</p>
+
+            <h2>7. Donations &amp; Payments</h2>
+            <p>Donations made through CinetPay, Ko-fi, or mobile money operators are voluntary and non-refundable. These contributions support the continued development of our free software and training programs. Payment processing is handled by third-party services (CinetPay, Ko-fi), and their respective terms and privacy policies apply to those transactions.</p>
+
+            <h2>8. Third-Party Links</h2>
+            <p>This website contains links to third-party websites and services, including GitHub, YouTube, Facebook, CinetPay, Ko-fi, and Google services. These links are provided for your convenience and information. We have no control over the content, privacy policies, or practices of these third-party sites and accept no responsibility for them. Your use of third-party websites is at your own risk.</p>
+
+            <h2>9. Disclaimer of Warranties</h2>
+            <p>This website and all content, software, and services provided through it are offered on an "as is" and "as available" basis. Diomine Digital Systems Sarl makes no representations or warranties of any kind, express or implied, regarding the accuracy, reliability, completeness, or suitability of the information and materials found on this website. Your use of any information or materials on this website is entirely at your own risk, and we shall not be liable for any loss or damage arising from such use.</p>
+
+            <h2>10. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by applicable law, Diomine Digital Systems Sarl, its founder, employees, and agents shall not be liable for any direct, indirect, incidental, special, consequential, or exemplary damages arising out of or in connection with your use of this website, our software, or our services, including but not limited to damages for loss of data, profits, or business opportunities.</p>
+
+            <h2>11. Governing Law</h2>
+            <p>These Terms of Use are governed by and construed in accordance with the laws of Cote d'Ivoire. Any disputes arising from or in connection with these terms shall be subject to the exclusive jurisdiction of the courts of Yamoussoukro, Cote d'Ivoire.</p>
+
+            <h2>12. Contact</h2>
+            <p>If you have any questions about these Terms of Use, please contact us:</p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:diominedigitalsystems@gmail.com">diominedigitalsystems@gmail.com</a></li>
+                <li><strong>WhatsApp:</strong> <a href="https://wa.me/2250545323078">+225 0545 323 078</a></li>
+                <li><strong>Website:</strong> <a href="https://www.diominedigitalsystems.com">www.diominedigitalsystems.com</a></li>
+            </ul>
+        </div>
+
+        <!-- FR -->
+        <div class="lang-fr">
+            <p>Bienvenue sur le site web de Diomine Digital Systems (<strong>www.diominedigitalsystems.com</strong>). En accedant ou en utilisant ce site web et nos logiciels, vous acceptez d'etre lie par ces Conditions d'Utilisation. Si vous n'acceptez pas une partie quelconque de ces conditions, veuillez ne pas utiliser ce site.</p>
+
+            <h2>1. Acceptation des conditions</h2>
+            <p>En accedant a ce site, en telechargeant nos logiciels, en vous inscrivant a nos formations ou en utilisant l'un de nos services, vous reconnaissez avoir lu, compris et accepte d'etre lie par ces Conditions d'Utilisation, ainsi que par notre <a href="privacy.html">Politique de Confidentialite</a>. Nous nous reservons le droit de modifier ces conditions a tout moment, et toute modification sera effective des sa publication sur cette page.</p>
+
+            <h2>2. Contenu du site</h2>
+            <p>Tout le contenu de ce site — y compris les textes, images, graphiques, descriptions de logiciels, descriptions de formations, videos et autres materiaux — est la propriete de Diomine Digital Systems Sarl et est protege par les lois applicables sur la propriete intellectuelle. Vous pouvez consulter, telecharger pour usage personnel et imprimer des pages de ce site, a condition de ne pas modifier le contenu et de ne pas l'utiliser a des fins commerciales sans notre consentement ecrit prealable.</p>
+
+            <h2>3. Licence logicielle</h2>
+            <p>Diomine 26.4 et les autres logiciels distribues via ce site sont fournis gratuitement pour un usage personnel et commercial. Les logiciels sont fournis &laquo; en l'etat &raquo; sans garantie d'aucune sorte, expresse ou implicite, y compris mais sans s'y limiter les garanties implicites de qualite marchande, d'adequation a un usage particulier et de non-violation. Vous ne pouvez pas proceder a l'ingenierie inverse, decompiler, desassembler ou creer des oeuvres derivees des logiciels sans notre autorisation ecrite expresse.</p>
+
+            <h2>4. Responsabilites de l'utilisateur</h2>
+            <p>En utilisant notre site et nos services, vous acceptez de :</p>
+            <ul>
+                <li>Fournir des informations exactes lors de l'inscription aux formations ou en nous contactant.</li>
+                <li>Utiliser nos logiciels et services en conformite avec toutes les lois et reglementations applicables.</li>
+                <li>Ne pas tenter d'interferer avec le bon fonctionnement de ce site ou de nos services.</li>
+                <li>Ne pas utiliser d'outils automatises pour extraire, telecharger ou copier le contenu de ce site.</li>
+                <li>Ne pas usurper votre identite ou affiliation en communiquant avec nous.</li>
+            </ul>
+
+            <h2>5. Formations</h2>
+            <p>Nos formations sont soumises a disponibilite. Les frais, calendriers et contenus des cours sont decrits sur notre site et peuvent etre mis a jour a tout moment. Les supports de formation fournis pendant les cours sont destines a l'usage personnel des participants inscrits et ne peuvent etre reproduits, distribues ou partages sans notre consentement ecrit prealable. Les certificats de completion sont delivres sur la base d'une participation reussie au cours, selon l'evaluation de nos formateurs.</p>
+
+            <h2>6. Services de consulting</h2>
+            <p>Les missions de consulting sont regies par des accords separes entre Diomine Digital Systems Sarl et le client. Les services de consulting geologique sont fournis sur la base de notre jugement professionnel et des informations a notre disposition. Bien que nous nous efforcions d'etre precis et complets, l'interpretation geologique implique inheremment de l'incertitude, et nous ne garantissons pas de resultats specifiques de nos travaux de consulting.</p>
+
+            <h2>7. Dons et paiements</h2>
+            <p>Les dons effectues via CinetPay, Ko-fi ou les operateurs de mobile money sont volontaires et non remboursables. Ces contributions soutiennent le developpement continu de nos logiciels gratuits et de nos programmes de formation. Le traitement des paiements est assure par des services tiers (CinetPay, Ko-fi), et leurs conditions et politiques de confidentialite respectives s'appliquent a ces transactions.</p>
+
+            <h2>8. Liens vers des tiers</h2>
+            <p>Ce site contient des liens vers des sites et services tiers, notamment GitHub, YouTube, Facebook, CinetPay, Ko-fi et les services Google. Ces liens sont fournis pour votre commodite et information. Nous n'avons aucun controle sur le contenu, les politiques de confidentialite ou les pratiques de ces sites tiers et n'acceptons aucune responsabilite a leur egard. Votre utilisation de sites tiers est a vos propres risques.</p>
+
+            <h2>9. Exclusion de garanties</h2>
+            <p>Ce site et l'ensemble du contenu, des logiciels et des services fournis par son intermediaire sont proposes &laquo; en l'etat &raquo; et &laquo; selon disponibilite &raquo;. Diomine Digital Systems Sarl ne fait aucune declaration ou garantie d'aucune sorte, expresse ou implicite, concernant l'exactitude, la fiabilite, la completude ou l'adequation des informations et materiaux trouves sur ce site. Votre utilisation de toute information ou materiau sur ce site est entierement a vos propres risques, et nous ne serons pas responsables de toute perte ou dommage resultant d'une telle utilisation.</p>
+
+            <h2>10. Limitation de responsabilite</h2>
+            <p>Dans les limites maximales permises par la loi applicable, Diomine Digital Systems Sarl, son fondateur, ses employes et agents ne seront pas responsables des dommages directs, indirects, accessoires, speciaux, consecutifs ou exemplaires decoulant de ou lies a votre utilisation de ce site, de nos logiciels ou de nos services, y compris mais sans s'y limiter les dommages pour perte de donnees, de profits ou d'opportunites commerciales.</p>
+
+            <h2>11. Droit applicable</h2>
+            <p>Ces Conditions d'Utilisation sont regies et interpretees conformement aux lois de la Cote d'Ivoire. Tout litige decoulant de ou en rapport avec ces conditions sera soumis a la competence exclusive des tribunaux de Yamoussoukro, Cote d'Ivoire.</p>
+
+            <h2>12. Contact</h2>
+            <p>Si vous avez des questions concernant ces Conditions d'Utilisation, veuillez nous contacter :</p>
+            <ul>
+                <li><strong>E-mail :</strong> <a href="mailto:diominedigitalsystems@gmail.com">diominedigitalsystems@gmail.com</a></li>
+                <li><strong>WhatsApp :</strong> <a href="https://wa.me/2250545323078">+225 0545 323 078</a></li>
+                <li><strong>Site web :</strong> <a href="https://www.diominedigitalsystems.com">www.diominedigitalsystems.com</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+            <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a>
+            <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+            <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+            <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialite</a>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;margin-top:16px;letter-spacing:0.04em;">&copy; 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialite</a> et l'utilisation de cookies a des fins d'analyse et de publicite.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+        // Mobile nav toggle
+        var navShell = document.getElementById('navShell');
+        var burger = document.getElementById('burgerBtn');
+        if (burger) burger.addEventListener('click', function() { navShell.classList.toggle('open'); });
+    </script>
+</body>
+</html>
