@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Diomine Digital Systems</title>
+    <link rel="icon" type="image/x-icon" href="Diomine-26-4.ico">
+    <meta name="description" content="About Diomine Digital Systems — Ivorian mining software engineering and geoscience firm based in Yamoussoukro, founded by Newton Ibrahim Diomande. Mining software, geological consulting, professional training.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/about.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About | Diomine Digital Systems">
+    <meta property="og:description" content="Ivorian mining software engineering firm — geological data auditing, drillhole planning, 3D deposit modeling, training and consulting.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/about.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --ink: #15100c;
+            --bedrock: #211710;
+            --hairline: #3a2c1c;
+            --quartz: #f3ecdf;
+            --quartz-dim: #c2b8a4;
+            --ochre: #d9802c;
+            --ochre-soft: #8c5420;
+            --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--ink);
+            color: var(--quartz);
+            margin: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--ochre); }
+        .lang-fr, [data-lang="en"] .lang-fr { display: none; }
+        [data-lang="fr"] .lang-en { display: none; }
+
+        /* ---------- NAV ---------- */
+        .nav-shell {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(21, 16, 12, 0.86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        nav.primary {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px var(--edge); max-width: 1180px; margin: 0 auto; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--quartz); }
+        .brand img { width: 30px; height: 30px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+        .brand-main { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-style: italic; }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a {
+            text-decoration: none; color: var(--quartz-dim); font-size: 0.84rem;
+            font-weight: 500; letter-spacing: 0.01em; position: relative; transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--quartz); }
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .lang-toggle {
+            background: transparent; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+            padding: 6px 12px; border-radius: 30px; cursor: pointer;
+        }
+        .nav-burger {
+            display: none; background: transparent; border: 1px solid var(--hairline);
+            color: var(--quartz); font-size: 1.3rem; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- CONTENT ---------- */
+        .wrap { max-width: 900px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--edge); }
+        .eyebrow {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre);
+        }
+        h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 600; margin: 12px 0 20px; line-height: 1.15; }
+        h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--gold-vein); margin: 42px 0 14px; }
+        h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: var(--quartz); margin: 24px 0 10px; }
+        p, li { color: var(--quartz-dim); text-align: justify; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        .mission-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 28px 24px; margin: 28px 0;
+        }
+        .mission-card p { font-size: 1.05rem; font-style: italic; text-align: center; color: var(--quartz); margin: 0; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px; margin: 32px 0;
+        }
+        .stat-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-align: center;
+        }
+        .stat-num {
+            font-family: var(--font-display); font-size: 1.8rem;
+            font-weight: 700; color: var(--ochre); margin-bottom: 4px;
+        }
+        .stat-label { font-size: 0.82rem; color: var(--quartz-dim); }
+
+        .journey-timeline { margin: 32px 0; }
+        .journey-step {
+            border-left: 2px solid var(--hairline); padding: 0 0 28px 24px;
+            position: relative; margin-left: 8px;
+        }
+        .journey-step:last-child { padding-bottom: 0; }
+        .journey-step::before {
+            content: ''; position: absolute; left: -6px; top: 4px;
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--ochre); border: 2px solid var(--bedrock);
+        }
+        .journey-phase {
+            font-family: var(--font-mono); font-size: 0.7rem;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre);
+            margin-bottom: 4px;
+        }
+        .journey-step h4 {
+            font-family: var(--font-display); font-size: 1.02rem;
+            color: var(--quartz); margin: 0 0 8px; font-weight: 600;
+        }
+        .journey-step p { font-size: 0.88rem; margin: 0; }
+
+        .credential-grid {
+            display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;
+        }
+        .credential-tag {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            padding: 5px 12px; border-radius: 6px;
+            border: 1px solid var(--hairline); color: var(--quartz-dim);
+            letter-spacing: 0.03em;
+        }
+        .credential-tag.highlight {
+            border-color: var(--ochre-soft); color: var(--ochre);
+            background: rgba(217,128,44,0.06);
+        }
+
+        .company-grid {
+            display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;
+        }
+        .company-tag {
+            font-size: 0.82rem; padding: 6px 14px; border-radius: 6px;
+            background: var(--bedrock); border: 1px solid var(--hairline); color: var(--quartz-dim);
+        }
+
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; border: 1px solid var(--hairline); border-radius: 6px;
+            font-family: var(--font-mono); font-size: 0.7rem;
+            letter-spacing: 0.04em; color: var(--quartz-dim);
+            background: rgba(201,162,39,0.04); margin-top: 28px;
+        }
+        .trust-badge svg { flex-shrink: 0; }
+
+        .cta-band {
+            margin-top: 48px; padding: 28px; background: var(--bedrock);
+            border: 1px solid var(--hairline); border-radius: 10px; text-align: center;
+        }
+        .cta-band h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--quartz); margin: 0 0 10px; }
+        .cta-band p { text-align: center; margin: 0 0 18px; font-size: 0.88rem; }
+        .btn {
+            display: inline-block; padding: 10px 24px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: 0.2s;
+        }
+        .btn-ochre { background: var(--ochre); color: #fff; }
+        .btn-ochre:hover { background: #c06f20; }
+        .btn-line { border: 1px solid var(--hairline); color: var(--quartz); margin-left: 10px; }
+        .btn-line:hover { border-color: var(--ochre); color: var(--ochre); }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--hairline);
+            padding: 30px var(--edge); text-align: center;
+            font-size: 0.85rem; color: var(--quartz-dim);
+        }
+        footer a { color: var(--quartz-dim); text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: var(--ochre); }
+
+        /* ---------- COOKIE CONSENT ---------- */
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 18px var(--edge);
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.85rem; color: var(--quartz-dim); max-width: 60ch; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: #1a1206; border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim);
+            border: 1px solid var(--hairline); padding: 9px 20px;
+            font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--bedrock);
+                border-bottom: 1px solid var(--hairline); padding: 16px var(--edge); gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="Diomine-26-4.ico" alt="Diomine Digital Systems">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Software</a><a href="index.html#downloads" class="lang-fr">Logiciel</a></li>
+                <li><a href="index.html#training" class="lang-en">Training</a><a href="index.html#training" class="lang-fr">Formation</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <button class="nav-burger" id="burgerBtn" aria-label="Open menu">&#9776;</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="wrap">
+        <p class="eyebrow lang-en">Who we are</p>
+        <p class="eyebrow lang-fr">Qui nous sommes</p>
+
+        <h1 class="lang-en">About Diomine Digital Systems</h1>
+        <h1 class="lang-fr">A propos de Diomine Digital Systems</h1>
+
+        <p class="lang-en"><strong>Diomine Digital Systems (Sarl)</strong> is an Ivorian mining software engineering and geoscience firm based in Yamoussoukro, the political capital of Cote d'Ivoire. Founded in 2024, our company designs digital tools built by and for field geologists, led by our flagship product <strong>Diomine 26.4</strong> — a comprehensive geological data management platform that covers every critical workflow a mining geologist needs.</p>
+        <p class="lang-fr"><strong>Diomine Digital Systems (Sarl)</strong> est un cabinet ivoirien d'ingenierie logicielle miniere et de geosciences base a Yamoussoukro, la capitale politique de la Cote d'Ivoire. Fondee en 2024, notre entreprise concoit des outils numeriques penses par et pour les geologues de terrain, au premier rang desquels <strong>Diomine 26.4</strong> — une plateforme complete de gestion des donnees geologiques couvrant tous les flux de travail critiques du geologue minier.</p>
+
+        <div class="mission-card">
+            <p class="lang-en">"Mining becomes an easy game." — We believe that precision, innovation, and user-centered design are the keys to transforming mining challenges into simple, manageable processes.</p>
+            <p class="lang-fr">&laquo; L'exploitation miniere devient un jeu facile. &raquo; — Nous croyons que la precision, l'innovation et la conception centree sur l'utilisateur sont les cles pour transformer les defis miniers en processus simples et maitrisables.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">8</div>
+                <div class="stat-label lang-en">Core Modules</div>
+                <div class="stat-label lang-fr">Modules Principaux</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">6</div>
+                <div class="stat-label lang-en">Training Courses</div>
+                <div class="stat-label lang-fr">Formations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">58</div>
+                <div class="stat-label lang-en">Training Modules</div>
+                <div class="stat-label lang-fr">Modules de Formation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">3</div>
+                <div class="stat-label lang-en">Languages</div>
+                <div class="stat-label lang-fr">Langues</div>
+            </div>
+        </div>
+
+        <h2 class="lang-en">What We Do</h2>
+        <h2 class="lang-fr">Ce Que Nous Faisons</h2>
+
+        <p class="lang-en">Diomine Digital Systems operates across three pillars of the mining geoscience ecosystem:</p>
+        <p class="lang-fr">Diomine Digital Systems intervient sur trois piliers de l'ecosysteme des geosciences minieres :</p>
+
+        <h3 class="lang-en">Mining Software Engineering</h3>
+        <h3 class="lang-fr">Ingenierie Logicielle Miniere</h3>
+        <p class="lang-en">Our flagship product, Diomine 26.4, brings together every critical geological workflow into a single desktop platform: geological data auditing, drillhole planning, mapping and cartography, structural analysis, XRF mineralization tracing, domaining and 3D deposit modeling, statistical analysis and outlier capping, and exploration trench data interpretation. The software runs entirely on the geologist's local machine — no cloud, no subscriptions, no data ever leaving the user's computer. This local-first approach ensures complete data sovereignty, which is critical in the mining industry where geological data represents significant intellectual property.</p>
+        <p class="lang-fr">Notre produit phare, Diomine 26.4, reunit tous les flux de travail geologiques critiques en une seule plateforme de bureau : audit de donnees geologiques, planification de forages, cartographie, analyse structurale, tracage de mineralisation par XRF, domaining et modelisation 3D de gisement, analyse statistique et plafonnement de valeurs aberrantes, et interpretation de donnees de tranchees d'exploration. Le logiciel fonctionne entierement sur la machine locale du geologue — pas de cloud, pas d'abonnement, aucune donnee ne quitte jamais l'ordinateur de l'utilisateur. Cette approche local-first garantit une souverainete totale des donnees, ce qui est critique dans l'industrie miniere ou les donnees geologiques representent une propriete intellectuelle significative.</p>
+
+        <h3 class="lang-en">Professional Training</h3>
+        <h3 class="lang-fr">Formation Professionnelle</h3>
+        <p class="lang-en">We offer 6 certifying courses with 58 modules covering every aspect of Diomine 26.4 and KoboToolbox for field data collection. All courses use real exploration and mining datasets from active projects in West Africa. Our training philosophy is 100% hands-on: every module includes practical exercises that participants can directly apply to their own projects. Training is delivered in French, English, and Dioula — both in-person at our Yamoussoukro facility and remotely, as well as on-site at mining operations across the region.</p>
+        <p class="lang-fr">Nous proposons 6 formations certifiantes avec 58 modules couvrant tous les aspects de Diomine 26.4 et KoboToolbox pour la collecte de donnees de terrain. Toutes les formations utilisent des jeux de donnees reels d'exploration et d'exploitation de projets actifs en Afrique de l'Ouest. Notre philosophie de formation est 100% pratique : chaque module comprend des exercices que les participants peuvent directement appliquer a leurs propres projets. La formation est dispensee en francais, anglais et dioula — en presentiel dans nos locaux de Yamoussoukro et a distance, ainsi que sur site dans les operations minieres de la region.</p>
+
+        <h3 class="lang-en">Geological Consulting</h3>
+        <h3 class="lang-fr">Consulting Geologique</h3>
+        <p class="lang-en">Our consulting services cover the full mining value chain: exploration program design, open pit and underground operations support, grade control, resource estimation support, and geological database management. With experience across major mining companies operating in West Africa, we understand the unique challenges of the region's geological and operational environment.</p>
+        <p class="lang-fr">Nos services de consulting couvrent l'ensemble de la chaine de valeur miniere : conception de programmes d'exploration, support aux operations a ciel ouvert et souterraines, controle de minerai, support a l'estimation de ressources et gestion de bases de donnees geologiques. Avec une experience aupres des grandes compagnies minieres operant en Afrique de l'Ouest, nous comprenons les defis uniques de l'environnement geologique et operationnel de la region.</p>
+
+        <h2 class="lang-en">Founder &amp; Lead Developer</h2>
+        <h2 class="lang-fr">Fondateur &amp; Developpeur Principal</h2>
+
+        <p class="lang-en"><strong>Newton Ibrahim Diomande</strong> is a mining geologist and software engineer from Cote d'Ivoire who has built his career across the entire mining value chain — from grassroots exploration to open-pit operations and underground mining. Holding a Master's degree in Geology and Mineral Resources from Universite Felix Houphouet-Boigny, he further sharpened his expertise through advanced diplomas in Structural Geology (Indian Institute of Technology, Kanpur) and Geographic Information Systems (Indian Institute of Infrastructure, Kharagpur), as well as certifications in Probability and Statistics, Leadership and Management, Python, HTML, CSS and JavaScript.</p>
+        <p class="lang-fr"><strong>Newton Ibrahim Diomande</strong> est un geologue minier et ingenieur logiciel ivoirien qui a bati sa carriere sur l'integralite de la chaine de valeur miniere — de l'exploration preliminaire aux operations a ciel ouvert et a la mine souterraine. Titulaire d'un Master en Geologie et Ressources Minerales de l'Universite Felix Houphouet-Boigny, il a approfondi son expertise a travers des diplomes avances en Geologie Structurale (Indian Institute of Technology, Kanpur) et en Systemes d'Information Geographique (Indian Institute of Infrastructure, Kharagpur), ainsi que des certifications en Probabilite et Statistique, Leadership et Management, Python, HTML, CSS et JavaScript.</p>
+
+        <div class="credential-grid lang-en">
+            <span class="credential-tag highlight">MSc Geology &amp; Mineral Resources</span>
+            <span class="credential-tag">Structural Geology — IIT Kanpur</span>
+            <span class="credential-tag">GIS — IIT Kharagpur</span>
+            <span class="credential-tag">Probability &amp; Statistics</span>
+            <span class="credential-tag">Leadership &amp; Management</span>
+            <span class="credential-tag">Python</span>
+            <span class="credential-tag">HTML / CSS / JS</span>
+        </div>
+        <div class="credential-grid lang-fr">
+            <span class="credential-tag highlight">Master Geologie &amp; Ressources Minerales</span>
+            <span class="credential-tag">Geologie Structurale — IIT Kanpur</span>
+            <span class="credential-tag">SIG — IIT Kharagpur</span>
+            <span class="credential-tag">Probabilite &amp; Statistique</span>
+            <span class="credential-tag">Leadership &amp; Management</span>
+            <span class="credential-tag">Python</span>
+            <span class="credential-tag">HTML / CSS / JS</span>
+        </div>
+
+        <h2 class="lang-en">Career Journey</h2>
+        <h2 class="lang-fr">Parcours Professionnel</h2>
+
+        <div class="journey-timeline">
+            <div class="journey-step">
+                <p class="journey-phase">Phase 01</p>
+                <h4 class="lang-en">Exploration</h4>
+                <h4 class="lang-fr">Exploration</h4>
+                <p class="lang-en">From semi-industrial projects to world-class deposit discoveries across Cote d'Ivoire, including the Floleu mine at Endeavour Mining. Building foundational skills in geological mapping, sampling, drillhole logging, and resource delineation.</p>
+                <p class="lang-fr">Des projets semi-industriels aux decouvertes de gisements de classe mondiale a travers la Cote d'Ivoire, dont la mine de Floleu chez Endeavour Mining. Construction des competences fondamentales en cartographie geologique, echantillonnage, logging de forages et delineation de ressources.</p>
+            </div>
+            <div class="journey-step">
+                <p class="journey-phase">Phase 02</p>
+                <h4 class="lang-en">Open Pit Operations</h4>
+                <h4 class="lang-fr">Operations a Ciel Ouvert</h4>
+                <p class="lang-en">Grade control, pit mapping and resource modeling at Lafigue — turning drillhole data into production plans. Developing deep understanding of operational data management challenges.</p>
+                <p class="lang-fr">Controle de minerai, cartographie de fosse et modelisation de ressources a Lafigue — transformer les donnees de forage en plans de production. Developpement d'une comprehension approfondie des defis de gestion des donnees operationnelles.</p>
+            </div>
+            <div class="journey-step">
+                <p class="journey-phase">Phase 03</p>
+                <h4 class="lang-en">Underground Mining</h4>
+                <h4 class="lang-fr">Mine Souterraine</h4>
+                <p class="lang-en">Contributing to the first underground mine project in Cote d'Ivoire at Perseus Mining — a milestone for the country's mining industry. Gaining experience with the unique geological and data challenges of underground operations.</p>
+                <p class="lang-fr">Participant au premier projet de mine souterraine en Cote d'Ivoire chez Perseus Mining — une etape historique pour l'industrie miniere du pays. Acquisition d'experience avec les defis geologiques et de donnees uniques des operations souterraines.</p>
+            </div>
+            <div class="journey-step">
+                <p class="journey-phase">Phase 04</p>
+                <h4 class="lang-en">Software Development</h4>
+                <h4 class="lang-fr">Developpement Logiciel</h4>
+                <p class="lang-en">Founded Diomine Digital Systems and developed DH Auditor and MRN to solve the data challenges encountered daily in the field. Combining geological expertise with programming skills to build tools that mining teams actually need.</p>
+                <p class="lang-fr">Fondateur de Diomine Digital Systems, developpement de DH Auditor et MRN pour resoudre les defis de donnees rencontres chaque jour sur le terrain. Combinaison de l'expertise geologique avec les competences en programmation pour construire les outils dont les equipes minieres ont reellement besoin.</p>
+            </div>
+        </div>
+
+        <h2 class="lang-en">Industry Experience</h2>
+        <h2 class="lang-fr">Experience dans l'Industrie</h2>
+
+        <p class="lang-en">Our founder's field experience spans some of the most significant mining operations across West Africa:</p>
+        <p class="lang-fr">L'experience terrain de notre fondateur couvre certaines des operations minieres les plus significatives d'Afrique de l'Ouest :</p>
+
+        <div class="company-grid">
+            <span class="company-tag">Barrick Gold</span>
+            <span class="company-tag">Endeavour Mining</span>
+            <span class="company-tag">Perseus Mining</span>
+            <span class="company-tag">Resolute Mining</span>
+            <span class="company-tag">Turaco Gold</span>
+            <span class="company-tag">IronRidge Resources</span>
+            <span class="company-tag">Manas Resources</span>
+            <span class="company-tag">NF Consult</span>
+        </div>
+
+        <p class="lang-en">This "full-cycle" field experience gave Newton a first-hand understanding of the data reliability, audit speed and operational efficiency gaps that mining teams face every day. This is the problem Diomine Digital Systems was built to solve: put technology at the service of geological expertise to boost mining productivity across Africa and beyond.</p>
+        <p class="lang-fr">Cette experience terrain &laquo; full-cycle &raquo; a donne a Newton une comprehension directe des lacunes en fiabilite des donnees, vitesse d'audit et efficacite operationnelle auxquelles les equipes minieres font face au quotidien. C'est le probleme que Diomine Digital Systems a ete cree pour resoudre : mettre la technologie au service de l'expertise geologique pour booster la productivite miniere en Afrique et au-dela.</p>
+
+        <div class="cta-band">
+            <h3 class="lang-en">Ready to get started?</h3>
+            <h3 class="lang-fr">Pret a commencer ?</h3>
+            <p class="lang-en">Download Diomine 26.4 for free or get in touch for consulting and training.</p>
+            <p class="lang-fr">Telechargez Diomine 26.4 gratuitement ou contactez-nous pour le consulting et la formation.</p>
+            <div>
+                <a href="index.html#downloads" class="btn btn-ochre lang-en">Download Diomine 26.4</a>
+                <a href="index.html#downloads" class="btn btn-ochre lang-fr">Telecharger Diomine 26.4</a>
+                <a href="contact.html" class="btn btn-line lang-en">Contact Us</a>
+                <a href="contact.html" class="btn btn-line lang-fr">Nous Contacter</a>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:28px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span class="lang-en">Registered — RCCM : CI-ABJ-03-2026-B13-10758</span>
+                <span class="lang-fr">Immatriculee — RCCM : CI-ABJ-03-2026-B13-10758</span>
+            </span>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+            <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+            <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+            <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialite</a>
+            <a href="terms.html" class="lang-en">Terms</a><a href="terms.html" class="lang-fr">Conditions</a>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;margin-top:16px;letter-spacing:0.04em;">&copy; 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialite</a> et l'utilisation de cookies a des fins d'analyse et de publicite.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+        // Mobile nav toggle
+        var navShell = document.getElementById('navShell');
+        var burger = document.getElementById('burgerBtn');
+        if (burger) burger.addEventListener('click', function() { navShell.classList.toggle('open'); });
+    </script>
+</body>
+</html>
