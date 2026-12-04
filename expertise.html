@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertise | Diomine Digital Systems</title>
+    <link rel="icon" type="image/x-icon" href="Diomine-26-4.ico">
+    <meta name="description" content="Diomine Digital Systems expertise — mining software engineering, geological data auditing, drillhole planning, structural analysis, XRF mineralization tracing, 3D deposit modeling, training and consulting.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/expertise.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Expertise | Diomine Digital Systems">
+    <meta property="og:description" content="Mining software engineering, geological consulting, and professional training — 8 core expertise areas for the mining industry.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/expertise.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --ink: #15100c;
+            --bedrock: #211710;
+            --hairline: #3a2c1c;
+            --quartz: #f3ecdf;
+            --quartz-dim: #c2b8a4;
+            --ochre: #d9802c;
+            --ochre-soft: #8c5420;
+            --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--ink);
+            color: var(--quartz);
+            margin: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--ochre); }
+        .lang-fr, [data-lang="en"] .lang-fr { display: none; }
+        [data-lang="fr"] .lang-en { display: none; }
+
+        /* ---------- NAV ---------- */
+        .nav-shell {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(21, 16, 12, 0.86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        nav.primary {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px var(--edge); max-width: 1180px; margin: 0 auto; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--quartz); }
+        .brand img { width: 30px; height: 30px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+        .brand-main { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-style: italic; }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a {
+            text-decoration: none; color: var(--quartz-dim); font-size: 0.84rem;
+            font-weight: 500; letter-spacing: 0.01em; position: relative; transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--quartz); }
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .lang-toggle {
+            background: transparent; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+            padding: 6px 12px; border-radius: 30px; cursor: pointer;
+        }
+        .nav-burger {
+            display: none; background: transparent; border: 1px solid var(--hairline);
+            color: var(--quartz); font-size: 1.3rem; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- CONTENT ---------- */
+        .wrap { max-width: 900px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--edge); }
+        .eyebrow {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre);
+        }
+        h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 600; margin: 12px 0 20px; line-height: 1.15; }
+        h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--gold-vein); margin: 42px 0 14px; }
+        p, li { color: var(--quartz-dim); text-align: justify; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .expertise-card {
+            background: var(--bedrock);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 28px 24px;
+            transition: border-color 0.2s;
+        }
+        .expertise-card:hover { border-color: var(--ochre); }
+        .expertise-card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .expertise-card h3 {
+            font-family: var(--font-display); font-size: 1.08rem;
+            font-weight: 600; color: var(--quartz); margin: 0 0 10px;
+        }
+        .expertise-card p {
+            font-size: 0.86rem; margin: 0; line-height: 1.65; text-align: left;
+        }
+        .cta-band {
+            margin-top: 48px; padding: 28px; background: var(--bedrock);
+            border: 1px solid var(--hairline); border-radius: 10px; text-align: center;
+        }
+        .cta-band h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--quartz); margin: 0 0 10px; }
+        .cta-band p { text-align: center; margin: 0 0 18px; font-size: 0.88rem; }
+        .btn {
+            display: inline-block; padding: 10px 24px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: 0.2s;
+        }
+        .btn-ochre { background: var(--ochre); color: #fff; }
+        .btn-ochre:hover { background: #c06f20; }
+        .btn-line { border: 1px solid var(--hairline); color: var(--quartz); margin-left: 10px; }
+        .btn-line:hover { border-color: var(--ochre); color: var(--ochre); }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; border: 1px solid var(--hairline); border-radius: 6px;
+            font-family: var(--font-mono); font-size: 0.7rem;
+            letter-spacing: 0.04em; color: var(--quartz-dim);
+            background: rgba(201,162,39,0.04);
+        }
+        .trust-badge svg { flex-shrink: 0; }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--hairline);
+            padding: 30px var(--edge); text-align: center;
+            font-size: 0.85rem; color: var(--quartz-dim);
+        }
+        footer a { color: var(--quartz-dim); text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: var(--ochre); }
+
+        /* ---------- COOKIE CONSENT ---------- */
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 18px var(--edge);
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.85rem; color: var(--quartz-dim); max-width: 60ch; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: #1a1206; border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim);
+            border: 1px solid var(--hairline); padding: 9px 20px;
+            font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--bedrock);
+                border-bottom: 1px solid var(--hairline); padding: 16px var(--edge); gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="Diomine-26-4.ico" alt="Diomine Digital Systems">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a></li>
+                <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Software</a><a href="index.html#downloads" class="lang-fr">Logiciel</a></li>
+                <li><a href="index.html#training" class="lang-en">Training</a><a href="index.html#training" class="lang-fr">Formation</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <button class="nav-burger" id="burgerBtn" aria-label="Open menu">&#9776;</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="wrap">
+        <p class="eyebrow lang-en">What we do</p>
+        <p class="eyebrow lang-fr">Ce que nous faisons</p>
+
+        <h1 class="lang-en">Our Expertise</h1>
+        <h1 class="lang-fr">Notre Expertise</h1>
+
+        <p class="lang-en">Diomine Digital Systems (Sarl) is an Ivorian mining software engineering and geoscience firm based in Yamoussoukro, Cote d'Ivoire. Founded by Newton Ibrahim Diomande, a mining geologist with over a decade of field experience across West Africa, we design digital tools built by and for field geologists. Our flagship product <strong>Diomine 26.4</strong> brings together every critical geological workflow into a single, integrated platform that runs entirely on the geologist's local machine.</p>
+        <p class="lang-fr">Diomine Digital Systems (Sarl) est un cabinet ivoirien d'ingenierie logicielle miniere et de geosciences base a Yamoussoukro, Cote d'Ivoire. Fonde par Newton Ibrahim Diomande, un geologue minier avec plus d'une decennie d'experience de terrain en Afrique de l'Ouest, nous concevons des outils numeriques penses par et pour les geologues de terrain. Notre produit phare <strong>Diomine 26.4</strong> reunit tous les flux de travail geologiques critiques en une seule plateforme integree qui fonctionne entierement sur la machine locale du geologue.</p>
+
+        <h2 class="lang-en">Mining Software Engineering</h2>
+        <h2 class="lang-fr">Ingenierie Logicielle Miniere</h2>
+
+        <p class="lang-en">Diomine 26.4 covers eight core geological workflows. Each module is designed to be practical, efficient, and directly applicable to real mining and exploration projects:</p>
+        <p class="lang-fr">Diomine 26.4 couvre huit flux de travail geologiques fondamentaux. Chaque module est concu pour etre pratique, efficace et directement applicable aux projets miniers et d'exploration reels :</p>
+
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F50D;</div>
+                <h3 class="lang-en">Geological Data Auditing</h3>
+                <h3 class="lang-fr">Audit de Donnees Geologiques</h3>
+                <p class="lang-en">Systematic verification and quality control of geological datasets — collar, survey, lithology, assay and structural data — to ensure data integrity before interpretation. The auditing module detects inconsistencies, missing intervals, overlapping samples, and coordinate errors that could compromise resource estimates.</p>
+                <p class="lang-fr">Verification systematique et controle qualite des jeux de donnees geologiques — collar, survey, lithologie, analyses et donnees structurales — pour garantir l'integrite des donnees avant l'interpretation. Le module d'audit detecte les incoherences, les intervalles manquants, les echantillons chevauchants et les erreurs de coordonnees qui pourraient compromettre les estimations de ressources.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F5FA;&#xFE0F;</div>
+                <h3 class="lang-en">Mapping &amp; Cartography</h3>
+                <h3 class="lang-fr">Cartographie</h3>
+                <p class="lang-en">Complete digital mapping workflow: multi-format import/export, georeferencing, vector digitizing, hydrographic network creation, outcrop photo management and professional map layout. Supports all standard coordinate systems and projection types used in West African mining operations.</p>
+                <p class="lang-fr">Chaine cartographique complete : import/export multi-formats, georeferencement, digitalisation vectorielle, creation de reseau hydrographique, gestion des photos d'affleurement et mise en page de cartes professionnelles. Supporte tous les systemes de coordonnees et types de projection standards utilises dans les operations minieres en Afrique de l'Ouest.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F4D0;</div>
+                <h3 class="lang-en">Structural Analysis</h3>
+                <h3 class="lang-fr">Analyse Structurale</h3>
+                <p class="lang-en">Stereographic analysis of structural measurements using Schmidt and Wulff projections, with dynamic multi-criteria filtering, mean plane calculation, structure generation identification and drill azimuth suggestions. Essential for understanding ore body geometry and planning targeted drill programs.</p>
+                <p class="lang-fr">Analyse stereographique des mesures structurales par projections de Schmidt et Wulff, avec filtrage dynamique multicritere, calcul de plan moyen, identification des generations de structures et suggestion d'azimut de forage. Essentiel pour comprendre la geometrie du corps mineralise et planifier des programmes de forage cibles.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x26CF;&#xFE0F;</div>
+                <h3 class="lang-en">Drillhole Planning</h3>
+                <h3 class="lang-fr">Planification de Forages</h3>
+                <p class="lang-en">Import and display of collar, survey, litho and assay tables, drillhole section creation, mineralized envelope digitizing and drilling or soil geochemistry program planning. Integrates with structural data to optimize drill orientations for maximum intersection of target zones.</p>
+                <p class="lang-fr">Import et affichage des tables collar, survey, litho et assay, creation de sections de forages, digitalisation des enveloppes mineralisees et planification de programmes de forage ou de geochimie sol. S'integre avec les donnees structurales pour optimiser les orientations de forage et maximiser l'intersection des zones cibles.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F9EA;</div>
+                <h3 class="lang-en">XRF Mineralization Tracing</h3>
+                <h3 class="lang-fr">Tracage de Mineralisation par XRF</h3>
+                <p class="lang-en">Geochemical index calculation and interpretation — CIA, Zr/Ti, Herron classification, hydrothermal alteration indices — to identify mineralization signatures and target anomalous zones with potential. Portable XRF data processing enables rapid field-based decision making during exploration campaigns.</p>
+                <p class="lang-fr">Calcul et interpretation des indices geochimiques — CIA, Zr/Ti, classification de Herron, indices d'alteration hydrothermale — pour identifier les signatures de mineralisation et cibler les zones anomales a potentiel. Le traitement des donnees XRF portable permet une prise de decision rapide sur le terrain lors des campagnes d'exploration.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F3D4;&#xFE0F;</div>
+                <h3 class="lang-en">3D Deposit Modeling</h3>
+                <h3 class="lang-fr">Modelisation 3D de Gisement</h3>
+                <p class="lang-en">Domaining and 3D visualization of mineralized envelopes from drillhole data, with grade categorization, lithological classification and multi-format export capabilities. Build interpretive 3D wireframes that support resource estimation and mine planning workflows.</p>
+                <p class="lang-fr">Domaining et visualisation 3D des enveloppes mineralisees a partir des donnees de forage, avec categorisation des teneurs, classification lithologique et export multi-formats. Construisez des wireframes 3D interpretatifs qui supportent les flux d'estimation de ressources et de planification miniere.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1F4CA;</div>
+                <h3 class="lang-en">Statistical Analysis</h3>
+                <h3 class="lang-fr">Analyse Statistique</h3>
+                <p class="lang-en">Statistical tools for grade distribution analysis and outlier capping, enabling robust resource estimation and grade control decisions based on sound statistical foundations. Includes histogram, probability plot, and variography support for understanding spatial grade continuity.</p>
+                <p class="lang-fr">Outils statistiques pour l'analyse de distribution de teneurs et le plafonnement des valeurs aberrantes, permettant une estimation robuste des ressources et des decisions de controle de minerai sur des bases statistiques solides. Inclut histogramme, diagramme de probabilite et support de variographie pour comprendre la continuite spatiale des teneurs.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="expertise-card-icon">&#x1FAA8;</div>
+                <h3 class="lang-en">Trench Interpretation</h3>
+                <h3 class="lang-fr">Interpretation de Tranchees</h3>
+                <p class="lang-en">Complete trench workflow from raw field data to interpreted, sampled and exported geological sections, with QAQC quality control integrated at every step. Supports artisanal and industrial trench programs with standardized logging and sampling protocols.</p>
+                <p class="lang-fr">Chaine complete de la tranchee : de la donnee brute de terrain a une section geologique interpretee, echantillonnee et exportee, avec un controle qualite (QAQC) integre a chaque etape. Supporte les programmes de tranchees artisanaux et industriels avec des protocoles de logging et d'echantillonnage standardises.</p>
+            </div>
+        </div>
+
+        <h2 class="lang-en">Training &amp; Capacity Building</h2>
+        <h2 class="lang-fr">Formation &amp; Renforcement de Capacites</h2>
+
+        <p class="lang-en">We offer <strong>6 certifying courses with 58 modules</strong> covering every aspect of Diomine 26.4 and KoboToolbox for field data collection. All courses are 100% hands-on with real exploration and mining datasets — methods are directly applicable to your projects. Our training philosophy emphasizes practical skills over theory: every module includes exercises with real geological data from active mining projects in West Africa.</p>
+        <p class="lang-fr">Nous proposons <strong>6 formations certifiantes avec 58 modules</strong> couvrant tous les aspects de Diomine 26.4 et KoboToolbox pour la collecte de donnees de terrain. Toutes les formations sont 100% pratiques avec des jeux de donnees reels d'exploration et d'exploitation — les methodes sont directement applicables sur vos projets. Notre philosophie de formation met l'accent sur les competences pratiques plutot que la theorie : chaque module comprend des exercices avec des donnees geologiques reelles de projets miniers actifs en Afrique de l'Ouest.</p>
+
+        <p class="lang-en">Training is available in <strong>French, English and Dioula</strong>, both in-person at our Yamoussoukro facility and remotely via video conference. We also offer on-site training at mining operations across Cote d'Ivoire, Guinea, Burkina Faso, Mali, and Ghana.</p>
+        <p class="lang-fr">La formation est disponible en <strong>francais, anglais et dioula</strong>, en presentiel dans nos locaux de Yamoussoukro et a distance par visioconference. Nous proposons egalement des formations sur site dans les operations minieres en Cote d'Ivoire, Guinee, Burkina Faso, Mali et Ghana.</p>
+
+        <h2 class="lang-en">Consulting Services</h2>
+        <h2 class="lang-fr">Services de Consulting</h2>
+
+        <p class="lang-en">Beyond software and training, Diomine Digital Systems provides hands-on geological consulting services across the full mining value chain. Our consulting team, led by founder Newton Diomande, has worked with major international mining companies including Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining, Turaco Gold, IronRidge Resources, and Manas Resources. We bring deep field experience spanning exploration, open pit operations, underground mining, grade control, resource estimation support, and geological database management.</p>
+        <p class="lang-fr">Au-dela du logiciel et de la formation, Diomine Digital Systems propose des services de consulting geologique terrain couvrant l'ensemble de la chaine de valeur miniere. Notre equipe de consulting, dirigee par le fondateur Newton Diomande, a travaille avec de grandes compagnies minieres internationales dont Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining, Turaco Gold, IronRidge Resources et Manas Resources. Nous apportons une experience de terrain approfondie couvrant l'exploration, les operations a ciel ouvert, la mine souterraine, le controle de minerai, le support a l'estimation de ressources et la gestion de bases de donnees geologiques.</p>
+
+        <div class="cta-band">
+            <h3 class="lang-en">Ready to get started?</h3>
+            <h3 class="lang-fr">Pret a commencer ?</h3>
+            <p class="lang-en">Download Diomine 26.4 for free or enroll in one of our training courses.</p>
+            <p class="lang-fr">Telechargez Diomine 26.4 gratuitement ou inscrivez-vous a l'une de nos formations.</p>
+            <div>
+                <a href="index.html#downloads" class="btn btn-ochre lang-en">Download Diomine 26.4</a>
+                <a href="index.html#downloads" class="btn btn-ochre lang-fr">Telecharger Diomine 26.4</a>
+                <a href="index.html#training" class="btn btn-line lang-en">Training Catalog</a>
+                <a href="index.html#training" class="btn btn-line lang-fr">Catalogue de Formations</a>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:28px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+            <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a>
+            <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+            <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialite</a>
+            <a href="terms.html" class="lang-en">Terms</a><a href="terms.html" class="lang-fr">Conditions</a>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;margin-top:16px;letter-spacing:0.04em;">&copy; 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialite</a> et l'utilisation de cookies a des fins d'analyse et de publicite.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+        // Mobile nav toggle
+        var navShell = document.getElementById('navShell');
+        var burger = document.getElementById('burgerBtn');
+        if (burger) burger.addEventListener('click', function() { navShell.classList.toggle('open'); });
+    </script>
+</body>
+</html>

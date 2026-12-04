@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Diomine Digital Systems</title>
+    <link rel="icon" type="image/x-icon" href="Diomine-26-4.ico">
+    <meta name="description" content="Privacy Policy for Diomine Digital Systems — how we collect, use and protect information on our website and software products.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/privacy.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --ink: #15100c;
+            --bedrock: #211710;
+            --hairline: #3a2c1c;
+            --quartz: #f3ecdf;
+            --quartz-dim: #c2b8a4;
+            --ochre: #d9802c;
+            --ochre-soft: #8c5420;
+            --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--ink);
+            color: var(--quartz);
+            margin: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--ochre); }
+        .lang-fr, [data-lang="en"] .lang-fr { display: none; }
+        [data-lang="fr"] .lang-en { display: none; }
+
+        /* ---------- NAV ---------- */
+        .nav-shell {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(21, 16, 12, 0.86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        nav.primary {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px var(--edge); max-width: 1180px; margin: 0 auto; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--quartz); }
+        .brand img { width: 30px; height: 30px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+        .brand-main { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-style: italic; }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a {
+            text-decoration: none; color: var(--quartz-dim); font-size: 0.84rem;
+            font-weight: 500; letter-spacing: 0.01em; position: relative; transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--quartz); }
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .lang-toggle {
+            background: transparent; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+            padding: 6px 12px; border-radius: 30px; cursor: pointer;
+        }
+        .nav-burger {
+            display: none; background: transparent; border: 1px solid var(--hairline);
+            color: var(--quartz); font-size: 1.3rem; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- CONTENT ---------- */
+        .wrap { max-width: 800px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--edge); }
+        .eyebrow {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre);
+        }
+        h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 600; margin: 12px 0 20px; line-height: 1.15; }
+        h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--gold-vein); margin: 36px 0 14px; }
+        p, li { color: var(--quartz-dim); text-align: justify; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .updated { font-family: var(--font-mono); font-size: 0.78rem; color: var(--quartz-dim); margin-bottom: 28px; }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--hairline);
+            padding: 30px var(--edge); text-align: center;
+            font-size: 0.85rem; color: var(--quartz-dim);
+        }
+        footer a { color: var(--quartz-dim); text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: var(--ochre); }
+
+        /* ---------- COOKIE CONSENT ---------- */
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 18px var(--edge);
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.85rem; color: var(--quartz-dim); max-width: 60ch; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: #1a1206; border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim);
+            border: 1px solid var(--hairline); padding: 9px 20px;
+            font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--bedrock);
+                border-bottom: 1px solid var(--hairline); padding: 16px var(--edge); gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="Diomine-26-4.ico" alt="Diomine Digital Systems">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a></li>
+                <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="index.html#training" class="lang-en">Training</a><a href="index.html#training" class="lang-fr">Formation</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <button class="nav-burger" id="burgerBtn" aria-label="Open menu">&#9776;</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="wrap">
+        <p class="eyebrow lang-en">Legal</p>
+        <p class="eyebrow lang-fr">Mentions legales</p>
+
+        <h1 class="lang-en">Privacy Policy</h1>
+        <h1 class="lang-fr">Politique de Confidentialite</h1>
+
+        <p class="updated lang-en">Last updated: December 2026</p>
+        <p class="updated lang-fr">Derniere mise a jour : decembre 2026</p>
+
+        <!-- EN -->
+        <div class="lang-en">
+            <p>Diomine Digital Systems Sarl ("we", "our", or "us") operates the website <strong>www.diominedigitalsystems.com</strong>. This Privacy Policy explains how we collect, use, and protect information when you visit our website.</p>
+
+            <h2>1. Information We Collect</h2>
+            <p>We do not collect personal information unless you voluntarily submit it (for example, through our contact form or by emailing us). Our website may collect non-personal information automatically, including browser type, operating system, referring URL, pages visited, and time spent on pages.</p>
+
+            <h2>2. Google AdSense &amp; Advertising</h2>
+            <p>We use <strong>Google AdSense</strong>, a third-party advertising service provided by Google LLC, to display advertisements on our website. Google AdSense may use cookies and web beacons to serve ads based on your prior visits to this website and other websites on the internet.</p>
+            <p>Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the internet. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>. Alternatively, you may opt out of third-party cookies by visiting the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">Network Advertising Initiative opt-out page</a>.</p>
+            <p>For more information about how Google collects and uses data, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+            <h2>3. Cookies</h2>
+            <p>Our website uses cookies for the following purposes:</p>
+            <ul>
+                <li><strong>Advertising cookies</strong> — placed by Google AdSense to serve relevant ads and measure ad performance.</li>
+                <li><strong>Analytics cookies</strong> — to understand how visitors interact with our website so we can improve it.</li>
+                <li><strong>Functional cookies</strong> — to remember your preferences such as language settings and cookie consent choices.</li>
+            </ul>
+            <p>You can control or disable cookies through your browser settings. Note that disabling cookies may affect the functionality of some features on our website.</p>
+
+            <h2>4. Third-Party Services &amp; Links</h2>
+            <p>Our website may contain links to or integrations with third-party services, including:</p>
+            <ul>
+                <li><strong>CinetPay</strong> — for processing donations and payments via mobile money and card.</li>
+                <li><strong>Ko-fi</strong> — for voluntary support donations.</li>
+                <li><strong>GitHub</strong> — for software releases and source code repositories.</li>
+                <li><strong>YouTube</strong> — for embedded tutorial and demonstration videos.</li>
+                <li><strong>Google Maps</strong> — for displaying our office location.</li>
+                <li><strong>Google Forms</strong> — for training enrollment registrations.</li>
+            </ul>
+            <p>We are not responsible for the privacy practices or content of these external services. We encourage you to read their respective privacy policies before using them.</p>
+
+            <h2>5. Software &amp; Data Privacy</h2>
+            <p>Diomine Digital Systems software products (Diomine DH Auditor, Diomine MRN) operate entirely on your local machine. <strong>We do not collect, transmit, or have access to any data you process using our software.</strong> Your geological data stays in your own working environment. The only circumstance in which we would see your data is if you choose to send it to us yourself (for example, for consulting or technical support purposes).</p>
+
+            <h2>6. Children's Privacy</h2>
+            <p>Our website and services are not directed to individuals under the age of 13. We do not knowingly collect personal information from children. If you believe we have inadvertently collected such information, please contact us and we will promptly delete it.</p>
+
+            <h2>7. Data Security</h2>
+            <p>We take reasonable measures to protect the information collected through our website, including the use of HTTPS encryption for all pages. However, no method of internet transmission or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+
+            <h2>8. Your Rights</h2>
+            <p>Depending on your location, you may have rights regarding your personal data, including the right to access, correct, delete, or restrict the processing of your data. To exercise any of these rights, please contact us at the address below.</p>
+
+            <h2>9. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. We encourage you to review this page periodically.</p>
+
+            <h2>10. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please contact us:</p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:diominedigitalsystems@gmail.com">diominedigitalsystems@gmail.com</a></li>
+                <li><strong>WhatsApp:</strong> <a href="https://wa.me/2250545323078">+225 0545 323 078</a></li>
+                <li><strong>Website:</strong> <a href="https://www.diominedigitalsystems.com">www.diominedigitalsystems.com</a></li>
+            </ul>
+        </div>
+
+        <!-- FR -->
+        <div class="lang-fr">
+            <p>Diomine Digital Systems Sarl (&#171; nous &#187;, &#171; notre &#187;) exploite le site web <strong>www.diominedigitalsystems.com</strong>. Cette Politique de Confidentialite explique comment nous collectons, utilisons et protegeons les informations lorsque vous visitez notre site.</p>
+
+            <h2>1. Informations collectees</h2>
+            <p>Nous ne collectons aucune information personnelle a moins que vous ne la fournissiez volontairement (par exemple, via notre formulaire de contact ou par e-mail). Notre site peut collecter automatiquement des informations non personnelles, notamment le type de navigateur, le systeme d'exploitation, l'URL de provenance, les pages visitees et le temps passe sur les pages.</p>
+
+            <h2>2. Google AdSense et Publicite</h2>
+            <p>Nous utilisons <strong>Google AdSense</strong>, un service publicitaire tiers fourni par Google LLC, pour afficher des annonces sur notre site web. Google AdSense peut utiliser des cookies et des balises web pour diffuser des annonces basees sur vos visites precedentes sur ce site et sur d'autres sites internet.</p>
+            <p>L'utilisation de cookies publicitaires par Google permet a Google et a ses partenaires de diffuser des annonces basees sur votre visite sur notre site et/ou d'autres sites internet. Vous pouvez desactiver la publicite personnalisee en visitant les <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Parametres des annonces Google</a>. Vous pouvez egalement refuser les cookies tiers en visitant la <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">page de desactivation du Network Advertising Initiative</a>.</p>
+            <p>Pour plus d'informations sur la facon dont Google collecte et utilise les donnees, veuillez consulter la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialite de Google</a>.</p>
+
+            <h2>3. Cookies</h2>
+            <p>Notre site utilise des cookies aux fins suivantes :</p>
+            <ul>
+                <li><strong>Cookies publicitaires</strong> — places par Google AdSense pour diffuser des annonces pertinentes et mesurer les performances publicitaires.</li>
+                <li><strong>Cookies analytiques</strong> — pour comprendre comment les visiteurs interagissent avec notre site afin de l'ameliorer.</li>
+                <li><strong>Cookies fonctionnels</strong> — pour memoriser vos preferences telles que les parametres de langue et vos choix de consentement aux cookies.</li>
+            </ul>
+            <p>Vous pouvez controler ou desactiver les cookies via les parametres de votre navigateur. Notez que la desactivation des cookies peut affecter le fonctionnement de certaines fonctionnalites de notre site.</p>
+
+            <h2>4. Services tiers et liens</h2>
+            <p>Notre site peut contenir des liens vers ou des integrations avec des services tiers, notamment :</p>
+            <ul>
+                <li><strong>CinetPay</strong> — pour le traitement des dons et paiements par mobile money et par carte.</li>
+                <li><strong>Ko-fi</strong> — pour les dons de soutien volontaires.</li>
+                <li><strong>GitHub</strong> — pour les versions du logiciel et les depots de code source.</li>
+                <li><strong>YouTube</strong> — pour les videos tutorielles et de demonstration integrees.</li>
+                <li><strong>Google Maps</strong> — pour afficher la localisation de notre bureau.</li>
+                <li><strong>Google Forms</strong> — pour les inscriptions aux formations.</li>
+            </ul>
+            <p>Nous ne sommes pas responsables des pratiques de confidentialite ou du contenu de ces services externes. Nous vous encourageons a lire leurs politiques de confidentialite respectives avant de les utiliser.</p>
+
+            <h2>5. Logiciels et Confidentialite des donnees</h2>
+            <p>Les logiciels de Diomine Digital Systems (Diomine DH Auditor, Diomine MRN) fonctionnent entierement sur votre machine locale. <strong>Nous ne collectons, ne transmettons et n'avons acces a aucune donnee que vous traitez a l'aide de nos logiciels.</strong> Vos donnees geologiques restent dans votre propre environnement de travail. La seule circonstance dans laquelle nous verrions vos donnees est si vous choisissez de nous les envoyer vous-meme (par exemple, a des fins de consulting ou de support technique).</p>
+
+            <h2>6. Vie privee des enfants</h2>
+            <p>Notre site et nos services ne sont pas destines aux personnes de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnelles aupres d'enfants. Si vous pensez que nous avons collecte de telles informations par inadvertance, veuillez nous contacter et nous les supprimerons rapidement.</p>
+
+            <h2>7. Securite des donnees</h2>
+            <p>Nous prenons des mesures raisonnables pour proteger les informations collectees via notre site, y compris l'utilisation du chiffrement HTTPS pour toutes les pages. Cependant, aucune methode de transmission sur internet ou de stockage electronique n'est sure a 100%, et nous ne pouvons garantir une securite absolue.</p>
+
+            <h2>8. Vos droits</h2>
+            <p>Selon votre localisation, vous pouvez avoir des droits concernant vos donnees personnelles, y compris le droit d'acceder, de corriger, de supprimer ou de limiter le traitement de vos donnees. Pour exercer ces droits, veuillez nous contacter a l'adresse ci-dessous.</p>
+
+            <h2>9. Modifications de cette politique</h2>
+            <p>Nous pouvons mettre a jour cette Politique de Confidentialite de temps en temps. Toute modification sera publiee sur cette page avec une date de revision mise a jour. Nous vous encourageons a consulter cette page periodiquement.</p>
+
+            <h2>10. Nous contacter</h2>
+            <p>Si vous avez des questions concernant cette Politique de Confidentialite, veuillez nous contacter :</p>
+            <ul>
+                <li><strong>E-mail :</strong> <a href="mailto:diominedigitalsystems@gmail.com">diominedigitalsystems@gmail.com</a></li>
+                <li><strong>WhatsApp :</strong> <a href="https://wa.me/2250545323078">+225 0545 323 078</a></li>
+                <li><strong>Site web :</strong> <a href="https://www.diominedigitalsystems.com">www.diominedigitalsystems.com</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+            <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">A propos</a>
+            <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+            <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+            <a href="terms.html" class="lang-en">Terms</a><a href="terms.html" class="lang-fr">Conditions</a>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;margin-top:16px;letter-spacing:0.04em;">&copy; 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialite</a> et l'utilisation de cookies a des fins d'analyse et de publicite.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+        // Mobile nav toggle
+        var navShell = document.getElementById('navShell');
+        var burger = document.getElementById('burgerBtn');
+        if (burger) burger.addEventListener('click', function() { navShell.classList.toggle('open'); });
+    </script>
+</body>
+</html>
