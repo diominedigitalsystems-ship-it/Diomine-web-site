@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Building a Geological Database from Scratch — Best Practices for Small Mining Companies | Diomine Digital Systems Blog</title>
+    <meta name="description" content="Junior mining companies in Africa often start with Excel and outgrow them fast.">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/geological-database-best-practices.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Building a Geological Database from Scratch — Best Practices for Small Mining Companies">
+    <meta property="og:description" content="Junior mining companies in Africa often start with Excel and outgrow them fast.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/geological-database-best-practices.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Building a Geological Database from Scratch — Best Practices for Small Mining Companies",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-06",
+        "description": "Junior mining companies in Africa often start with Excel and outgrow them fast."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">DATA MANAGEMENT</span>
+                <span class="lang-fr">GESTION DES DONNÉES</span>
+            </div>
+            <h1>
+                <span class="lang-en">Building a Geological Database from Scratch — Best Practices for Small Mining Companies</span>
+                <span class="lang-fr">Construire une base de données géologiques à partir de zéro — Bonnes pratiques pour les petites sociétés minières</span>
+            </h1>
+            <div class="article-meta">
+                <div>
+                    <strong style="color:var(--quartz)">Newton Ibrahim Diomandé</strong><br>
+                    <span class="lang-en">Mining Geologist & CEO, Diomine Digital Systems</span>
+                    <span class="lang-fr">Géologue minier & PDG, Diomine Digital Systems</span>
+                </div>
+                <span style="color:var(--hairline)">|</span>
+                <span>2026-12-06</span>
+                <span style="color:var(--hairline)">|</span>
+                <span class="lang-en">10 min read</span>
+                <span class="lang-fr">10 min de lecture</span>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <div class="lang-en">
+<h2>The Excel trap</h2>
+<p>Every junior mining company I have worked with in Africa started the same way: collar coordinates in one Excel file, assay results in another, geological logs in a third. For the first 20 drillholes, this works fine. By hole 50, the files are too large to email. By hole 100, nobody remembers which version is current. By hole 200, there are three different "master" files maintained by three different geologists, none of which agree.</p>
+<p>I have seen this pattern on projects in Cote d'Ivoire, Burkina Faso, Guinea, and Ghana. The problem is not Excel itself — it is using Excel as a database when it was never designed to be one.</p>
+
+<h2>What makes a geological database different from a spreadsheet</h2>
+<ul>
+<li><strong>Referential integrity:</strong> Every assay record must reference a valid hole ID. A database enforces this automatically. Excel does not.</li>
+<li><strong>No duplicate records:</strong> A database can prevent two people from entering the same hole or the same assay interval.</li>
+<li><strong>Multi-user access:</strong> A database allows multiple geologists to enter data simultaneously without overwriting each other's work.</li>
+<li><strong>Audit trail:</strong> Who changed what, and when? A database tracks this automatically.</li>
+<li><strong>Data validation:</strong> Dip must be 0-90 degrees. Easting must be in the correct UTM zone. Sample depth must increase monotonically. A database enforces these rules at entry time.</li>
+</ul>
+
+<h2>Starting your database with Diomine 27</h2>
+<h3>Step 1 — Define your project</h3>
+<p>Create a new project with your project name, coordinate system (UTM zone — make sure this is correct from the start), and default units (meters for everything).</p>
+<h3>Step 2 — Import existing data</h3>
+<p>If you have existing data in Excel, the import wizard maps your column headers to database fields. The wizard will flag errors during import — missing hole IDs, duplicate intervals, coordinate outliers — so you can fix them before they enter the database.</p>
+<h3>Step 3 — Set up validation rules</h3>
+<p>Define the validation rules for your project: lithology code list, minimum and maximum coordinate ranges, allowable assay ranges, survey instrument types.</p>
+<h3>Step 4 — Establish data entry workflows</h3>
+<p>Who enters collar data? Who enters assays? Who enters geological logs? Define the workflow so that each person knows their responsibility and the data follows a consistent path from field to database.</p>
+
+<div class="warning-box">
+<strong>Common mistake:</strong> Starting with a complex database structure designed for a 1000-hole project when you only have 20 holes. Begin simple. Use the basic collar-survey-assay-lithology structure. Add complexity as the project grows and needs it. A database that is too complex for the current stage will not be maintained.
+</div>
+
+<h2>Backup and version control</h2>
+<p>Your geological database is the most valuable digital asset on your project.</p>
+<ul>
+<li><strong>Daily automated backups:</strong> Diomine 27 can create automatic daily backups to a specified folder. Set this to a cloud-synced folder if you have internet access.</li>
+<li><strong>Weekly off-site backups:</strong> Copy the database to a USB drive and store it in a different physical location from your computer.</li>
+<li><strong>Version naming:</strong> Use date-based naming: ProjectName_YYYYMMDD. Never use "final", "latest", or "v2".</li>
+</ul>
+
+<div class="tip-box">
+<strong>Next step:</strong> <a href="index.html#downloads" style="color:var(--verdite)">Download Diomine 27</a> and create your project database. The software includes a step-by-step setup wizard and sample datasets.
+</div>
+            </div>
+            <div class="lang-fr">
+<h2>Le piege Excel</h2>
+<p>Chaque junior miniere avec laquelle j'ai travaille en Afrique a commence de la meme facon : les coordonnees de col dans un fichier Excel, les resultats d'analyse dans un autre, les logs geologiques dans un troisieme. Pour les 20 premiers forages, ca marche. Au 50e trou, les fichiers sont trop volumineux pour etre envoyes par email. Au 100e, personne ne se rappelle quelle version est a jour. Au 200e, il y a trois fichiers « maitres » differents maintenus par trois geologues differents.</p>
+
+<h2>Ce qui rend une base de donnees geologiques differente d'un tableur</h2>
+<ul>
+<li><strong>Integrite referentielle :</strong> Chaque enregistrement d'analyse doit faire reference a un ID de trou valide. Une base de donnees impose cela automatiquement.</li>
+<li><strong>Pas de doublons :</strong> Une base de donnees peut empecher deux personnes d'entrer le meme trou ou le meme intervalle.</li>
+<li><strong>Acces multi-utilisateurs :</strong> Plusieurs geologues peuvent entrer des donnees simultanement sans ecraser le travail des autres.</li>
+<li><strong>Piste d'audit :</strong> Qui a change quoi, et quand ? Suivi automatique.</li>
+<li><strong>Validation des donnees :</strong> Le pendage doit etre 0-90 degres. L'est doit etre dans la bonne zone UTM.</li>
+</ul>
+
+<h2>Demarrer votre base de donnees avec Diomine 27</h2>
+<h3>Etape 1 — Definir votre projet</h3>
+<p>Creez un nouveau projet avec votre nom de projet, systeme de coordonnees (zone UTM), et unites par defaut.</p>
+<h3>Etape 2 — Importer les donnees existantes</h3>
+<p>L'assistant d'import fait correspondre vos en-tetes de colonnes aux champs de la base de donnees.</p>
+<h3>Etape 3 — Configurer les regles de validation</h3>
+<p>Definissez les regles de validation pour votre projet : liste des codes lithologiques, plages de coordonnees min/max.</p>
+<h3>Etape 4 — Etablir les workflows de saisie</h3>
+<p>Qui saisit les donnees de col ? Qui saisit les analyses ? Definissez le workflow clairement.</p>
+
+<div class="warning-box">
+<strong>Erreur courante :</strong> Commencer avec une structure de base de donnees complexe concue pour 1000 trous quand vous n'avez que 20 trous. Commencez simple. Ajoutez la complexite au fur et a mesure.
+</div>
+
+<h2>Sauvegarde et controle de version</h2>
+<ul>
+<li><strong>Sauvegardes automatiques quotidiennes :</strong> Diomine 27 peut creer des sauvegardes automatiques vers un dossier specifie.</li>
+<li><strong>Sauvegardes hors-site hebdomadaires :</strong> Copiez la base de donnees sur une cle USB dans un endroit physique different.</li>
+<li><strong>Nommage par date :</strong> Utilisez NomProjet_AAAAMMJJ. N'utilisez jamais « final » ou « dernier ».</li>
+</ul>
+
+<div class="tip-box">
+<strong>Prochaine etape :</strong> <a href="index.html#downloads" style="color:var(--verdite)">Telechargez Diomine 27</a> et creez votre base de donnees projet. Le logiciel inclut un assistant de configuration et des jeux de donnees echantillons.
+</div>
+            </div>
+        </div>
+    </article>
+
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+            <a href="drillhole-data-audit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">DATA QUALITY</span><span class="lang-fr">QUALITÉ DES DONNÉES</span></div>
+                <h3><span class="lang-en">How to Audit Drillhole Data Before 3D Modeling — A Field Geologist's Checklist</span><span class="lang-fr">Comment auditer les données de forage avant la modélisation 3D — Checklist du géologue de terrain</span></h3>
+                <p><span class="lang-en">Errors in collar surveys, downhole deviations and assay intervals propagate silently into every resource estimate....</span><span class="lang-fr">Les erreurs de levés de col, de déviations et d'intervalles d'analyse se propagent silencieusement dans chaque estimatio...</span></p>
+            </a>
+            <a href="xrf-mineralization-tracing.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">GEOCHEMISTRY</span><span class="lang-fr">GÉOCHIMIE</span></div>
+                <h3><span class="lang-en">XRF Mineralization Tracing: From Raw Readings to Geological Interpretation</span><span class="lang-fr">Traçage de minéralisation par XRF : des lectures brutes à l'interprétation géologique</span></h3>
+                <p><span class="lang-en">Portable XRF analyzers generate thousands of readings per day. The challenge is turning raw data into actionable geologi...</span><span class="lang-fr">Les analyseurs XRF portables génèrent des milliers de lectures par jour. Le défi est de transformer ces données brutes e...</span></p>
+            </a>
+            <a href="grade-control-open-pit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">MINING OPERATIONS</span><span class="lang-fr">OPÉRATIONS MINIÈRES</span></div>
+                <h3><span class="lang-en">Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27</span><span class="lang-fr">Contrôle des teneurs en mine à ciel ouvert — Workflow pratique avec Diomine 27</span></h3>
+                <p><span class="lang-en">Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions....</span><span class="lang-fr">Le contrôle des teneurs décide ce qui va au moulin et ce qui va au stérile. Se tromper coûte des millions....</span></p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>

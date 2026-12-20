@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Advanced Geostatistics in Resource Estimation — Grade Capping, Distributions and Swath Plot Validation | Diomine Digital Systems Blog</title>
+    <meta name="description" content="A resource estimate is only as reliable as the statistical treatment applied to the raw assay data. Master grade capping, distribution analysis, and swath plot ">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/advanced-geostatistics-resource-estimation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Advanced Geostatistics in Resource Estimation — Grade Capping, Distributions and Swath Plot Validation">
+    <meta property="og:description" content="A resource estimate is only as reliable as the statistical treatment applied to the raw assay data. Master grade capping, distribution analysis, and swath plot validation.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/advanced-geostatistics-resource-estimation.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Advanced Geostatistics in Resource Estimation — Grade Capping, Distributions and Swath Plot Validation",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-20",
+        "description": "A resource estimate is only as reliable as the statistical treatment applied to the raw assay data. Master grade capping, distribution analysis, and swath plot validation."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">GEOSTATISTICS</span>
+                <span class="lang-fr">GÉOSTATISTIQUE</span>
+            </div>
+            <h1>
+                <span class="lang-en">Advanced Geostatistics in Resource Estimation — Grade Capping, Distributions and Swath Plot Validation</span>
+                <span class="lang-fr">Géostatistique avancée en estimation de ressources — Écrêtage des teneurs, distributions et validation par Swath Plots</span>
+            </h1>
+            <div class="article-meta">
+                <div>
+                    <strong style="color:var(--quartz)">Newton Ibrahim Diomandé</strong><br>
+                    <span class="lang-en">Mining Geologist & CEO, Diomine Digital Systems</span>
+                    <span class="lang-fr">Géologue minier & PDG, Diomine Digital Systems</span>
+                </div>
+                <span style="color:var(--hairline)">|</span>
+                <span>2026-12-20</span>
+                <span style="color:var(--hairline)">|</span>
+                <span class="lang-en">15 min read</span>
+                <span class="lang-fr">15 min de lecture</span>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <div class="lang-en">
+<h2>Why statistics can make or break a resource estimate</h2>
+<p>A resource estimate is only as reliable as the statistical treatment applied to the raw assay data. I have reviewed resource models from projects across West Africa — Tongon, Ity, Sissingue, and numerous early-stage exploration targets in the Birimian of Cote d'Ivoire, Burkina Faso, and Guinea — and the most common source of error is not the geological model. It is the statistical handling of grade data: specifically, the failure to properly cap outliers, recognize mixed populations, and validate the final block model.</p>
+<p>This article covers the advanced statistical concepts that every resource geologist needs to master, based on our training curriculum at Diomine Digital Systems and the tools available in Diomine 27.</p>
+
+<h2>1. Grade capping (top-cutting): protecting against the nugget effect</h2>
+<p>Grade capping consists of reducing extreme high-grade assay values to a designated maximum value. In resource estimation, a few extreme outliers can disproportionately influence the mean and lead to overestimation of total metal content.</p>
+
+<h3>The objective</h3>
+<p>Minimize the impact of samples affected by the nugget effect and ensure a conservative, realistic estimate. Without capping, a phenomenon called <strong>grade smearing</strong> occurs — a single high-grade sample artificially inflates the grade of many surrounding blocks during interpolation.</p>
+
+<h3>Determining the capping threshold</h3>
+<p>The choice of a capping threshold must be supported by statistical evidence. The common methods include:</p>
+<ul>
+<li><strong>Histogram analysis:</strong> Look for the "tail" of the distribution. The cap is often applied where sample frequency becomes dispersed or disconnected from the main population.</li>
+<li><strong>Log-probability plots:</strong> This is the industry standard method. By plotting cumulative frequency on a logarithmic scale, you look for breaks or sharp slope changes at the upper extreme (generally between the 95th and 99.9th percentiles). These breaks often indicate a distinct population of extreme values.</li>
+<li><strong>Mean vs. grade diagrams:</strong> Analyze how the mean and coefficient of variation (CV) evolve as the capping threshold is lowered. A stable CV (generally below 1.5 or 2.0, depending on deposit type) suggests an appropriate cap.</li>
+</ul>
+
+<h3>Implementation strategies</h3>
+<p>There are two principal methods for handling outlier values in mining software:</p>
+<ol>
+<li><strong>Top-capping:</strong> All values above the threshold (e.g., 20 g/t) are replaced by that threshold. This is the most common practice.</li>
+<li><strong>High-grade restriction:</strong> The original high grade is preserved, but its influence is restricted to a very small search radius (e.g., 5 m or 10 m) during interpolation.</li>
+</ol>
+
+<div class="warning-box">
+<strong>Metal loss threshold:</strong> This is the economic justification for capping. It measures the theoretical quantity of metal "removed" to make the model robust and realistic.<br>
+<strong>Metal loss (%) = ((Uncapped mean - Capped mean) / Uncapped mean) x 100</strong><br><br>
+<strong>1-5%:</strong> Normal — safely handles outliers without destroying project value.<br>
+<strong>5-10%:</strong> Significant — typical of nugget-effect gold deposits, requires solid statistical justification (via log-probability plots).<br>
+<strong>&gt; 15%:</strong> Aggressive — a "red flag" zone suggesting either excessive capping or poor geological domaining.
+</div>
+
+<h2>2. Sample distributions and their impact on estimation</h2>
+<p>Understanding the shape of your grade distribution is fundamental. Each distribution type has different implications for how you treat the data.</p>
+
+<h3>Normal distribution</h3>
+<p>A perfectly symmetrical, unimodal distribution where mean, median and mode are equal. Rarely observed in raw grade data (especially for gold), but often obtained after applying a Gaussian transformation for advanced geostatistics such as multi-Gaussian kriging.</p>
+
+<h3>Unimodal distribution</h3>
+<p>A distribution with a single peak (mode). It represents a single statistical population and is the absolute reference ("gold standard") for estimation. It indicates that your geological domaining was successful and the mineralization comes from a single event. You can confidently calculate a single mean and a single capping threshold for this domain.</p>
+
+<h3>Bimodal distribution</h3>
+<p>A distribution with two distinct peaks — this is a major "alarm signal" in resource estimation. It indicates that two different geological populations have been mixed in the same dataset (e.g., high-grade vein samples mixed with low-grade disseminated wallrock, or oxidized ore mixed with fresh sulfide). Applying a single capping value will introduce bias. <strong>The solution:</strong> stop and perform geological domaining (data separation) until each sub-domain becomes unimodal.</p>
+
+<h3>Multimodal distribution</h3>
+<p>Three or more peaks, suggesting a highly complex environment with multiple mineralizing pulses or structural controls. Standard linear estimation (ordinary kriging) will likely fail here because the variance is too high. These distributions require advanced partitioning or hard boundaries in your block model.</p>
+
+<h2>3. Skewness — the hidden risk in gold estimation</h2>
+<h3>Positive skewness (right-skewed)</h3>
+<p>This is the most common distribution in precious metal deposits (gold, silver). The distribution has a long "tail" of high values on the right side, with the mean significantly greater than the median (Mode &lt; Median &lt; Mean). The impacts on estimation are severe:</p>
+<ul>
+<li><strong>Overestimation risk:</strong> A few "nuggets" can artificially inflate the average grade over a large rock volume.</li>
+<li><strong>Grade smearing:</strong> Without capping, these outlier values will "spread" to low-grade or barren blocks during estimation.</li>
+<li><strong>Instability:</strong> The mean is extremely sensitive — adding a single high-grade drillhole can change the entire resource result.</li>
+</ul>
+
+<h3>Negative skewness (left-skewed)</h3>
+<p>Less common in raw grade data, but can occur in contexts such as iron ore or high-grade industrial minerals. The tail is on the left side, meaning most samples are high-grade, with a few low outliers. This can indicate that the geologist has not successfully excluded "internal waste" or dilution from the mineralized envelope.</p>
+
+<h2>4. Key statistical parameters and their interpretation</h2>
+<h3>Central tendency</h3>
+<ul>
+<li><strong>Mean:</strong> Extremely sensitive to high-grade outliers. In asymmetric gold deposits, the mean is often "pulled" upward, creating an overestimation risk.</li>
+<li><strong>Median:</strong> More robust than the mean. If the mean is significantly higher than the median, this is a clear sign of a strongly asymmetric distribution.</li>
+<li><strong>Mode:</strong> The most frequent value. Helps identify whether the domain is truly unimodal or bimodal.</li>
+</ul>
+
+<h3>Dispersion measures</h3>
+<ul>
+<li><strong>Standard deviation and variance:</strong> Measure the spread of grades around the mean. High variance equals high uncertainty.</li>
+<li><strong>Coefficient of variation (CV = standard deviation / mean):</strong> This is the most important "rule of thumb" in geostatistics.
+<ul>
+<li><strong>CV &lt; 1.2:</strong> Low variability — the deposit is relatively easy to estimate.</li>
+<li><strong>CV &gt; 1.5-2.0:</strong> High variability — grade capping is mandatory to stabilize the estimation.</li>
+</ul></li>
+</ul>
+
+<h3>Shape parameters</h3>
+<ul>
+<li><strong>Skewness:</strong> Measures the asymmetry of the grade distribution. A strong positive skewness means a small number of samples contain a disproportionate share of total metal.</li>
+<li><strong>Kurtosis:</strong> Measures the "thickness" of the tails. A high kurtosis (leptokurtic) indicates frequent extreme values — the most dangerous and common situation in precious metal deposits. If your kurtosis is elevated (values of 10, 50, or even 100+), your mean is unstable and one or two "super-samples" could represent 20% of total estimated metal.</li>
+</ul>
+
+<h2>5. Swath plots — validating the block model</h2>
+<p>A swath plot is a one-dimensional directional profile. The deposit is sliced into "swaths" along a specific axis (X, Y, or Z). For each slice, the input data mean is compared to the estimated block model mean.</p>
+
+<h3>The three components</h3>
+<ul>
+<li><strong>Raw composites:</strong> The mean of your drillhole samples. This line is generally the most "jagged" because it reflects raw variability.</li>
+<li><strong>Declustered composites:</strong> The "truth" — samples adjusted for spatial clustering. The block model should follow this line as closely as possible.</li>
+<li><strong>Block model grade:</strong> The final estimation. This line should be smoother than the composites (due to kriging/interpolation) but should follow the same peaks and troughs.</li>
+</ul>
+
+<h3>Diagnosing problems from swath plots</h3>
+<ul>
+<li><strong>Over-smoothing:</strong> If the block model line is nearly flat while the composite line is highly variable, you have over-smoothed the data. Cause: search radius too large, or too many samples used per block. Impact: mine-to-mill reconciliation problems.</li>
+<li><strong>Global bias:</strong> If the block model line is consistently above or below the composites across the entire plot. Cause: inappropriate grade capping or poor geological domaining. Impact: you are declaring more (or less) metal than actually exists.</li>
+<li><strong>Geostatistical link:</strong> If the block model line is significantly higher than the composites at high-grade peaks, your grade capping was insufficient. If a swath plot shows a massive discontinuity at a specific coordinate, this may indicate that your flagging was incorrect and you are mixing two different mineralized populations.</li>
+</ul>
+
+<div class="tip-box">
+<strong>Practical workflow with Diomine 27:</strong> Import your drillhole data into Diomine 27, generate statistical summaries including histograms, CV calculations, and percentile analyses. Use the DH Auditor module to flag inconsistencies before they enter the resource estimation pipeline. <a href="index.html#downloads" style="color:var(--verdite)">Download Diomine 27</a> — it is free, with no registration required.
+</div>
+            </div>
+            <div class="lang-fr">
+<h2>Pourquoi les statistiques peuvent faire ou defaire une estimation de ressources</h2>
+<p>Une estimation de ressources n'est fiable qu'a hauteur du traitement statistique applique aux donnees brutes d'analyse. J'ai examine des modeles de ressources provenant de projets a travers l'Afrique de l'Ouest — Tongon, Ity, Sissingue et de nombreuses cibles d'exploration dans le Birimien de Cote d'Ivoire, du Burkina Faso et de Guinee — et la source d'erreur la plus frequente n'est pas le modele geologique. C'est le traitement statistique des donnees de teneur : en particulier, l'echec a correctement ecreter les valeurs aberrantes, reconnaitre les populations melangees et valider le modele de blocs final.</p>
+<p>Cet article couvre les concepts statistiques avances que tout geologue de ressources doit maitriser, bases sur notre programme de formation chez Diomine Digital Systems et les outils disponibles dans Diomine 27.</p>
+
+<h2>1. Ecretage des teneurs (grade capping) : se proteger contre l'effet pepite</h2>
+<p>L'ecretage des teneurs consiste a ramener les valeurs extremes a haute teneur a une valeur maximale designee. Dans l'estimation des ressources minerales, quelques valeurs extremes peuvent influencer de facon disproportionnee la moyenne et conduire a une surestimation de la teneur metallique totale.</p>
+
+<h3>L'objectif</h3>
+<p>Minimiser l'impact des echantillons lies a l'effet pepite (nugget effect) et garantir une estimation conservatrice et realiste. Sans ecretage, un phenomene de « lissage excessif » (smearing) se produit — un echantillon a haute teneur gonfle artificiellement la teneur de nombreux blocs environnants.</p>
+
+<h3>Determiner le seuil d'ecretage</h3>
+<p>Le choix d'un seuil d'ecretage doit s'appuyer sur des preuves statistiques. Les methodes courantes incluent :</p>
+<ul>
+<li><strong>Analyse d'histogramme :</strong> Rechercher la « queue » de la distribution. L'ecretage est souvent applique la ou la frequence des echantillons devient dispersee ou deconnectee de la population principale.</li>
+<li><strong>Diagrammes log-probabilite :</strong> C'est la methode standard de l'industrie. En tracant la frequence cumulee sur une echelle logarithmique, on recherche des ruptures ou changements marques de pente a l'extremite superieure (generalement entre les 95e et 99,9e percentiles).</li>
+<li><strong>Diagrammes moyenne vs teneur :</strong> Analyser comment la moyenne et le coefficient de variation (CV) evoluent a mesure que le seuil d'ecretage est abaisse. Un CV stable (generalement inferieur a 1,5 ou 2,0) suggere un ecretage approprie.</li>
+</ul>
+
+<h3>Strategies de mise en oeuvre</h3>
+<p>Il existe deux methodes principales pour traiter les valeurs aberrantes :</p>
+<ol>
+<li><strong>Ecretage plafonne (Top-Capping) :</strong> Toutes les valeurs superieures au seuil (ex. 20 g/t) sont remplacees par ce seuil. C'est la pratique la plus courante.</li>
+<li><strong>Restriction de la haute teneur :</strong> La teneur elevee d'origine est conservee, mais son influence est restreinte a un tres petit rayon de recherche (ex. 5 m ou 10 m) lors de l'interpolation.</li>
+</ol>
+
+<div class="warning-box">
+<strong>Seuil de perte de metal :</strong> C'est la justification economique de l'ecretage. Elle mesure la quantite de metal « theorique » retiree pour rendre le modele fiable et realiste.<br>
+<strong>Perte de metal (%) = ((Moyenne non ecretee - Moyenne ecretee) / Moyenne non ecretee) x 100</strong><br><br>
+<strong>1 a 5 % :</strong> Normal — gere efficacement les valeurs aberrantes sans detruire la valeur du projet.<br>
+<strong>5 a 10 % :</strong> Significatif — typique des gisements auriferes a fort effet pepite, necessite une justification statistique solide.<br>
+<strong>&gt; 15 % :</strong> Agressif — « zone d'alerte » suggerant soit un ecretage trop severe, soit un domainage geologique de mauvaise qualite.
+</div>
+
+<h2>2. Distributions d'echantillons et impact sur l'estimation</h2>
+<p>Comprendre la forme de votre distribution de teneurs est fondamental. Chaque type de distribution a des implications differentes.</p>
+
+<h3>Distribution normale</h3>
+<p>Une distribution parfaitement symetrique et unimodale ou la moyenne, la mediane et le mode sont tous egaux. Rarement observee dans les donnees brutes de teneur (en particulier pour l'or), mais souvent obtenue apres application d'une transformation gaussienne pour la geostatistique avancee telle que le krigeage multi-gaussien.</p>
+
+<h3>Distribution unimodale</h3>
+<p>Une distribution possedant un seul pic (mode). Elle represente une population statistique unique. C'est la reference absolue pour l'estimation. Elle indique que votre domainage geologique est reussi et que la mineralisation provient d'un seul evenement.</p>
+
+<h3>Distribution bimodale</h3>
+<p>Une distribution presentant deux pics distincts — c'est un « signal d'alarme » majeur en estimation de ressources. Elle indique que deux populations geologiques differentes ont ete melangees dans un meme jeu de donnees. <strong>Solution :</strong> il faut imperativement s'arreter et effectuer un domainage geologique (separation des donnees) jusqu'a ce que chaque sous-domaine devienne unimodal.</p>
+
+<h3>Distribution multimodale</h3>
+<p>Trois pics ou plus, suggerant un environnement hautement complexe avec plusieurs pulsations mineralisatrices ou controles structuraux. L'estimation lineaire standard (krigeage ordinaire) echouera probablement ici.</p>
+
+<h2>3. Asymetrie (skewness) — le risque cache dans l'estimation de l'or</h2>
+<h3>Asymetrie positive (etalee a droite)</h3>
+<p>C'est la distribution la plus frequente dans les gisements de metaux precieux (or, argent). La distribution presente une longue « queue » de valeurs elevees du cote droit (Mode &lt; Mediane &lt; Moyenne). Les impacts sur l'estimation sont severes :</p>
+<ul>
+<li><strong>Risque de surestimation :</strong> quelques « pepites » peuvent gonfler artificiellement la teneur moyenne d'un grand volume de roche.</li>
+<li><strong>Lissage des teneurs (grade smearing) :</strong> sans ecretage, ces valeurs aberrantes « etaleront » les hautes teneurs vers des blocs a basse teneur.</li>
+<li><strong>Instabilite :</strong> la moyenne est extremement sensible ; l'ajout d'un seul forage a haute teneur peut modifier l'ensemble du resultat.</li>
+</ul>
+
+<h3>Asymetrie negative (etalee a gauche)</h3>
+<p>Moins frequente dans les donnees brutes, mais peut survenir dans des contextes comme le minerai de fer ou les mineraux industriels a haute teneur. La queue est du cote gauche — la plupart des echantillons sont a haute teneur avec quelques valeurs aberrantes a basse teneur.</p>
+
+<h2>4. Parametres statistiques cles et leur interpretation</h2>
+<h3>Tendance centrale</h3>
+<ul>
+<li><strong>Moyenne :</strong> Extremement sensible aux valeurs aberrantes. Dans les gisements auriferes asymetriques, la moyenne est souvent « tiree » vers le haut, creant un risque de surestimation.</li>
+<li><strong>Mediane :</strong> Plus robuste que la moyenne. Si la moyenne est nettement superieure a la mediane, c'est un signe clair d'une distribution fortement asymetrique.</li>
+<li><strong>Mode :</strong> La valeur la plus frequente. Aide a identifier si le domaine est vraiment unimodal ou bimodal.</li>
+</ul>
+
+<h3>Mesures de dispersion (fiabilite)</h3>
+<ul>
+<li><strong>Ecart-type et variance :</strong> Mesurent l'ecart des teneurs par rapport a la moyenne. Une variance elevee equivaut a une forte incertitude.</li>
+<li><strong>Coefficient de variation (CV = ecart-type / moyenne) :</strong> C'est la « regle empirique » la plus determinante en geostatistique.
+<ul>
+<li><strong>CV &lt; 1,2 :</strong> Faible variabilite ; le gisement est relativement facile a estimer.</li>
+<li><strong>CV &gt; 1,5-2,0 :</strong> Forte variabilite ; l'ecretage des teneurs est obligatoire.</li>
+</ul></li>
+</ul>
+
+<h3>Parametres de forme</h3>
+<ul>
+<li><strong>Asymetrie (Skewness) :</strong> Mesure l'asymetrie de la distribution des teneurs. Une forte asymetrie positive indique qu'un petit nombre d'echantillons contient une part disproportionnee du metal total.</li>
+<li><strong>Kurtosis :</strong> Mesure l'« epaisseur » des queues de la distribution. Un kurtosis eleve (leptokurtique) indique que les valeurs aberrantes sont frequentes et extremes. Si votre kurtosis depasse 10, 50, voire 100, votre moyenne est instable et un ou deux « super-echantillons » pourraient representer 20 % du metal total estime.</li>
+</ul>
+
+<h2>5. Swath plots — valider le modele de blocs</h2>
+<p>Un swath plot est un profil directionnel unidimensionnel. Le gisement est decoupe en « tranches » (swaths) le long d'un axe specifique (X, Y ou Z). Pour chaque tranche, la teneur moyenne des donnees d'entree est comparee a la teneur moyenne des blocs estimes.</p>
+
+<h3>Les trois composantes</h3>
+<ul>
+<li><strong>Composites bruts :</strong> La teneur moyenne de vos echantillons de forage. Cette ligne est generalement la plus « dentelee ».</li>
+<li><strong>Composites de-clusterises :</strong> La « verite » — les donnees ajustees pour le regroupement spatial. Le modele de blocs devrait suivre cette ligne le plus fidelement possible.</li>
+<li><strong>Teneur du modele de blocs :</strong> L'estimation finale. Cette ligne doit etre plus « lisse » que les composites mais respecter les memes pics et creux.</li>
+</ul>
+
+<h3>Diagnostiquer les problemes a partir des swath plots</h3>
+<ul>
+<li><strong>Sur-lissage (Over-Smoothing) :</strong> Si la ligne du modele de blocs est presque plate alors que la ligne des composites est tres variable, vous avez sur-lisse les donnees. Cause : rayon de recherche trop grand. Impact : difficultes de reconciliation mine-usine.</li>
+<li><strong>Biais global :</strong> Si la ligne du modele de blocs est constamment au-dessus ou en dessous des composites. Cause : ecretage inapproprie ou domainage de mauvaise qualite. Impact : vous declarez plus (ou moins) de metal que ce qui existe reellement.</li>
+<li><strong>Lien geostatistique :</strong> Si la ligne du modele de blocs est significativement plus elevee que les composites aux pics de haute teneur, votre ecretage etait insuffisant. Si le swath plot montre une discontinuite massive a une coordonnee specifique, votre flagging etait probablement incorrect.</li>
+</ul>
+
+<div class="tip-box">
+<strong>Workflow pratique avec Diomine 27 :</strong> Importez vos donnees de forage dans Diomine 27, generez des resumes statistiques incluant histogrammes, calculs de CV et analyses de percentiles. Utilisez le module DH Auditor pour signaler les incoherences avant qu'elles n'entrent dans le pipeline d'estimation de ressources. <a href="index.html#downloads" style="color:var(--verdite)">Telechargez Diomine 27</a> — il est gratuit, sans inscription requise.
+</div>
+            </div>
+        </div>
+    </article>
+
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+            <a href="drillhole-data-audit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">DATA QUALITY</span><span class="lang-fr">QUALITÉ DES DONNÉES</span></div>
+                <h3><span class="lang-en">How to Audit Drillhole Data Before 3D Modeling — A Field Geologist's Checklist</span><span class="lang-fr">Comment auditer les données de forage avant la modélisation 3D — Checklist du géologue de terrain</span></h3>
+                <p><span class="lang-en">Errors in collar surveys, downhole deviations and assay intervals propagate silently into every resource estimate....</span><span class="lang-fr">Les erreurs de levés de col, de déviations et d'intervalles d'analyse se propagent silencieusement dans chaque estimatio...</span></p>
+            </a>
+            <a href="xrf-mineralization-tracing.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">GEOCHEMISTRY</span><span class="lang-fr">GÉOCHIMIE</span></div>
+                <h3><span class="lang-en">XRF Mineralization Tracing: From Raw Readings to Geological Interpretation</span><span class="lang-fr">Traçage de minéralisation par XRF : des lectures brutes à l'interprétation géologique</span></h3>
+                <p><span class="lang-en">Portable XRF analyzers generate thousands of readings per day. The challenge is turning raw data into actionable geologi...</span><span class="lang-fr">Les analyseurs XRF portables génèrent des milliers de lectures par jour. Le défi est de transformer ces données brutes e...</span></p>
+            </a>
+            <a href="grade-control-open-pit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">MINING OPERATIONS</span><span class="lang-fr">OPÉRATIONS MINIÈRES</span></div>
+                <h3><span class="lang-en">Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27</span><span class="lang-fr">Contrôle des teneurs en mine à ciel ouvert — Workflow pratique avec Diomine 27</span></h3>
+                <p><span class="lang-en">Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions....</span><span class="lang-fr">Le contrôle des teneurs décide ce qui va au moulin et ce qui va au stérile. Se tromper coûte des millions....</span></p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>

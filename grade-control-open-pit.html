@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27 | Diomine Digital Systems Blog</title>
+    <meta name="description" content="Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions.">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/grade-control-open-pit.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27">
+    <meta property="og:description" content="Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/grade-control-open-pit.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-14",
+        "description": "Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">MINING OPERATIONS</span>
+                <span class="lang-fr">OPÉRATIONS MINIÈRES</span>
+            </div>
+            <h1>
+                <span class="lang-en">Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27</span>
+                <span class="lang-fr">Contrôle des teneurs en mine à ciel ouvert — Workflow pratique avec Diomine 27</span>
+            </h1>
+            <div class="article-meta">
+                <div>
+                    <strong style="color:var(--quartz)">Newton Ibrahim Diomandé</strong><br>
+                    <span class="lang-en">Mining Geologist & CEO, Diomine Digital Systems</span>
+                    <span class="lang-fr">Géologue minier & PDG, Diomine Digital Systems</span>
+                </div>
+                <span style="color:var(--hairline)">|</span>
+                <span>2026-12-14</span>
+                <span style="color:var(--hairline)">|</span>
+                <span class="lang-en">11 min read</span>
+                <span class="lang-fr">11 min de lecture</span>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <div class="lang-en">
+<h2>Why grade control is the most expensive mistake in mining</h2>
+<p>At Tongon (Barrick Gold, northern Côte d'Ivoire), I watched a single misclassified blast send 12,000 tonnes of 2.1 g/t ore to the waste dump. The error was not in the laboratory or the block model — it was in the grade control workflow. The blast-hole samples had been collected correctly, assayed on time, and entered into the database. But the ore-waste boundary was drawn using the previous blast's polygon instead of the updated one. By the time the reconciliation flagged the discrepancy, the ore was buried under three lifts of waste.</p>
+<p>That incident cost roughly 800 ounces of gold — about $1.5 million at the time. It was entirely preventable. And versions of this mistake happen on open pit gold mines across West Africa every month, because grade control is treated as a routine task rather than the critical decision point it actually is.</p>
+<p>Grade control is where geology meets economics. Every blast, the mine geologist makes a binary decision: ore or waste. That decision determines what goes to the processing plant and what goes to the dump. Get it right, and the plant receives the grade it expects. Get it wrong, and you either dilute the mill feed with waste (reducing recovery and throughput) or send payable material to the dump (losing revenue permanently).</p>
+
+<h2>Step 1 — Blast-hole sampling protocol</h2>
+<p>The foundation of grade control is the blast-hole sample. In a typical open pit gold mine, each blast pattern contains 200 to 500 blast holes drilled on a 5×5 m or 6×6 m pattern. Each hole produces a cone of drill cuttings that must be sampled consistently.</p>
+<h3>Collection method</h3>
+<ul>
+<li><strong>Cone splitting vs. grab sampling:</strong> I have worked on mines that use both methods. Cone splitting — where you collect material from opposite quadrants of the drill cuttings cone — is more representative but slower. Grab sampling is faster but introduces a selection bias. At Ity (Endeavour Mining), we switched from grab sampling to systematic cone splitting and saw a 15% reduction in grade control variance. The extra 20 minutes per blast pattern paid for itself many times over.</li>
+<li><strong>Sample interval:</strong> Most mines sample the full hole as a single composite. For benches deeper than 10 meters, I recommend splitting into two intervals (top half and bottom half). This gives you vertical grade control within the bench, which is critical when the ore-waste boundary is not horizontal.</li>
+<li><strong>Sample weight:</strong> Collect at least 3 kg per sample. Less than that, and you risk nugget-effect errors — especially in coarse-gold deposits like those at Sissingué (Perseus Mining), where a single visible gold grain can dominate a small sample.</li>
+</ul>
+
+<div class="tip-box">
+<strong>Field tip:</strong> Number your sample bags before going to the blast pattern, not during collection. At Tongon, we reduced sample mix-up errors by 90% simply by pre-numbering bags in the sample preparation room, laid out in the same spatial order as the blast pattern. Each bag gets the blast ID, row number, and hole number written on it before anyone goes to the pit.
+</div>
+
+<h2>Step 2 — Sample preparation and assay turnaround</h2>
+<p>Grade control operates on a strict timeline. The blast is drilled, sampled, and loaded with explosives. The mine plan needs the ore-waste boundary before the blast is fired — typically within 24 to 48 hours of drilling. This means sample preparation and assay must be fast.</p>
+<h3>On-site laboratory vs. fire assay</h3>
+<ul>
+<li><strong>Screen fire assay</strong> is the gold standard (pun intended) for accuracy, but takes 3-5 days at a commercial laboratory. This is too slow for grade control.</li>
+<li><strong>On-site bottle roll or LeachWELL:</strong> Most operating mines in West Africa use a cyanide leach method (bottle roll or LeachWELL) for grade control. Turnaround is 12-24 hours. The method has a known negative bias compared to fire assay (typically 5-15% lower recovery), but it is consistent, and you can apply a correction factor derived from your QA/QC program.</li>
+<li><strong>Portable XRF for pre-screening:</strong> On some projects, I use pXRF readings on blast-hole samples as a rapid pre-screen. The XRF cannot measure gold directly, but high arsenic readings reliably flag mineralized zones. This lets you prioritize which samples need urgent assay and which can wait.</li>
+</ul>
+
+<h2>Step 3 — Ore-waste boundary delineation</h2>
+<p>This is the critical step — where the geologist draws the line between ore and waste. The boundary is a polygon (or set of polygons) on the bench plan that defines which blast holes are ore and which are waste. The excavator operator follows this polygon.</p>
+<h3>Methods I have used</h3>
+<ul>
+<li><strong>Manual polygons on printed plans:</strong> The traditional method. The geologist prints the blast pattern with assay results, draws polygons by hand, and gives the plan to the mining engineer. This is still used on many small mines. The problem is that it depends entirely on the geologist's judgment and experience, and there is no digital record of the decision logic.</li>
+<li><strong>Inverse distance or kriging estimation:</strong> Interpolate the blast-hole assays onto a regular grid and contour at the cutoff grade. This gives a mathematically defensible boundary but can produce complex, impractical polygons that an excavator operator cannot follow.</li>
+<li><strong>Diomine 27 grade control module:</strong> In Diomine 27, we combine both approaches. The software interpolates blast-hole data using inverse distance weighting, generates a grade surface for the bench, and then simplifies the ore-waste boundary into practical polygons that follow the blast pattern geometry. The geologist can adjust the boundary manually, and every adjustment is logged with a reason.</li>
+</ul>
+
+<div class="warning-box">
+<strong>Common mistake:</strong> Drawing the ore-waste boundary to include every blast hole that assayed above cutoff, regardless of spatial context. A single high-grade hole surrounded by waste-grade holes is likely a sample error or a narrow vein that the excavator cannot selectively mine. I call this "chasing phantoms" — it wastes dig time and contaminates ore with the waste you dig through to reach it. Unless the blast-hole spacing confirms the continuity, treat isolated high-grade holes with skepticism.
+</div>
+
+<h2>Step 4 — Dig direction and excavator guidance</h2>
+<p>The best grade control polygon in the world is useless if the excavator operator does not follow it. Communication between the geology team and the mining team is where grade control succeeds or fails in practice.</p>
+<ul>
+<li><strong>Digital polygons on GPS screens:</strong> Modern mines equip excavators with GPS displays that show the ore-waste boundary in real time. The operator can see exactly where the boundary is relative to the bucket. At Ity, we implemented this system and reduced ore loss by an estimated 8%.</li>
+<li><strong>Physical markers:</strong> On mines without GPS guidance, the geology team physically marks the ore-waste boundary on the bench with painted stakes, flagging tape, or lime lines. The challenge is that blasting displaces the markers. I recommend placing markers 2 meters outside the ore boundary — the blast movement typically shifts material 1-2 meters in the direction of the free face, so the offset compensates.</li>
+<li><strong>Geologist presence during digging:</strong> There is no substitute for having a geologist on the bench during ore excavation. The geologist can adjust the boundary in real time based on the exposed geology — lithology changes, alteration intensity, visible sulfides — that the blast-hole assays did not capture.</li>
+</ul>
+
+<h2>Step 5 — Reconciliation and continuous improvement</h2>
+<p>Grade control does not end when the ore reaches the ROM pad. Reconciliation — comparing what grade control predicted against what the plant actually processed — is how you measure and improve your grade control accuracy over time.</p>
+<h3>Key reconciliation metrics</h3>
+<ul>
+<li><strong>Tonnes factor:</strong> Predicted ore tonnes vs. actual ore tonnes delivered to the plant. A consistent positive bias (more tonnes than predicted) suggests the cutoff boundary is too generous. A negative bias suggests ore is being left behind.</li>
+<li><strong>Grade factor:</strong> Predicted grade vs. actual mill head grade. At Tongon, our grade factor was 0.92 (we consistently over-predicted grade by 8%). This was partly due to dilution at the ore-waste boundary and partly due to the negative bias of our LeachWELL assay method.</li>
+<li><strong>Metal factor:</strong> Predicted metal content vs. actual recovered metal. This is the ultimate measure — did you recover what you said you would?</li>
+</ul>
+<p>In Diomine 27, the reconciliation module tracks these factors blast by blast, bench by bench, and pit by pit. Over time, patterns emerge — certain geological domains consistently over- or under-predict, certain geologists draw tighter or looser boundaries, certain blast patterns produce more dilution. These patterns are the basis for calibrating your grade control workflow.</p>
+
+<div class="tip-box">
+<strong>Next step:</strong> <a href="index.html#downloads" style="color:var(--verdite)">Download Diomine 27</a> to access the integrated grade control module. Import your blast-hole data, generate ore-waste polygons, and track reconciliation metrics — all in one platform, free of charge.
+</div>
+            </div>
+            <div class="lang-fr">
+<h2>Pourquoi le contrôle des teneurs est l'erreur la plus coûteuse en exploitation minière</h2>
+<p>À Tongon (Barrick Gold, nord de la Côte d'Ivoire), j'ai vu un seul tir mal classifié envoyer 12 000 tonnes de minerai à 2,1 g/t au stérile. L'erreur ne se trouvait ni au laboratoire ni dans le modèle de blocs — elle était dans le workflow de contrôle des teneurs. Les échantillons de trous de tir avaient été correctement prélevés, analysés à temps et saisis dans la base de données. Mais la limite minerai-stérile avait été tracée avec le polygone du tir précédent au lieu du polygone actualisé. Quand la réconciliation a signalé l'écart, le minerai était enseveli sous trois passes de stérile.</p>
+<p>Cet incident a coûté environ 800 onces d'or — soit environ 1,5 million de dollars à l'époque. Il était entièrement évitable. Et des versions de cette erreur se produisent chaque mois sur les mines à ciel ouvert d'or en Afrique de l'Ouest, parce que le contrôle des teneurs est traité comme une tâche routinière plutôt que comme le point de décision critique qu'il est réellement.</p>
+<p>Le contrôle des teneurs est le point de rencontre entre la géologie et l'économie. À chaque tir, le géologue minier prend une décision binaire : minerai ou stérile. Cette décision détermine ce qui va à l'usine de traitement et ce qui va au terril. Si elle est correcte, l'usine reçoit la teneur attendue. Si elle est incorrecte, soit vous diluez l'alimentation du broyeur avec du stérile (réduisant la récupération et le débit), soit vous envoyez du matériau payant au terril (perdant définitivement des revenus).</p>
+
+<h2>Étape 1 — Protocole d'échantillonnage des trous de tir</h2>
+<p>La base du contrôle des teneurs est l'échantillon de trou de tir. Dans une mine d'or à ciel ouvert typique, chaque schéma de tir contient 200 à 500 trous forés selon un maillage de 5×5 m ou 6×6 m. Chaque trou produit un cône de déblais de forage qui doit être échantillonné de manière cohérente.</p>
+<h3>Méthode de collecte</h3>
+<ul>
+<li><strong>Division du cône vs prélèvement à la pelle :</strong> J'ai travaillé sur des mines utilisant les deux méthodes. La division du cône — où l'on collecte le matériau de quadrants opposés du cône de déblais — est plus représentative mais plus lente. Le prélèvement à la pelle est plus rapide mais introduit un biais de sélection. À Ity (Endeavour Mining), nous sommes passés du prélèvement à la pelle à la division systématique du cône et avons constaté une réduction de 15 % de la variance du contrôle des teneurs. Les 20 minutes supplémentaires par schéma de tir se sont largement rentabilisées.</li>
+<li><strong>Intervalle d'échantillonnage :</strong> La plupart des mines échantillonnent le trou entier en un seul composite. Pour les gradins de plus de 10 mètres de profondeur, je recommande de diviser en deux intervalles (moitié supérieure et moitié inférieure). Cela vous donne un contrôle vertical des teneurs au sein du gradin, ce qui est critique lorsque la limite minerai-stérile n'est pas horizontale.</li>
+<li><strong>Poids de l'échantillon :</strong> Collectez au moins 3 kg par échantillon. En dessous, vous risquez des erreurs d'effet pépite — surtout dans les gisements à or grossier comme ceux de Sissingué (Perseus Mining), où un seul grain d'or visible peut dominer un petit échantillon.</li>
+</ul>
+
+<div class="tip-box">
+<strong>Astuce terrain :</strong> Numérotez vos sacs d'échantillons avant d'aller sur le schéma de tir, pas pendant la collecte. À Tongon, nous avons réduit les erreurs de mélange d'échantillons de 90 % simplement en pré-numérotant les sacs dans la salle de préparation, disposés dans le même ordre spatial que le schéma de tir. Chaque sac reçoit l'ID du tir, le numéro de rangée et le numéro de trou avant que quiconque ne descende dans la fosse.
+</div>
+
+<h2>Étape 2 — Préparation des échantillons et délai d'analyse</h2>
+<p>Le contrôle des teneurs fonctionne selon un calendrier strict. Le tir est foré, échantillonné et chargé d'explosifs. Le plan minier a besoin de la limite minerai-stérile avant que le tir ne soit déclenché — typiquement dans les 24 à 48 heures suivant le forage. Cela signifie que la préparation des échantillons et l'analyse doivent être rapides.</p>
+<h3>Laboratoire sur site vs essai au feu</h3>
+<ul>
+<li><strong>L'essai au feu avec tamisage</strong> est la référence absolue en termes de précision, mais prend 3 à 5 jours dans un laboratoire commercial. C'est trop lent pour le contrôle des teneurs.</li>
+<li><strong>Lixiviation en bouteille ou LeachWELL sur site :</strong> La plupart des mines en exploitation en Afrique de l'Ouest utilisent une méthode de lixiviation au cyanure (bouteille rotative ou LeachWELL) pour le contrôle des teneurs. Le délai est de 12 à 24 heures. La méthode a un biais négatif connu par rapport à l'essai au feu (typiquement 5-15 % de récupération en moins), mais elle est constante et vous pouvez appliquer un facteur de correction dérivé de votre programme QA/QC.</li>
+<li><strong>XRF portable pour le pré-criblage :</strong> Sur certains projets, j'utilise les lectures pXRF sur les échantillons de trous de tir comme pré-criblage rapide. Le XRF ne peut pas mesurer l'or directement, mais les lectures élevées d'arsenic signalent de manière fiable les zones minéralisées. Cela vous permet de prioriser quels échantillons nécessitent une analyse urgente et lesquels peuvent attendre.</li>
+</ul>
+
+<h2>Étape 3 — Délimitation de la frontière minerai-stérile</h2>
+<p>C'est l'étape critique — celle où le géologue trace la ligne entre minerai et stérile. La frontière est un polygone (ou un ensemble de polygones) sur le plan du gradin qui définit quels trous de tir sont du minerai et lesquels sont du stérile. L'opérateur de pelle suit ce polygone.</p>
+<h3>Méthodes que j'ai utilisées</h3>
+<ul>
+<li><strong>Polygones manuels sur plans imprimés :</strong> La méthode traditionnelle. Le géologue imprime le schéma de tir avec les résultats d'analyses, trace les polygones à la main et donne le plan à l'ingénieur minier. C'est encore utilisé sur de nombreuses petites mines. Le problème est que cela dépend entièrement du jugement et de l'expérience du géologue, et il n'y a pas d'enregistrement numérique de la logique de décision.</li>
+<li><strong>Estimation par inverse de la distance ou krigeage :</strong> Interpoler les analyses de trous de tir sur une grille régulière et tracer les contours à la teneur de coupure. Cela donne une frontière mathématiquement défendable mais peut produire des polygones complexes et impraticables qu'un opérateur de pelle ne peut pas suivre.</li>
+<li><strong>Module de contrôle des teneurs de Diomine 27 :</strong> Dans Diomine 27, nous combinons les deux approches. Le logiciel interpole les données de trous de tir par pondération inverse de la distance, génère une surface de teneurs pour le gradin, puis simplifie la frontière minerai-stérile en polygones pratiques qui suivent la géométrie du schéma de tir. Le géologue peut ajuster la frontière manuellement, et chaque ajustement est enregistré avec une justification.</li>
+</ul>
+
+<div class="warning-box">
+<strong>Erreur courante :</strong> Tracer la frontière minerai-stérile pour inclure chaque trou de tir dont l'analyse est au-dessus de la teneur de coupure, sans considérer le contexte spatial. Un seul trou à haute teneur entouré de trous à teneur stérile est probablement une erreur d'échantillonnage ou un filon étroit que la pelle ne peut pas exploiter sélectivement. J'appelle ça « chasser les fantômes » — cela gaspille du temps d'excavation et contamine le minerai avec le stérile que vous creusez pour l'atteindre. À moins que l'espacement des trous ne confirme la continuité, traitez les trous isolés à haute teneur avec scepticisme.
+</div>
+
+<h2>Étape 4 — Direction d'excavation et guidage de la pelle</h2>
+<p>Le meilleur polygone de contrôle des teneurs au monde est inutile si l'opérateur de pelle ne le suit pas. La communication entre l'équipe de géologie et l'équipe minière est ce qui fait le succès ou l'échec du contrôle des teneurs en pratique.</p>
+<ul>
+<li><strong>Polygones numériques sur écrans GPS :</strong> Les mines modernes équipent les pelles d'affichages GPS qui montrent la frontière minerai-stérile en temps réel. L'opérateur peut voir exactement où se trouve la frontière par rapport au godet. À Ity, nous avons implémenté ce système et réduit la perte de minerai d'environ 8 %.</li>
+<li><strong>Marqueurs physiques :</strong> Sur les mines sans guidage GPS, l'équipe de géologie marque physiquement la frontière minerai-stérile sur le gradin avec des piquets peints, du ruban de signalisation ou des lignes de chaux. Le défi est que le tir déplace les marqueurs. Je recommande de placer les marqueurs à 2 mètres à l'extérieur de la frontière de minerai — le mouvement du tir déplace typiquement le matériau de 1 à 2 mètres dans la direction du front libre, donc le décalage compense.</li>
+<li><strong>Présence du géologue pendant l'excavation :</strong> Il n'y a pas de substitut à la présence d'un géologue sur le gradin pendant l'excavation du minerai. Le géologue peut ajuster la frontière en temps réel en se basant sur la géologie exposée — changements lithologiques, intensité d'altération, sulfures visibles — que les analyses de trous de tir n'ont pas captés.</li>
+</ul>
+
+<h2>Étape 5 — Réconciliation et amélioration continue</h2>
+<p>Le contrôle des teneurs ne se termine pas lorsque le minerai atteint la plateforme ROM. La réconciliation — comparaison entre ce que le contrôle des teneurs a prédit et ce que l'usine a réellement traité — est la façon de mesurer et d'améliorer la précision de votre contrôle des teneurs au fil du temps.</p>
+<h3>Métriques clés de réconciliation</h3>
+<ul>
+<li><strong>Facteur de tonnage :</strong> Tonnes de minerai prédites vs tonnes réelles livrées à l'usine. Un biais positif constant (plus de tonnes que prévu) suggère que la frontière de coupure est trop généreuse. Un biais négatif suggère que du minerai est laissé derrière.</li>
+<li><strong>Facteur de teneur :</strong> Teneur prédite vs teneur de tête réelle au broyeur. À Tongon, notre facteur de teneur était de 0,92 (nous sur-prédisions constamment la teneur de 8 %). Cela était en partie dû à la dilution à la frontière minerai-stérile et en partie au biais négatif de notre méthode d'analyse LeachWELL.</li>
+<li><strong>Facteur métal :</strong> Contenu en métal prédit vs métal réellement récupéré. C'est la mesure ultime — avez-vous récupéré ce que vous aviez annoncé ?</li>
+</ul>
+<p>Dans Diomine 27, le module de réconciliation suit ces facteurs tir par tir, gradin par gradin et fosse par fosse. Au fil du temps, des tendances émergent — certains domaines géologiques sur- ou sous-prédisent systématiquement, certains géologues tracent des frontières plus serrées ou plus larges, certains schémas de tir produisent plus de dilution. Ces tendances sont la base pour calibrer votre workflow de contrôle des teneurs.</p>
+
+<div class="tip-box">
+<strong>Prochaine étape :</strong> <a href="index.html#downloads" style="color:var(--verdite)">Téléchargez Diomine 27</a> pour accéder au module intégré de contrôle des teneurs. Importez vos données de trous de tir, générez des polygones minerai-stérile et suivez les métriques de réconciliation — le tout sur une seule plateforme, gratuitement.
+</div>
+            </div>
+        </div>
+    </article>
+
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+            <a href="drillhole-data-audit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">DATA QUALITY</span><span class="lang-fr">QUALITÉ DES DONNÉES</span></div>
+                <h3><span class="lang-en">How to Audit Drillhole Data Before 3D Modeling — A Field Geologist's Checklist</span><span class="lang-fr">Comment auditer les données de forage avant la modélisation 3D — Checklist du géologue de terrain</span></h3>
+                <p><span class="lang-en">Errors in collar surveys, downhole deviations and assay intervals propagate silently into every resource estimate....</span><span class="lang-fr">Les erreurs de levés de col, de déviations et d'intervalles d'analyse se propagent silencieusement dans chaque estimatio...</span></p>
+            </a>
+            <a href="xrf-mineralization-tracing.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">GEOCHEMISTRY</span><span class="lang-fr">GÉOCHIMIE</span></div>
+                <h3><span class="lang-en">XRF Mineralization Tracing: From Raw Readings to Geological Interpretation</span><span class="lang-fr">Traçage de minéralisation par XRF : des lectures brutes à l'interprétation géologique</span></h3>
+                <p><span class="lang-en">Portable XRF analyzers generate thousands of readings per day. The challenge is turning raw data into actionable geologi...</span><span class="lang-fr">Les analyseurs XRF portables génèrent des milliers de lectures par jour. Le défi est de transformer ces données brutes e...</span></p>
+            </a>
+            <a href="soil-geochemistry-sampling.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">EXPLORATION</span><span class="lang-fr">EXPLORATION</span></div>
+                <h3><span class="lang-en">Soil Geochemistry Sampling: Field Collection to Anomaly Mapping</span><span class="lang-fr">Échantillonnage géochimique des sols : de la collecte terrain à la cartographie d'anomalies</span></h3>
+                <p><span class="lang-en">Soil sampling is the most cost-effective exploration tool in West Africa's laterite-covered terrains....</span><span class="lang-fr">L'échantillonnage des sols est l'outil d'exploration le plus rentable dans les terrains couverts de latérite en Afrique ...</span></p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>
