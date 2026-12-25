@@ -81,6 +81,27 @@
     }
     </script>
 
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Diomine 27 Pro",
+        "operatingSystem": "Windows 10/11",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl"
+        },
+        "description": "Professional edition of Diomine mining software. Introduces block model creation, resource estimation, and estimation report generation under a user license. All other Diomine features remain open source."
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -204,6 +225,115 @@
             color: var(--gold-vein);
         }
         .announcement strong { color: var(--quartz); font-weight: 500; }
+
+        /* ---------- DIOMINE 27 PRO BANNER ---------- */
+        .pro-banner {
+            background: linear-gradient(135deg, rgba(33,23,16,1) 0%, rgba(42,30,18,1) 50%, rgba(33,23,16,1) 100%);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            max-width: var(--max-width);
+            margin: 48px auto 0;
+            padding: 0;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+        }
+        .pro-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ochre), var(--gold-vein), var(--verdite));
+            border-radius: 16px 16px 0 0;
+        }
+        .pro-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 320px;
+        }
+        .pro-banner-body {
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+        .pro-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--ochre);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .pro-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--ochre);
+            animation: pro-pulse 2s ease-in-out infinite;
+        }
+        @keyframes pro-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(217,128,44,0.5); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(217,128,44,0); }
+        }
+        .pro-banner-body h2 {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            color: var(--quartz);
+            line-height: 1.25;
+            margin: 0;
+        }
+        .pro-banner-body h2 .pro-accent {
+            color: var(--gold-vein);
+            font-style: italic;
+        }
+        .pro-banner-body p {
+            color: var(--quartz-dim);
+            line-height: 1.65;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .pro-banner-body .pro-tagline {
+            color: var(--verdite);
+            font-style: italic;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--verdite);
+            padding-left: 14px;
+            margin-top: 4px;
+        }
+        .pro-features {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .pro-feat {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.03em;
+            color: var(--quartz);
+            background: rgba(201,162,39,0.1);
+            border: 1px solid rgba(201,162,39,0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        @media (max-width: 800px) {
+            .pro-banner {
+                grid-template-columns: 1fr;
+                margin: 32px 16px 0;
+            }
+            .pro-banner-img { min-height: 220px; }
+            .pro-banner-body { padding: 32px 24px; }
+            .pro-banner-body h2 { font-size: 1.5rem; }
+        }
 
         /* ---------- NAV ---------- */
         .nav-shell {
@@ -1396,8 +1526,8 @@
     </div>
 
     <div class="announcement">
-        <span class="lang-en"><strong>New release —</strong> Diomine 27 is now available</span>
-        <span class="lang-fr"><strong>Nouvelle version —</strong> Diomine 27 est disponible</span>
+        <span class="lang-en"><strong>Coming Soon —</strong> Diomine 27 Pro · Block model estimation & reporting</span>
+        <span class="lang-fr"><strong>Bientôt —</strong> Diomine 27 Pro · Estimation par modèle de blocs & rapports</span>
     </div>
 
     <div class="nav-shell" id="navShell">
@@ -1479,6 +1609,28 @@
             </svg>
         </div>
     </header>
+
+    <!-- ══════ DIOMINE 27 PRO ANNOUNCEMENT ══════ -->
+    <div class="pro-banner reveal">
+        <img src="diomineproestimation.png" alt="Diomine 27 Pro — Block model estimation and reporting" class="pro-banner-img" loading="lazy">
+        <div class="pro-banner-body">
+            <div class="pro-badge">
+                <span class="lang-en">Coming Soon</span>
+                <span class="lang-fr">Bientôt disponible</span>
+            </div>
+            <h2>Diomine 27 <span class="pro-accent">Pro</span></h2>
+            <p class="lang-en">Diomine Digital Systems Sarl is excited to announce the upcoming release of <strong style="color:var(--quartz)">Diomine 27 Pro</strong>! This new edition will introduce <strong style="color:var(--gold-vein)">block model creation</strong>, <strong style="color:var(--gold-vein)">estimation</strong>, and <strong style="color:var(--gold-vein)">estimation report generation</strong> under a user license, while keeping all other Diomine features open source to continue empowering the mining and geoscience community.</p>
+            <p class="lang-fr">Diomine Digital Systems Sarl est ravi d'annoncer la sortie prochaine de <strong style="color:var(--quartz)">Diomine 27 Pro</strong> ! Cette nouvelle édition introduira la <strong style="color:var(--gold-vein)">création de modèles de blocs</strong>, l'<strong style="color:var(--gold-vein)">estimation</strong> et la <strong style="color:var(--gold-vein)">génération de rapports d'estimation</strong> sous licence utilisateur, tout en gardant toutes les autres fonctionnalités de Diomine en open source pour continuer à soutenir la communauté minière et géoscientifique.</p>
+            <p class="pro-tagline lang-en">Because exploration geologists also deserve the power to estimate and uncover the true potential of their discoveries.</p>
+            <p class="pro-tagline lang-fr">Parce que les géologues d'exploration méritent eux aussi le pouvoir d'estimer et de révéler le véritable potentiel de leurs découvertes.</p>
+            <div class="pro-features">
+                <span class="pro-feat lang-en">Block Model</span><span class="pro-feat lang-fr">Modèle de Blocs</span>
+                <span class="pro-feat lang-en">Estimation</span><span class="pro-feat lang-fr">Estimation</span>
+                <span class="pro-feat lang-en">Reports</span><span class="pro-feat lang-fr">Rapports</span>
+                <span class="pro-feat">Open Source Core</span>
+            </div>
+        </div>
+    </div>
 
     <section class="section reveal" id="about">
         <div class="about-grid">
