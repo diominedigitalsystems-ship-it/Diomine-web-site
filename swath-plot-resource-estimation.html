@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Swath Plotting in Resource Estimation — Bias Detection, Smoothing Control and Estimator Validation | Diomine Digital Systems Blog</title>
+    <meta name="description" content="Swath plots are the industry-standard visual QA/QC tool for validating a block model against composite data. They detect local bias, assess smoothing, and compa">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/swath-plot-resource-estimation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Swath Plotting in Resource Estimation — Bias Detection, Smoothing Control and Estimator Validation">
+    <meta property="og:description" content="Swath plots are the industry-standard visual QA/QC tool for validating a block model against composite data. They detect local bias, assess smoothing, and compare estimation methods.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/swath-plot-resource-estimation.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Swath Plotting in Resource Estimation — Bias Detection, Smoothing Control and Estimator Validation",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-27",
+        "description": "Swath plots are the industry-standard visual QA/QC tool for validating a block model against composite data. They detect local bias, assess smoothing, and compare estimation methods."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">GEOSTATISTICS</span>
+                <span class="lang-fr">GÉOSTATISTIQUE</span>
+            </div>
+            <h1>
+                <span class="lang-en">Swath Plotting in Resource Estimation — Bias Detection, Smoothing Control and Estimator Validation</span>
+                <span class="lang-fr">Le Swath Plotting en Estimation de Ressources — Détection de biais, contrôle du lissage et validation d'estimateurs</span>
+            </h1>
+            <div class="article-meta">
+                <div>
+                    <strong style="color:var(--quartz)">Newton Ibrahim Diomandé</strong><br>
+                    <span class="lang-en">Mining Geologist & CEO, Diomine Digital Systems</span>
+                    <span class="lang-fr">Géologue minier & PDG, Diomine Digital Systems</span>
+                </div>
+                <span style="color:var(--hairline)">|</span>
+                <span>2026-12-27</span>
+                <span style="color:var(--hairline)">|</span>
+                <span class="lang-en">15 min read</span>
+                <span class="lang-fr">15 min de lecture</span>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <div class="lang-en">
+<h2>What is swath plotting?</h2>
+<p>In mining geology and resource estimation, <strong>swath plotting</strong> (or slice-based graphing) is a graphical and statistical method for validating and quality-controlling a block model against composite drillhole data — and sometimes against raw data or prior estimates.</p>
+<p>The deposit is sliced into bands ("swaths") along a specific axis — typically Easting (X), Northing (Y) or Elevation (Z). For each swath, the mean grade from the input composites is plotted against the mean grade from the estimated block model. The resulting overlay reveals where and how the model departs from the data.</p>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;width:100%;">
+  <!-- Deposit outline -->
+  <ellipse cx="310" cy="140" rx="250" ry="90" fill="#4f9468" opacity="0.06" stroke="#4f9468" stroke-width="1" stroke-dasharray="6,3"/>
+  <!-- Swath bands (vertical slices) -->
+  <rect x="80" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="160" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="240" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="320" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="400" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="480" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <!-- Drillholes (dots) -->
+  <circle cx="95" cy="130" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="120" cy="155" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="175" cy="110" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="195" cy="150" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="260" cy="125" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="280" cy="160" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="265" cy="100" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="340" cy="135" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="360" cy="165" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="345" cy="105" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="420" cy="145" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="440" cy="120" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="500" cy="140" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="520" cy="160" r="4" fill="#d9802c" opacity="0.8"/>
+  <!-- Block model blocks (small squares) -->
+  <rect x="88" y="120" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="102" y="120" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="88" y="134" width="12" height="12" fill="#4f9468" opacity="0.3" rx="1"/>
+  <rect x="168" y="118" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <rect x="182" y="118" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="168" y="132" width="12" height="12" fill="#4f9468" opacity="0.3" rx="1"/>
+  <rect x="250" y="110" width="12" height="12" fill="#4f9468" opacity="0.6" rx="1"/>
+  <rect x="264" y="110" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <rect x="250" y="124" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="264" y="124" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <!-- Labels -->
+  <text x="110" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 1</text>
+  <text x="190" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 2</text>
+  <text x="270" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 3</text>
+  <text x="350" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 4</text>
+  <text x="430" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 5</text>
+  <text x="510" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 6</text>
+  <!-- Legend -->
+  <circle cx="120" cy="278" r="4" fill="#d9802c"/>
+  <text x="130" y="282" fill="#d9802c" font-size="10">Composites</text>
+  <rect x="220" y="274" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <text x="238" y="284" fill="#4f9468" font-size="10">Block model</text>
+  <rect x="370" y="270" width="20" height="16" fill="#c9a227" opacity="0.1" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="396" y="284" fill="#c9a227" font-size="10">Swath band</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Swath plot concept: the deposit is sliced into vertical bands (swaths) along Easting. Within each band, composite grades and block model grades are averaged and compared.</figcaption>
+</figure>
+
+<h2>1. Detecting local or directional estimation bias</h2>
+<p>A model can appear globally unbiased while systematically overestimating some zones and underestimating others. The swath plot reveals immediately whether the estimated curve departs from the composite curve along a specific axis or elevation.</p>
+<p>This is particularly important in deposits with strong structural controls or plunging ore shoots: a model that fits the global mean perfectly may still fail locally — producing grade-control problems and poor mine-to-mill reconciliation.</p>
+
+<h2>2. Assessing smoothing</h2>
+<p>In high-grade zones or areas with low data density, estimation algorithms tend to smooth out peaks and raise troughs. Comparing the composite and block model curves shows the degree of smoothing produced by the estimation algorithm and search parameters (search radius, minimum/maximum number of samples).</p>
+<ul>
+<li><strong>Excessive smoothing:</strong> The block model line is nearly flat while the composite line is highly variable. This often results from a search radius that is too large or too many samples per block.</li>
+<li><strong>Under-smoothing:</strong> The block model line is as jagged as the composites — the model is simply copying local values rather than producing a spatial estimate. This often signals too few samples or too small a search radius.</li>
+</ul>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;width:100%;">
+  <line x1="60" y1="260" x2="570" y2="260" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="60" y1="40" x2="60" y2="260" stroke="#3a2c1c" stroke-width="1"/>
+  <text x="18" y="150" fill="#c2b8a4" font-size="10" text-anchor="middle" transform="rotate(-90 18 150)">g/t Au</text>
+  <text x="315" y="290" fill="#c2b8a4" font-size="10" text-anchor="middle">Easting (m)</text>
+  <line x1="60" y1="80" x2="570" y2="80" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="130" x2="570" y2="130" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="180" x2="570" y2="180" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="220" x2="570" y2="220" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <text x="50" y="264" fill="#c2b8a4" font-size="9" text-anchor="end">0</text>
+  <text x="50" y="224" fill="#c2b8a4" font-size="9" text-anchor="end">1</text>
+  <text x="50" y="184" fill="#c2b8a4" font-size="9" text-anchor="end">2</text>
+  <text x="50" y="134" fill="#c2b8a4" font-size="9" text-anchor="end">3</text>
+  <text x="50" y="84" fill="#c2b8a4" font-size="9" text-anchor="end">4</text>
+  <!-- NN (nearest neighbor) -->
+  <polyline points="80,195 130,160 180,220 230,110 280,172 330,78 380,145 430,82 480,158 530,200 560,230" fill="none" stroke="#f3ecdf" stroke-width="1.5" opacity="0.5"/>
+  <!-- Composites -->
+  <polyline points="80,200 130,175 180,210 230,135 280,170 330,105 380,150 430,100 480,160 530,195 560,225" fill="none" stroke="#4f9468" stroke-width="2.2"/>
+  <!-- OK (ordinary kriging) -->
+  <polyline points="80,208 130,190 180,200 230,158 280,172 330,132 380,152 430,128 480,162 530,192 560,218" fill="none" stroke="#d9802c" stroke-width="2.5"/>
+  <!-- ID2 -->
+  <polyline points="80,205 130,185 180,205 230,148 280,168 330,122 380,148 430,118 480,158 530,190 560,220" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Over-smoothing annotation -->
+  <rect x="320" y="62" width="95" height="22" rx="4" fill="#d9802c" opacity="0.15" stroke="#d9802c" stroke-width="0.8"/>
+  <text x="367" y="77" fill="#d9802c" font-size="8" text-anchor="middle">OK smoothing</text>
+  <line x1="340" y1="84" x2="330" y2="130" stroke="#d9802c" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- Legend -->
+  <line x1="80" y1="318" x2="108" y2="318" stroke="#f3ecdf" stroke-width="1.5" opacity="0.5"/>
+  <text x="114" y="322" fill="#f3ecdf" font-size="9" opacity="0.7">NN</text>
+  <line x1="160" y1="318" x2="188" y2="318" stroke="#4f9468" stroke-width="2.2"/>
+  <text x="194" y="322" fill="#4f9468" font-size="9">Composites</text>
+  <line x1="290" y1="318" x2="318" y2="318" stroke="#d9802c" stroke-width="2.5"/>
+  <text x="324" y="322" fill="#d9802c" font-size="9">OK</text>
+  <line x1="380" y1="318" x2="408" y2="318" stroke="#c9a227" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="414" y="322" fill="#c9a227" font-size="9">ID&#178;</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Swath plot comparing four estimation approaches: Nearest Neighbor (NN), composites, Ordinary Kriging (OK) and Inverse Distance Squared (ID²). The OK annotation shows where kriging smoothing reduces the peak.</figcaption>
+</figure>
+
+<h2>3. Controlling extreme grades and domain boundaries</h2>
+<p>If a specific swath band shows a marked peak or a sharp offset, this can signal:</p>
+<ul>
+<li>A <strong>geological domain boundary</strong> (domaining) that needs refinement — the model may be bleeding grades across a hard boundary.</li>
+<li>A <strong>high-grade management</strong> issue — the top-cut or capping threshold may need to be revisited for that zone.</li>
+<li>A <strong>misoriented anisotropy</strong> — the variogram search ellipse may not align with the true geological continuity direction.</li>
+</ul>
+
+<h2>4. Validating estimators against each other</h2>
+<p>It is standard practice to overlay multiple estimation methods on the same swath plot: Nearest Neighbour (NN), Inverse Distance Weighting (IDW), and Ordinary Kriging (OK), alongside the declustered composites. This comparison verifies that the chosen estimator remains consistent with the data while reducing clustering bias.</p>
+<ul>
+<li><strong>NN (Nearest Neighbour):</strong> The most "honest" but noisy estimator — it shows the raw data pattern. Use it as a reference baseline.</li>
+<li><strong>IDW / ID²:</strong> Less smoothing than kriging. Useful for checking whether kriging has over-smoothed the high-grade zones.</li>
+<li><strong>OK (Ordinary Kriging):</strong> The industry standard. It should track the declustered composites without excessive deviation.</li>
+</ul>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;width:100%;">
+  <!-- Good match panel -->
+  <text x="150" y="22" fill="#4f9468" font-size="12" font-weight="bold" text-anchor="middle">&#10003; Good match</text>
+  <line x1="20" y1="190" x2="280" y2="190" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="20" y1="40" x2="20" y2="190" stroke="#3a2c1c" stroke-width="0.5"/>
+  <polyline points="30,140 70,120 110,145 150,110 190,130 230,125 270,145" fill="none" stroke="#4f9468" stroke-width="2"/>
+  <polyline points="30,142 70,122 110,140 150,115 190,128 230,128 270,142" fill="none" stroke="#d9802c" stroke-width="2"/>
+  <text x="150" y="210" fill="#c2b8a4" font-size="9" text-anchor="middle">Composites &#8776; Block model</text>
+
+  <!-- Global bias panel -->
+  <text x="450" y="22" fill="#d9802c" font-size="12" font-weight="bold" text-anchor="middle">&#9888; Global bias</text>
+  <line x1="320" y1="190" x2="580" y2="190" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="320" y1="40" x2="320" y2="190" stroke="#3a2c1c" stroke-width="0.5"/>
+  <polyline points="330,140 370,120 410,145 450,110 490,130 530,125 570,145" fill="none" stroke="#4f9468" stroke-width="2"/>
+  <polyline points="330,160 370,142 410,165 450,132 490,152 530,148 570,165" fill="none" stroke="#d9802c" stroke-width="2"/>
+  <!-- Bias arrows -->
+  <line x1="450" y1="110" x2="450" y2="132" stroke="#c9a227" stroke-width="1.2"/>
+  <text x="460" y="125" fill="#c9a227" font-size="9">bias</text>
+  <text x="450" y="210" fill="#d9802c" font-size="9" text-anchor="middle">Model consistently below composites</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Detecting global bias. Left: good match between composites (green) and block model (ochre). Right: systematic bias — the model consistently underestimates, signalling a capping or domaining problem.</figcaption>
+</figure>
+
+<h2>5. Supporting audit and reporting compliance</h2>
+<p>The swath plot is a standard, highly readable visual tool for justifying the spatial reliability of a block model during internal technical reviews and resource audits (NI 43-101, JORC, CIM). It demonstrates that the estimator reproduces the spatial grade distribution of the input data — a mandatory validation step in any competent person's report.</p>
+
+<div class="tip-box">
+<strong>Practical workflow with Diomine 27:</strong> Import your drillhole composites and block model data into Diomine 27, generate statistical summaries, and use the DH Auditor module to flag inconsistencies before estimation. Build your swath tables by exporting per-swath averages along each axis. <a href="index.html#downloads" style="color:var(--verdite)">Download Diomine 27</a> — free, with no registration required.
+</div>
+            </div>
+            <div class="lang-fr">
+<h2>Qu'est-ce que le swath plotting ?</h2>
+<p>En géologie minière et en estimation des ressources, le <strong>swath plotting</strong> (ou graphique par tranches / bandes) est une méthode graphique et statistique de validation et de contrôle qualité (QA/QC) d'un modèle de blocs par rapport aux données de sondage composites — et parfois aux données brutes ou aux estimations antérieures.</p>
+<p>Le gisement est découpé en bandes (« swaths ») le long d'un axe spécifique — typiquement l'Easting (X), le Northing (Y) ou l'Élévation (Z). Pour chaque tranche, la teneur moyenne des composites d'entrée est comparée à la teneur moyenne des blocs estimés. La superposition résultante révèle où et comment le modèle s'écarte des données.</p>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;width:100%;">
+  <!-- Deposit outline -->
+  <ellipse cx="310" cy="140" rx="250" ry="90" fill="#4f9468" opacity="0.06" stroke="#4f9468" stroke-width="1" stroke-dasharray="6,3"/>
+  <!-- Swath bands (vertical slices) -->
+  <rect x="80" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="160" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="240" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="320" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="400" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <rect x="480" y="50" width="60" height="200" fill="#c9a227" opacity="0.06" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <!-- Drillholes (dots) -->
+  <circle cx="95" cy="130" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="120" cy="155" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="175" cy="110" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="195" cy="150" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="260" cy="125" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="280" cy="160" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="265" cy="100" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="340" cy="135" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="360" cy="165" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="345" cy="105" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="420" cy="145" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="440" cy="120" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="500" cy="140" r="4" fill="#d9802c" opacity="0.8"/>
+  <circle cx="520" cy="160" r="4" fill="#d9802c" opacity="0.8"/>
+  <!-- Block model blocks (small squares) -->
+  <rect x="88" y="120" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="102" y="120" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="88" y="134" width="12" height="12" fill="#4f9468" opacity="0.3" rx="1"/>
+  <rect x="168" y="118" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <rect x="182" y="118" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="168" y="132" width="12" height="12" fill="#4f9468" opacity="0.3" rx="1"/>
+  <rect x="250" y="110" width="12" height="12" fill="#4f9468" opacity="0.6" rx="1"/>
+  <rect x="264" y="110" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <rect x="250" y="124" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <rect x="264" y="124" width="12" height="12" fill="#4f9468" opacity="0.4" rx="1"/>
+  <!-- Labels -->
+  <text x="110" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 1</text>
+  <text x="190" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 2</text>
+  <text x="270" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 3</text>
+  <text x="350" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 4</text>
+  <text x="430" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 5</text>
+  <text x="510" y="45" fill="#c9a227" font-size="10" text-anchor="middle">Swath 6</text>
+  <!-- Legend -->
+  <circle cx="120" cy="278" r="4" fill="#d9802c"/>
+  <text x="130" y="282" fill="#d9802c" font-size="10">Composites</text>
+  <rect x="220" y="274" width="12" height="12" fill="#4f9468" opacity="0.5" rx="1"/>
+  <text x="238" y="284" fill="#4f9468" font-size="10">Block model</text>
+  <rect x="370" y="270" width="20" height="16" fill="#c9a227" opacity="0.1" stroke="#c9a227" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="396" y="284" fill="#c9a227" font-size="10">Swath band</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Concept du swath plot : le gisement est découpé en bandes verticales (swaths) le long de l'Easting. Dans chaque bande, les teneurs des composites et du modèle de blocs sont moyennées et comparées.</figcaption>
+</figure>
+
+<h2>1. Détecter les biais d'estimation locaux ou directionnels</h2>
+<p>Un modèle peut paraître non biaisé globalement tout en surestimant certaines zones et en sous-estimant d'autres. Le swath plot révèle immédiatement si la courbe estimée s'écarte systématiquement de celle des composites le long d'un axe ou d'une élévation.</p>
+<p>C'est particulièrement important dans les gisements à fort contrôle structural ou avec des shoots minéralisés plongeants : un modèle qui correspond parfaitement à la moyenne globale peut néanmoins échouer localement — produisant des problèmes de contrôle des teneurs et une mauvaise réconciliation mine-usine.</p>
+
+<h2>2. Vérifier le lissage (smoothing)</h2>
+<p>Dans les zones à forte teneur ou à faible densité de données, les algorithmes d'estimation tendent à lisser les pics et à remonter les creux. Comparer les courbes des composites et du modèle de blocs permet d'apprécier le degré de lissage produit par l'algorithme d'estimation et les paramètres de recherche (rayon, nombre min/max d'échantillons).</p>
+<ul>
+<li><strong>Sur-lissage (over-smoothing) :</strong> La ligne du modèle de blocs est presque plate alors que celle des composites est très variable. Cause fréquente : rayon de recherche trop grand ou trop d'échantillons par bloc.</li>
+<li><strong>Sous-lissage :</strong> La ligne du modèle est aussi dentelée que les composites — le modèle copie simplement les valeurs locales au lieu de produire une estimation spatiale. Cause : trop peu d'échantillons ou rayon de recherche trop petit.</li>
+</ul>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;width:100%;">
+  <line x1="60" y1="260" x2="570" y2="260" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="60" y1="40" x2="60" y2="260" stroke="#3a2c1c" stroke-width="1"/>
+  <text x="18" y="150" fill="#c2b8a4" font-size="10" text-anchor="middle" transform="rotate(-90 18 150)">g/t Au</text>
+  <text x="315" y="290" fill="#c2b8a4" font-size="10" text-anchor="middle">Easting (m)</text>
+  <line x1="60" y1="80" x2="570" y2="80" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="130" x2="570" y2="130" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="180" x2="570" y2="180" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <line x1="60" y1="220" x2="570" y2="220" stroke="#3a2c1c" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+  <text x="50" y="264" fill="#c2b8a4" font-size="9" text-anchor="end">0</text>
+  <text x="50" y="224" fill="#c2b8a4" font-size="9" text-anchor="end">1</text>
+  <text x="50" y="184" fill="#c2b8a4" font-size="9" text-anchor="end">2</text>
+  <text x="50" y="134" fill="#c2b8a4" font-size="9" text-anchor="end">3</text>
+  <text x="50" y="84" fill="#c2b8a4" font-size="9" text-anchor="end">4</text>
+  <!-- NN (nearest neighbor) -->
+  <polyline points="80,195 130,160 180,220 230,110 280,172 330,78 380,145 430,82 480,158 530,200 560,230" fill="none" stroke="#f3ecdf" stroke-width="1.5" opacity="0.5"/>
+  <!-- Composites -->
+  <polyline points="80,200 130,175 180,210 230,135 280,170 330,105 380,150 430,100 480,160 530,195 560,225" fill="none" stroke="#4f9468" stroke-width="2.2"/>
+  <!-- OK (ordinary kriging) -->
+  <polyline points="80,208 130,190 180,200 230,158 280,172 330,132 380,152 430,128 480,162 530,192 560,218" fill="none" stroke="#d9802c" stroke-width="2.5"/>
+  <!-- ID2 -->
+  <polyline points="80,205 130,185 180,205 230,148 280,168 330,122 380,148 430,118 480,158 530,190 560,220" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Over-smoothing annotation -->
+  <rect x="320" y="62" width="95" height="22" rx="4" fill="#d9802c" opacity="0.15" stroke="#d9802c" stroke-width="0.8"/>
+  <text x="367" y="77" fill="#d9802c" font-size="8" text-anchor="middle">OK smoothing</text>
+  <line x1="340" y1="84" x2="330" y2="130" stroke="#d9802c" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- Legend -->
+  <line x1="80" y1="318" x2="108" y2="318" stroke="#f3ecdf" stroke-width="1.5" opacity="0.5"/>
+  <text x="114" y="322" fill="#f3ecdf" font-size="9" opacity="0.7">NN</text>
+  <line x1="160" y1="318" x2="188" y2="318" stroke="#4f9468" stroke-width="2.2"/>
+  <text x="194" y="322" fill="#4f9468" font-size="9">Composites</text>
+  <line x1="290" y1="318" x2="318" y2="318" stroke="#d9802c" stroke-width="2.5"/>
+  <text x="324" y="322" fill="#d9802c" font-size="9">OK</text>
+  <line x1="380" y1="318" x2="408" y2="318" stroke="#c9a227" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="414" y="322" fill="#c9a227" font-size="9">ID&#178;</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Swath plot comparant quatre approches d'estimation : Plus Proche Voisin (NN), composites, Krigeage Ordinaire (OK) et Inverse de la Distance au Carré (ID²). L'annotation OK montre où le lissage du krigeage réduit le pic.</figcaption>
+</figure>
+
+<h2>3. Contrôler l'effet des teneurs extrêmes et des domaines</h2>
+<p>Si une tranche présente un pic marqué ou un décalage net, cela peut signaler :</p>
+<ul>
+<li>Un <strong>découpage de domaines géologiques</strong> (domaining) à affiner — le modèle peut faire « fuir » les teneurs à travers une limite dure.</li>
+<li>Une <strong>gestion des hautes teneurs</strong> à revoir — le seuil d'écrêtage (top-cut) est peut-être à réviser pour cette zone.</li>
+<li>Une <strong>anisotropie mal orientée</strong> — l'ellipse de recherche du variogramme n'est peut-être pas alignée avec la direction de continuité géologique réelle.</li>
+</ul>
+
+<h2>4. Valider la pertinence d'un estimateur par rapport à un autre</h2>
+<p>Il est courant de superposer sur un même swath plot plusieurs méthodes d'estimation : Plus Proche Voisin (NN), Pondération par l'Inverse de la Distance (IDW) et Krigeage Ordinaire (OK), ainsi que les composites dé-clusterisés. Cette comparaison vérifie que l'estimateur retenu reste cohérent avec les données tout en réduisant le biais de clustering.</p>
+<ul>
+<li><strong>NN (Plus Proche Voisin) :</strong> L'estimateur le plus « honnête » mais le plus bruité — il montre le schéma brut des données. À utiliser comme référence de base.</li>
+<li><strong>IDW / ID² :</strong> Moins de lissage que le krigeage. Utile pour vérifier si le krigeage a trop lissé les zones à haute teneur.</li>
+<li><strong>OK (Krigeage Ordinaire) :</strong> Le standard de l'industrie. Il doit suivre les composites dé-clusterisés sans déviation excessive.</li>
+</ul>
+
+<figure style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;">
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;width:100%;">
+  <!-- Good match panel -->
+  <text x="150" y="22" fill="#4f9468" font-size="12" font-weight="bold" text-anchor="middle">&#10003; Good match</text>
+  <line x1="20" y1="190" x2="280" y2="190" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="20" y1="40" x2="20" y2="190" stroke="#3a2c1c" stroke-width="0.5"/>
+  <polyline points="30,140 70,120 110,145 150,110 190,130 230,125 270,145" fill="none" stroke="#4f9468" stroke-width="2"/>
+  <polyline points="30,142 70,122 110,140 150,115 190,128 230,128 270,142" fill="none" stroke="#d9802c" stroke-width="2"/>
+  <text x="150" y="210" fill="#c2b8a4" font-size="9" text-anchor="middle">Composites &#8776; Block model</text>
+
+  <!-- Global bias panel -->
+  <text x="450" y="22" fill="#d9802c" font-size="12" font-weight="bold" text-anchor="middle">&#9888; Global bias</text>
+  <line x1="320" y1="190" x2="580" y2="190" stroke="#3a2c1c" stroke-width="1"/>
+  <line x1="320" y1="40" x2="320" y2="190" stroke="#3a2c1c" stroke-width="0.5"/>
+  <polyline points="330,140 370,120 410,145 450,110 490,130 530,125 570,145" fill="none" stroke="#4f9468" stroke-width="2"/>
+  <polyline points="330,160 370,142 410,165 450,132 490,152 530,148 570,165" fill="none" stroke="#d9802c" stroke-width="2"/>
+  <!-- Bias arrows -->
+  <line x1="450" y1="110" x2="450" y2="132" stroke="#c9a227" stroke-width="1.2"/>
+  <text x="460" y="125" fill="#c9a227" font-size="9">bias</text>
+  <text x="450" y="210" fill="#d9802c" font-size="9" text-anchor="middle">Model consistently below composites</text>
+</svg>
+<figcaption style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Détection du biais global. Gauche : bon accord entre composites (vert) et modèle de blocs (ocre). Droite : biais systématique — le modèle sous-estime constamment, signalant un problème d'écrêtage ou de domainage.</figcaption>
+</figure>
+
+<h2>5. Appuyer l'audit et la conformité des rapports</h2>
+<p>Le swath plot est un outil visuel standard et très lisible pour justifier la fiabilité spatiale d'un modèle de blocs lors des revues techniques internes ou des audits de ressources (NI 43-101, JORC, CIM). Il démontre que l'estimateur reproduit la distribution spatiale des teneurs des données d'entrée — une étape de validation obligatoire dans tout rapport de personne compétente.</p>
+
+<div class="tip-box">
+<strong>Workflow pratique avec Diomine 27 :</strong> Importez vos composites de forage et les données du modèle de blocs dans Diomine 27, générez des résumés statistiques et utilisez le module DH Auditor pour signaler les incohérences avant l'estimation. Construisez vos tables de swath en exportant les moyennes par tranche le long de chaque axe. <a href="index.html#downloads" style="color:var(--verdite)">Téléchargez Diomine 27</a> — gratuit, sans inscription requise.
+</div>
+            </div>
+        </div>
+    </article>
+
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+            <a href="drillhole-data-audit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">DATA QUALITY</span><span class="lang-fr">QUALITÉ DES DONNÉES</span></div>
+                <h3><span class="lang-en">How to Audit Drillhole Data Before 3D Modeling — A Field Geologist's Checklist</span><span class="lang-fr">Comment auditer les données de forage avant la modélisation 3D — Checklist du géologue de terrain</span></h3>
+                <p><span class="lang-en">Errors in collar surveys, downhole deviations and assay intervals propagate silently into every resource estimate....</span><span class="lang-fr">Les erreurs de levés de col, de déviations et d'intervalles d'analyse se propagent silencieusement dans chaque estimatio...</span></p>
+            </a>
+            <a href="xrf-mineralization-tracing.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">GEOCHEMISTRY</span><span class="lang-fr">GÉOCHIMIE</span></div>
+                <h3><span class="lang-en">XRF Mineralization Tracing: From Raw Readings to Geological Interpretation</span><span class="lang-fr">Traçage de minéralisation par XRF : des lectures brutes à l'interprétation géologique</span></h3>
+                <p><span class="lang-en">Portable XRF analyzers generate thousands of readings per day. The challenge is turning raw data into actionable geologi...</span><span class="lang-fr">Les analyseurs XRF portables génèrent des milliers de lectures par jour. Le défi est de transformer ces données brutes e...</span></p>
+            </a>
+            <a href="grade-control-open-pit.html" class="related-card">
+                <div class="rc-cat"><span class="lang-en">MINING OPERATIONS</span><span class="lang-fr">OPÉRATIONS MINIÈRES</span></div>
+                <h3><span class="lang-en">Grade Control in Open Pit Gold Mining — Practical Workflow with Diomine 27</span><span class="lang-fr">Contrôle des teneurs en mine à ciel ouvert — Workflow pratique avec Diomine 27</span></h3>
+                <p><span class="lang-en">Grade control decides what goes to the mill and what goes to the waste dump. Getting it wrong costs millions....</span><span class="lang-fr">Le contrôle des teneurs décide ce qui va au moulin et ce qui va au stérile. Se tromper coûte des millions....</span></p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>
