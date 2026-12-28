@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Nearest Neighbor in Resource Estimation — Principle, Functioning and Role | Diomine Digital Systems Blog</title>
+    <meta name="description" content="The Nearest Neighbor (NN) method assigns each block the value of its closest sample. Understand its role as a benchmark, its variants, and why every resource es">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/nearest-neighbor-resource-estimation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Nearest Neighbor in Resource Estimation — Principle, Functioning and Role">
+    <meta property="og:description" content="The Nearest Neighbor (NN) method assigns each block the value of its closest sample. Understand its role as a benchmark, its variants, and why every resource estimate needs an NN model.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/nearest-neighbor-resource-estimation.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Nearest Neighbor in Resource Estimation — Principle, Functioning and Role",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-28",
+        "description": "The Nearest Neighbor (NN) method assigns each block the value of its closest sample. Understand its role as a benchmark, its variants, and why every resource estimate needs an NN model."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">GEOSTATISTICS</span>
+                <span class="lang-fr">GÉOSTATISTIQUE</span>
+            </div>
+            <h1>
+                <span class="lang-en">Nearest Neighbor in Resource Estimation — Principle, Functioning and Role</span>
+                <span class="lang-fr">Le plus proche voisin en estimation de ressources — Principe, fonctionnement et rôle</span>
+            </h1>
+            <div class="article-meta">
+                <span>Newton Ibrahim Diomandé</span>
+                <span>2026-12-28</span>
+                <span class="lang-en">14 min read</span>
+                <span class="lang-fr">14 min de lecture</span>
+            </div>
+        </div>
+        <div class="article-body">
+            <img src="https://raw.githubusercontent.com/diominedigitalsystems-ship-it/Diomine-web-site/main/nearestneighbor.png" alt="Nearest Neighbor in Resource Estimation — Principle, Functioning and Role" style="width:100%;border-radius:10px;margin-bottom:32px;" loading="lazy">
+            <div class="lang-en">
+
+<h2>Introduction</h2>
+<p>The <strong>Nearest Neighbor (NN)</strong> method is the simplest possible approach to grade estimation: each unsampled location is assigned the value of its closest data point. No weighting, no averaging, no mathematical model — just proximity.</p>
+<p>Yet this apparent simplicity hides a powerful role. The NN method is not just a beginner's tool — it is an essential component of every serious resource estimation study. As a <strong>benchmark estimator</strong>, it provides the unsmoothed reference against which all other methods (IDW, Kriging) are compared and validated.</p>
+
+<h2>1. The Fundamental Principle</h2>
+<p>The NN method assigns each block in the model the grade of the single nearest composite sample. The assignment rule is absolute: Z*(block) = Z(nearest sample). There is no averaging, no interpolation, and no consideration of multiple samples.</p>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="320" fill="#1a1510" rx="6"/>
+  <!-- Voronoi-style zones -->
+  <line x1="300" y1="20" x2="300" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="50" y1="160" x2="550" y2="160" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="150" y1="20" x2="450" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="450" y1="20" x2="150" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <!-- Sample points with grades -->
+  <circle cx="150" cy="80" r="12" fill="#4f9468"/>
+  <text x="150" y="84" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">2.5</text>
+  <circle cx="420" cy="70" r="12" fill="#d9802c"/>
+  <text x="420" y="74" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">8.3</text>
+  <circle cx="300" cy="200" r="12" fill="#4f9468"/>
+  <text x="300" y="204" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">1.8</text>
+  <circle cx="480" cy="240" r="12" fill="#c9a227"/>
+  <text x="480" y="244" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">5.1</text>
+  <!-- Block inherits nearest sample value -->
+  <rect x="360" y="40" width="30" height="25" fill="#d9802c" opacity="0.3" stroke="#d9802c" stroke-width="1"/>
+  <rect x="390" y="40" width="30" height="25" fill="#d9802c" opacity="0.3" stroke="#d9802c" stroke-width="1"/>
+  <rect x="120" y="55" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="150" y="55" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="270" y="175" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="300" y="175" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <!-- Label -->
+  <text x="300" y="295" text-anchor="middle" fill="#f3ecdf" font-size="13" font-family="IBM Plex Mono">Z*(block) = Z(nearest sample)</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Nearest Neighbor: each block inherits the grade of its closest sample, creating sharp boundaries.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Plus proche voisin : chaque bloc hérite de la teneur de son échantillon le plus proche, créant des limites nettes.</span></div>
+
+<p>This creates a characteristic <strong>step-function pattern</strong> in the block model — sharp grade transitions at the midpoints between adjacent samples, with uniform grade within each sample's zone of influence.</p>
+
+<h2>2. Voronoi Polygons — The Geometry of Nearest Neighbor</h2>
+<p>The NN method partitions space into <strong>Voronoi polygons</strong> (also called Thiessen polygons or Dirichlet cells). Each polygon contains all points closer to its sample than to any other sample. Every block whose centroid falls within a polygon receives that polygon's sample grade.</p>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="300" fill="#1a1510" rx="6"/>
+  <!-- Voronoi cells -->
+  <polygon points="20,20 300,20 240,150 100,180" fill="rgba(79,148,104,0.15)" stroke="#4f9468" stroke-width="1.5"/>
+  <polygon points="300,20 580,20 530,120 400,180 240,150" fill="rgba(217,128,44,0.15)" stroke="#d9802c" stroke-width="1.5"/>
+  <polygon points="20,20 100,180 80,280 20,280" fill="rgba(201,162,39,0.15)" stroke="#c9a227" stroke-width="1.5"/>
+  <polygon points="100,180 240,150 300,250 180,280 80,280" fill="rgba(140,84,32,0.15)" stroke="#8c5420" stroke-width="1.5"/>
+  <polygon points="240,150 400,180 450,280 300,250" fill="rgba(79,148,104,0.25)" stroke="#4f9468" stroke-width="1.5"/>
+  <polygon points="400,180 530,120 580,20 580,280 450,280" fill="rgba(201,162,39,0.25)" stroke="#c9a227" stroke-width="1.5"/>
+  <!-- Sample points -->
+  <circle cx="180" cy="100" r="8" fill="#4f9468"/>
+  <text x="180" y="104" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">1.2</text>
+  <circle cx="420" cy="100" r="8" fill="#d9802c"/>
+  <text x="420" y="104" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">6.4</text>
+  <circle cx="60" cy="200" r="8" fill="#c9a227"/>
+  <text x="60" y="204" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">3.1</text>
+  <circle cx="200" cy="230" r="8" fill="#8c5420"/>
+  <text x="200" y="234" text-anchor="middle" fill="#f3ecdf" font-size="8" font-weight="700" font-family="IBM Plex Mono">0.8</text>
+  <circle cx="350" cy="220" r="8" fill="#4f9468"/>
+  <text x="350" y="224" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">2.9</text>
+  <circle cx="520" cy="180" r="8" fill="#c9a227"/>
+  <text x="520" y="184" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">4.7</text>
+  <!-- Label -->
+  <text x="300" y="290" text-anchor="middle" fill="#f3ecdf" font-size="12" font-family="IBM Plex Sans">Voronoi / Thiessen polygons — each block inherits its polygon's sample grade</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Voronoi (Thiessen) polygons: each polygon defines the zone of influence of one sample point.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Polygones de Voronoï (Thiessen) : chaque polygone définit la zone d'influence d'un point d'échantillonnage.</span></div>
+
+<p>Key properties of Voronoi polygons:</p>
+<ul>
+<li><strong>Complete coverage:</strong> Every point in space belongs to exactly one polygon — no gaps, no overlaps</li>
+<li><strong>Sample-centred:</strong> Each polygon is centred on its sample, with boundaries equidistant from adjacent samples</li>
+<li><strong>Variable size:</strong> Polygons are large in areas of sparse drilling and small in densely drilled zones — this is both a feature and a limitation</li>
+<li><strong>Declustering tool:</strong> The polygon areas provide natural declustering weights — large polygons (sparse data) represent more volume, small polygons (dense data) represent less</li>
+</ul>
+
+<div class="tip-box">
+<strong>Declustering application:</strong> Voronoi polygon areas are commonly used to decluster sample data before computing global statistics. The declustered mean is calculated as: μ_decl = Σ(Aᵢ · Zᵢ) / ΣAᵢ, where Aᵢ is the polygon area of sample i. This corrects for preferential sampling in high-grade zones.
+</div>
+
+<h2>3. Types and Variants</h2>
+
+<h3>3.1 Standard NN (Isotropic)</h3>
+<p>Distance to the nearest sample is computed in Euclidean space. This is the most common variant and is straightforward to implement.</p>
+
+<h3>3.2 Anisotropic NN</h3>
+<p>Distance is computed in a transformed coordinate system that accounts for geological anisotropy. A sample 50m along strike may be "closer" (in anisotropic space) than one 30m across strike. This variant is more geologically realistic for tabular deposits.</p>
+
+<h3>3.3 NN with Maximum Distance</h3>
+<p>A maximum search radius is imposed. Blocks with no sample within the radius are left unestimated (flagged as waste or unclassified). This prevents extrapolation into areas with no data support.</p>
+
+<h3>3.4 Polygonal Estimation (Plan-View NN)</h3>
+<p>A traditional variant used in early resource estimation, where polygons are drawn manually around samples on plan-view sections. Each polygon is extruded vertically to create a volume. This is essentially a manual NN method and was the standard before computerised estimation.</p>
+
+<h2>4. NN as a Benchmark — Why Every Estimate Needs It</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="260" fill="#1a1510" rx="6"/>
+  <!-- Axes -->
+  <line x1="60" y1="210" x2="560" y2="210" stroke="#3a2c1c" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="210" stroke="#3a2c1c" stroke-width="1.5"/>
+  <text x="310" y="245" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans">Easting (m)</text>
+  <text x="20" y="120" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans" transform="rotate(-90,20,120)">Grade (g/t)</text>
+  <!-- NN — step function -->
+  <path d="M80,180 L140,180 L140,100 L220,100 L220,150 L310,150 L310,60 L400,60 L400,130 L480,130 L480,170 L540,170" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+  <!-- OK — smooth curve -->
+  <path d="M80,170 Q110,155 140,120 Q180,95 220,130 Q265,140 310,90 Q355,75 400,105 Q440,120 480,145 Q510,155 540,160" fill="none" stroke="#4f9468" stroke-width="2.5"/>
+  <!-- Composites dots -->
+  <circle cx="140" cy="100" r="4" fill="#d9802c"/>
+  <circle cx="220" cy="140" r="4" fill="#d9802c"/>
+  <circle cx="310" cy="65" r="4" fill="#d9802c"/>
+  <circle cx="400" cy="115" r="4" fill="#d9802c"/>
+  <circle cx="480" cy="155" r="4" fill="#d9802c"/>
+  <!-- Legend -->
+  <line x1="350" y1="32" x2="380" y2="32" stroke="#c9a227" stroke-width="2.5"/>
+  <text x="385" y="36" fill="#c9a227" font-size="10" font-family="IBM Plex Sans">NN (step function)</text>
+  <line x1="350" y1="52" x2="380" y2="52" stroke="#4f9468" stroke-width="2.5"/>
+  <text x="385" y="56" fill="#4f9468" font-size="10" font-family="IBM Plex Sans">OK (smooth)</text>
+  <circle cx="365" cy="72" r="4" fill="#d9802c"/>
+  <text x="385" y="76" fill="#d9802c" font-size="10" font-family="IBM Plex Sans">Composites</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — NN (step function) preserves the original data values, while OK (smooth curve) interpolates between them.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Le NN (fonction en escalier) préserve les valeurs originales des données, tandis que l'OK (courbe lisse) interpole entre elles.</span></div>
+
+<p>The NN model serves as the <strong>unsmoothed reference</strong> in every resource estimation study. Its role is critical:</p>
+<ul>
+<li><strong>No smoothing:</strong> The NN model preserves the original data variance. When you compare NN global statistics with the input composite statistics, they should match closely — this validates the data was correctly loaded into the block model</li>
+<li><strong>Smoothing quantification:</strong> The difference between OK and NN statistics quantifies the amount of smoothing introduced by Kriging. Excessive smoothing reduces the grade of high-grade blocks and inflates the grade of low-grade blocks</li>
+<li><strong>Swath plot reference:</strong> In a swath plot, the NN curve should track the composite mean curve. If it doesn't, there is a data loading or search strategy problem</li>
+<li><strong>Grade-tonnage validation:</strong> At zero cut-off, all three models (NN, ID², OK) should report nearly identical total tonnes and average grade. Divergences at higher cut-offs reveal the degree of smoothing</li>
+</ul>
+
+<div class="warning-box">
+<strong>Critical rule:</strong> If your NN model's global mean grade differs significantly from your composite mean grade (after declustering), something is wrong with your block model — wrong composites loaded, wrong domain assignment, or search parameters excluding valid data. Fix this before running any other estimation method.
+</div>
+
+<h2>5. Strengths and Limitations</h2>
+<h3>Strengths</h3>
+<ul>
+<li><strong>Preserves data variance:</strong> No artificial smoothing — the full range of grade variability is maintained</li>
+<li><strong>Transparent:</strong> Every block value can be traced to a single source sample</li>
+<li><strong>No model assumptions:</strong> No variogram needed, no choice of parameters beyond the search strategy</li>
+<li><strong>Declustering:</strong> Voronoi polygon areas provide optimal declustering weights</li>
+<li><strong>Fast computation:</strong> The simplest algorithm to implement and run</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li><strong>No smoothing:</strong> The same property that makes it a good benchmark makes it a poor estimator for mine planning — the step-function pattern creates artificial grade boundaries</li>
+<li><strong>No redundancy handling:</strong> Uses only one sample per block; all other nearby data is ignored</li>
+<li><strong>Sensitive to data spacing:</strong> Large polygons in sparse areas carry a single grade value over a large volume, which is unrealistic</li>
+<li><strong>No uncertainty measure:</strong> Unlike Kriging, NN provides no confidence metric</li>
+<li><strong>Not suitable for classification:</strong> NN estimates cannot be classified into Measured/Indicated/Inferred categories with any rigour</li>
+</ul>
+
+<h2>6. The Role of NN in Resource Estimation</h2>
+<ul>
+<li><strong>QA/QC tool:</strong> Verifying that composites were correctly loaded and assigned to domains</li>
+<li><strong>Global statistics validation:</strong> Ensuring the block model reproduces the input data statistics</li>
+<li><strong>Smoothing benchmark:</strong> Quantifying how much OK and ID² smooth the original data</li>
+<li><strong>Swath plot reference:</strong> The NN swath should track the composite mean — deviations signal problems</li>
+<li><strong>Declustering:</strong> Voronoi polygon areas are used to compute unbiased global statistics from preferentially sampled data</li>
+<li><strong>Early-stage estimates:</strong> For exploration projects with minimal drilling, NN provides a first estimate that is at least unbiased in a global sense</li>
+</ul>
+
+<h2>7. Practical Tips from the Field</h2>
+<ul>
+<li><strong>Always run NN alongside OK and ID²</strong> — the three-model comparison is the foundation of estimate validation</li>
+<li><strong>Check NN global mean vs composite mean</strong> — they should match to within 2-5%. A larger discrepancy indicates a data loading or domain assignment error</li>
+<li><strong>Use NN Voronoi for declustering</strong> — this produces more robust global statistics than cell or geometric declustering in most deposits</li>
+<li><strong>Compare NN, ID², and OK grade-tonnage curves</strong> — the NN curve represents the theoretical maximum grade at any cut-off (before smoothing). OK should be below NN at high cut-offs</li>
+<li><strong>Don't use NN for mine planning</strong> — the step-function pattern creates artificial ore-waste boundaries that do not reflect geological reality</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>The Nearest Neighbor method is not a sophisticated estimator — and that is exactly its value. By assigning each block the grade of its closest sample without any mathematical processing, NN preserves the original data characteristics and serves as the essential reference against which all other estimation methods are measured.</p>
+<p>No resource estimation report is complete without an NN model. It validates data loading, quantifies smoothing, anchors the swath plot, and provides declustering weights. Understanding NN is not about using it as your primary estimator — it is about understanding why your Kriging or IDW model gives the numbers it does.</p>
+
+            </div>
+            <div class="lang-fr">
+
+<h2>Introduction</h2>
+<p>La méthode du <strong>plus proche voisin (NN)</strong> est l'approche la plus simple possible pour l'estimation de teneur : chaque emplacement non échantillonné reçoit la valeur de son point de données le plus proche. Pas de pondération, pas de moyenne, pas de modèle mathématique — juste la proximité.</p>
+<p>Pourtant, cette apparente simplicité cache un rôle puissant. La méthode NN n'est pas seulement un outil de débutant — c'est un composant essentiel de toute étude sérieuse d'estimation de ressources. En tant qu'<strong>estimateur de référence</strong>, elle fournit la référence non lissée contre laquelle toutes les autres méthodes (IDW, krigeage) sont comparées et validées.</p>
+
+<h2>1. Le principe fondamental</h2>
+<p>La méthode NN attribue à chaque bloc du modèle la teneur du composite échantillon le plus proche. La règle d'attribution est absolue : Z*(bloc) = Z(échantillon le plus proche). Il n'y a pas de moyenne, pas d'interpolation et aucune considération d'échantillons multiples.</p>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="320" fill="#1a1510" rx="6"/>
+  <!-- Voronoi-style zones -->
+  <line x1="300" y1="20" x2="300" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="50" y1="160" x2="550" y2="160" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="150" y1="20" x2="450" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="450" y1="20" x2="150" y2="300" stroke="#3a2c1c" stroke-width="1" stroke-dasharray="6 3"/>
+  <!-- Sample points with grades -->
+  <circle cx="150" cy="80" r="12" fill="#4f9468"/>
+  <text x="150" y="84" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">2.5</text>
+  <circle cx="420" cy="70" r="12" fill="#d9802c"/>
+  <text x="420" y="74" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">8.3</text>
+  <circle cx="300" cy="200" r="12" fill="#4f9468"/>
+  <text x="300" y="204" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">1.8</text>
+  <circle cx="480" cy="240" r="12" fill="#c9a227"/>
+  <text x="480" y="244" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="700" font-family="IBM Plex Mono">5.1</text>
+  <!-- Block inherits nearest sample value -->
+  <rect x="360" y="40" width="30" height="25" fill="#d9802c" opacity="0.3" stroke="#d9802c" stroke-width="1"/>
+  <rect x="390" y="40" width="30" height="25" fill="#d9802c" opacity="0.3" stroke="#d9802c" stroke-width="1"/>
+  <rect x="120" y="55" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="150" y="55" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="270" y="175" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <rect x="300" y="175" width="30" height="25" fill="#4f9468" opacity="0.3" stroke="#4f9468" stroke-width="1"/>
+  <!-- Label -->
+  <text x="300" y="295" text-anchor="middle" fill="#f3ecdf" font-size="13" font-family="IBM Plex Mono">Z*(block) = Z(nearest sample)</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Nearest Neighbor: each block inherits the grade of its closest sample, creating sharp boundaries.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Plus proche voisin : chaque bloc hérite de la teneur de son échantillon le plus proche, créant des limites nettes.</span></div>
+
+<p>Cela crée un motif caractéristique de <strong>fonction en escalier</strong> dans le modèle de blocs — des transitions de teneur nettes aux points médians entre les échantillons adjacents, avec une teneur uniforme dans la zone d'influence de chaque échantillon.</p>
+
+<h2>2. Polygones de Voronoï — La géométrie du plus proche voisin</h2>
+<p>La méthode NN partitionne l'espace en <strong>polygones de Voronoï</strong> (aussi appelés polygones de Thiessen ou cellules de Dirichlet). Chaque polygone contient tous les points plus proches de son échantillon que de tout autre échantillon. Chaque bloc dont le centroïde tombe dans un polygone reçoit la teneur de l'échantillon de ce polygone.</p>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="300" fill="#1a1510" rx="6"/>
+  <!-- Voronoi cells -->
+  <polygon points="20,20 300,20 240,150 100,180" fill="rgba(79,148,104,0.15)" stroke="#4f9468" stroke-width="1.5"/>
+  <polygon points="300,20 580,20 530,120 400,180 240,150" fill="rgba(217,128,44,0.15)" stroke="#d9802c" stroke-width="1.5"/>
+  <polygon points="20,20 100,180 80,280 20,280" fill="rgba(201,162,39,0.15)" stroke="#c9a227" stroke-width="1.5"/>
+  <polygon points="100,180 240,150 300,250 180,280 80,280" fill="rgba(140,84,32,0.15)" stroke="#8c5420" stroke-width="1.5"/>
+  <polygon points="240,150 400,180 450,280 300,250" fill="rgba(79,148,104,0.25)" stroke="#4f9468" stroke-width="1.5"/>
+  <polygon points="400,180 530,120 580,20 580,280 450,280" fill="rgba(201,162,39,0.25)" stroke="#c9a227" stroke-width="1.5"/>
+  <!-- Sample points -->
+  <circle cx="180" cy="100" r="8" fill="#4f9468"/>
+  <text x="180" y="104" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">1.2</text>
+  <circle cx="420" cy="100" r="8" fill="#d9802c"/>
+  <text x="420" y="104" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">6.4</text>
+  <circle cx="60" cy="200" r="8" fill="#c9a227"/>
+  <text x="60" y="204" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">3.1</text>
+  <circle cx="200" cy="230" r="8" fill="#8c5420"/>
+  <text x="200" y="234" text-anchor="middle" fill="#f3ecdf" font-size="8" font-weight="700" font-family="IBM Plex Mono">0.8</text>
+  <circle cx="350" cy="220" r="8" fill="#4f9468"/>
+  <text x="350" y="224" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">2.9</text>
+  <circle cx="520" cy="180" r="8" fill="#c9a227"/>
+  <text x="520" y="184" text-anchor="middle" fill="#1a1510" font-size="8" font-weight="700" font-family="IBM Plex Mono">4.7</text>
+  <!-- Label -->
+  <text x="300" y="290" text-anchor="middle" fill="#f3ecdf" font-size="12" font-family="IBM Plex Sans">Voronoi / Thiessen polygons — each block inherits its polygon's sample grade</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Voronoi (Thiessen) polygons: each polygon defines the zone of influence of one sample point.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Polygones de Voronoï (Thiessen) : chaque polygone définit la zone d'influence d'un point d'échantillonnage.</span></div>
+
+<p>Propriétés clés des polygones de Voronoï :</p>
+<ul>
+<li><strong>Couverture complète :</strong> Chaque point de l'espace appartient à exactement un polygone — pas de lacunes, pas de chevauchements</li>
+<li><strong>Centré sur l'échantillon :</strong> Chaque polygone est centré sur son échantillon, avec des limites équidistantes des échantillons adjacents</li>
+<li><strong>Taille variable :</strong> Les polygones sont grands dans les zones de forage clairsemé et petits dans les zones densément forées — c'est à la fois une caractéristique et une limitation</li>
+<li><strong>Outil de déregroupement :</strong> Les aires des polygones fournissent des poids naturels de déregroupement — les grands polygones (données éparses) représentent plus de volume, les petits polygones (données denses) en représentent moins</li>
+</ul>
+
+<div class="tip-box">
+<strong>Application au déregroupement :</strong> Les aires des polygones de Voronoï sont couramment utilisées pour déregrouper les données d'échantillonnage avant de calculer les statistiques globales. La moyenne déregroupée est calculée comme : μ_décl = Σ(Aᵢ · Zᵢ) / ΣAᵢ, où Aᵢ est l'aire du polygone de l'échantillon i. Cela corrige l'échantillonnage préférentiel dans les zones à haute teneur.
+</div>
+
+<h2>3. Types et variantes</h2>
+
+<h3>3.1 NN standard (isotrope)</h3>
+<p>La distance à l'échantillon le plus proche est calculée dans l'espace euclidien. C'est la variante la plus courante et la plus simple à mettre en œuvre.</p>
+
+<h3>3.2 NN anisotrope</h3>
+<p>La distance est calculée dans un système de coordonnées transformé qui tient compte de l'anisotropie géologique. Un échantillon à 50m le long de la direction principale peut être « plus proche » (dans l'espace anisotrope) qu'un à 30m transversalement. Cette variante est plus réaliste géologiquement pour les gisements tabulaires.</p>
+
+<h3>3.3 NN avec distance maximale</h3>
+<p>Un rayon de recherche maximal est imposé. Les blocs sans échantillon dans le rayon restent non estimés (marqués comme stérile ou non classifiés). Cela empêche l'extrapolation dans les zones sans support de données.</p>
+
+<h3>3.4 Estimation polygonale (NN en vue en plan)</h3>
+<p>Une variante traditionnelle utilisée dans les premières estimations de ressources, où les polygones sont dessinés manuellement autour des échantillons sur des coupes en plan. Chaque polygone est extrudé verticalement pour créer un volume. C'est essentiellement une méthode NN manuelle et c'était le standard avant l'estimation informatisée.</p>
+
+<h2>4. Le NN comme référence — Pourquoi chaque estimation en a besoin</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="260" fill="#1a1510" rx="6"/>
+  <!-- Axes -->
+  <line x1="60" y1="210" x2="560" y2="210" stroke="#3a2c1c" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="210" stroke="#3a2c1c" stroke-width="1.5"/>
+  <text x="310" y="245" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans">Easting (m)</text>
+  <text x="20" y="120" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans" transform="rotate(-90,20,120)">Grade (g/t)</text>
+  <!-- NN — step function -->
+  <path d="M80,180 L140,180 L140,100 L220,100 L220,150 L310,150 L310,60 L400,60 L400,130 L480,130 L480,170 L540,170" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+  <!-- OK — smooth curve -->
+  <path d="M80,170 Q110,155 140,120 Q180,95 220,130 Q265,140 310,90 Q355,75 400,105 Q440,120 480,145 Q510,155 540,160" fill="none" stroke="#4f9468" stroke-width="2.5"/>
+  <!-- Composites dots -->
+  <circle cx="140" cy="100" r="4" fill="#d9802c"/>
+  <circle cx="220" cy="140" r="4" fill="#d9802c"/>
+  <circle cx="310" cy="65" r="4" fill="#d9802c"/>
+  <circle cx="400" cy="115" r="4" fill="#d9802c"/>
+  <circle cx="480" cy="155" r="4" fill="#d9802c"/>
+  <!-- Legend -->
+  <line x1="350" y1="32" x2="380" y2="32" stroke="#c9a227" stroke-width="2.5"/>
+  <text x="385" y="36" fill="#c9a227" font-size="10" font-family="IBM Plex Sans">NN (step function)</text>
+  <line x1="350" y1="52" x2="380" y2="52" stroke="#4f9468" stroke-width="2.5"/>
+  <text x="385" y="56" fill="#4f9468" font-size="10" font-family="IBM Plex Sans">OK (smooth)</text>
+  <circle cx="365" cy="72" r="4" fill="#d9802c"/>
+  <text x="385" y="76" fill="#d9802c" font-size="10" font-family="IBM Plex Sans">Composites</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — NN (step function) preserves the original data values, while OK (smooth curve) interpolates between them.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Le NN (fonction en escalier) préserve les valeurs originales des données, tandis que l'OK (courbe lisse) interpole entre elles.</span></div>
+
+<p>Le modèle NN sert de <strong>référence non lissée</strong> dans toute étude d'estimation de ressources. Son rôle est critique :</p>
+<ul>
+<li><strong>Pas de lissage :</strong> Le modèle NN préserve la variance originale des données. Quand vous comparez les statistiques globales NN avec les statistiques des composites d'entrée, elles doivent correspondre étroitement — cela valide que les données ont été correctement chargées dans le modèle de blocs</li>
+<li><strong>Quantification du lissage :</strong> La différence entre les statistiques OK et NN quantifie le lissage introduit par le krigeage. Un lissage excessif réduit la teneur des blocs à haute teneur et gonfle celle des blocs à basse teneur</li>
+<li><strong>Référence du swath plot :</strong> Dans un swath plot, la courbe NN devrait suivre la courbe de moyenne des composites. Si ce n'est pas le cas, il y a un problème de chargement de données ou de stratégie de recherche</li>
+<li><strong>Validation teneur-tonnage :</strong> À teneur de coupure zéro, les trois modèles (NN, ID², OK) devraient rapporter des tonnes totales et une teneur moyenne quasi identiques. Les divergences à des coupures plus élevées révèlent le degré de lissage</li>
+</ul>
+
+<div class="warning-box">
+<strong>Règle critique :</strong> Si la teneur moyenne globale de votre modèle NN diffère significativement de la teneur moyenne de vos composites (après déregroupement), quelque chose ne va pas avec votre modèle de blocs — mauvais composites chargés, mauvaise assignation de domaines, ou paramètres de recherche excluant des données valides. Corrigez cela avant d'exécuter toute autre méthode d'estimation.
+</div>
+
+<h2>5. Forces et limitations</h2>
+<h3>Forces</h3>
+<ul>
+<li><strong>Préserve la variance des données :</strong> Pas de lissage artificiel — toute la gamme de variabilité de la teneur est maintenue</li>
+<li><strong>Transparent :</strong> Chaque valeur de bloc peut être tracée à un seul échantillon source</li>
+<li><strong>Pas d'hypothèses de modèle :</strong> Pas de variogramme nécessaire, pas de choix de paramètres au-delà de la stratégie de recherche</li>
+<li><strong>Déregroupement :</strong> Les aires des polygones de Voronoï fournissent des poids de déregroupement optimaux</li>
+<li><strong>Calcul rapide :</strong> L'algorithme le plus simple à implémenter et à exécuter</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li><strong>Pas de lissage :</strong> La même propriété qui en fait une bonne référence en fait un mauvais estimateur pour la planification minière — le motif en escalier crée des limites de teneur artificielles</li>
+<li><strong>Pas de gestion de la redondance :</strong> Utilise un seul échantillon par bloc ; toutes les autres données proches sont ignorées</li>
+<li><strong>Sensible à l'espacement des données :</strong> Les grands polygones dans les zones clairsemées portent une seule valeur de teneur sur un grand volume, ce qui est irréaliste</li>
+<li><strong>Pas de mesure d'incertitude :</strong> Contrairement au krigeage, le NN ne fournit aucune métrique de confiance</li>
+<li><strong>Non adapté à la classification :</strong> Les estimations NN ne peuvent pas être classifiées en catégories mesurées/indiquées/présumées avec rigueur</li>
+</ul>
+
+<h2>6. Le rôle du NN en estimation de ressources</h2>
+<ul>
+<li><strong>Outil QA/QC :</strong> Vérification que les composites ont été correctement chargés et assignés aux domaines</li>
+<li><strong>Validation des statistiques globales :</strong> S'assurer que le modèle de blocs reproduit les statistiques des données d'entrée</li>
+<li><strong>Référence de lissage :</strong> Quantification du lissage de l'OK et l'ID² par rapport aux données originales</li>
+<li><strong>Référence du swath plot :</strong> Le swath NN devrait suivre la moyenne des composites — les écarts signalent des problèmes</li>
+<li><strong>Déregroupement :</strong> Les aires des polygones de Voronoï sont utilisées pour calculer des statistiques globales non biaisées à partir de données échantillonnées préférentiellement</li>
+<li><strong>Estimations précoces :</strong> Pour les projets d'exploration avec un forage minimal, le NN fournit une première estimation qui est au moins non biaisée au sens global</li>
+</ul>
+
+<h2>7. Conseils pratiques du terrain</h2>
+<ul>
+<li><strong>Exécutez toujours le NN à côté de l'OK et l'ID²</strong> — la comparaison des trois modèles est le fondement de la validation de l'estimation</li>
+<li><strong>Vérifiez la teneur moyenne globale NN vs composite</strong> — elles devraient correspondre à 2-5% près. Un écart plus important indique une erreur de chargement de données ou d'assignation de domaine</li>
+<li><strong>Utilisez les Voronoï NN pour le déregroupement</strong> — cela produit des statistiques globales plus robustes que le déregroupement cellulaire ou géométrique dans la plupart des gisements</li>
+<li><strong>Comparez les courbes teneur-tonnage NN, ID² et OK</strong> — la courbe NN représente la teneur maximale théorique à toute coupure (avant lissage). L'OK devrait être en dessous du NN aux coupures élevées</li>
+<li><strong>N'utilisez pas le NN pour la planification minière</strong> — le motif en escalier crée des limites minerai-stérile artificielles qui ne reflètent pas la réalité géologique</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>La méthode du plus proche voisin n'est pas un estimateur sophistiqué — et c'est exactement sa valeur. En attribuant à chaque bloc la teneur de son échantillon le plus proche sans aucun traitement mathématique, le NN préserve les caractéristiques originales des données et sert de référence essentielle contre laquelle toutes les autres méthodes d'estimation sont mesurées.</p>
+<p>Aucun rapport d'estimation de ressources n'est complet sans un modèle NN. Il valide le chargement des données, quantifie le lissage, ancre le swath plot et fournit les poids de déregroupement. Comprendre le NN, ce n'est pas l'utiliser comme estimateur principal — c'est comprendre pourquoi votre modèle de krigeage ou d'IDW donne les chiffres qu'il donne.</p>
+
+            </div>
+        </div>
+    </article>
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+    <section class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+        <a href="kriging-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">GEOSTATISTICS</span><span class="lang-fr">GÉOSTATISTIQUE</span></div>
+            <h3><span class="lang-en">Kriging in Resource Estimation — Principle, Types and Role</span><span class="lang-fr">Le krigeage en estimation de ressources — Principe, types et rôle</span></h3>
+            <p><span class="lang-en">Kriging is the gold standard of geostatistical estimation. Understand Ordinary, Simple, Universal and Indicator Kriging, their mathematical foundations, and when to use each method.</span><span class="lang-fr">Le krigeage est la référence en estimation géostatistique. Comprenez le krigeage ordinaire, simple, universel et indicateur, leurs fondements mathématiques et quand utiliser chaque méthode.</span></p>
+        </a>
+        <a href="inverse-distance-weighting-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">GEOSTATISTICS</span><span class="lang-fr">GÉOSTATISTIQUE</span></div>
+            <h3><span class="lang-en">Inverse Distance Weighting in Resource Estimation — Principle, Types and Role</span><span class="lang-fr">L'inverse de la distance en estimation de ressources — Principe, types et rôle</span></h3>
+            <p><span class="lang-en">Inverse Distance Weighting (IDW) assigns weights based on proximity alone. Learn the mathematics, power exponent selection, and when IDW outperforms or complements geostatistical methods.</span><span class="lang-fr">L'inverse de la distance (IDW) attribue des poids basés uniquement sur la proximité. Découvrez les mathématiques, le choix de l'exposant et quand l'IDW surpasse ou complète les méthodes géostatistiques.</span></p>
+        </a>
+        <a href="swath-plot-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">GEOSTATISTICS</span><span class="lang-fr">GÉOSTATISTIQUE</span></div>
+            <h3><span class="lang-en">Swath Plotting in Resource Estimation</span><span class="lang-fr">Le Swath Plot en estimation de ressources</span></h3>
+            <p><span class="lang-en">Master swath plots for local bias detection and estimator validation.</span><span class="lang-fr">Maîtrisez les swath plots pour la détection de biais local et la validation des estimateurs.</span></p>
+        </a>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>

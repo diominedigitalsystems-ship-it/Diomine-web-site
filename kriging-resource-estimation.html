@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Diomine_27_icon.ico">
+    <meta name="author" content="Newton Ibrahim Diomandé — Diomine Digital Systems Sarl">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4514820342506798" crossorigin="anonymous"></script>
+    <title>Kriging in Resource Estimation — Principle, Types and Role | Diomine Digital Systems Blog</title>
+    <meta name="description" content="Kriging is the gold standard of geostatistical estimation. Understand Ordinary, Simple, Universal and Indicator Kriging, their mathematical foundations, and whe">
+    <link rel="canonical" href="https://www.diominedigitalsystems.com/kriging-resource-estimation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kriging in Resource Estimation — Principle, Types and Role">
+    <meta property="og:description" content="Kriging is the gold standard of geostatistical estimation. Understand Ordinary, Simple, Universal and Indicator Kriging, their mathematical foundations, and when to use each method.">
+    <meta property="og:url" content="https://www.diominedigitalsystems.com/kriging-resource-estimation.html">
+    <meta property="og:image" content="https://www.diominedigitalsystems.com/diomine%20logo.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Kriging in Resource Estimation — Principle, Types and Role",
+        "author": {
+            "@type": "Person",
+            "name": "Newton Ibrahim Diomandé",
+            "jobTitle": "Mining Geologist & CEO, Diomine Digital Systems"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Diomine Digital Systems Sarl",
+            "logo": { "@type": "ImageObject", "url": "https://www.diominedigitalsystems.com/diomine%20logo.png" }
+        },
+        "datePublished": "2026-12-28",
+        "description": "Kriging is the gold standard of geostatistical estimation. Understand Ordinary, Simple, Universal and Indicator Kriging, their mathematical foundations, and when to use each method."
+    }
+    </script>
+    <style>
+        :root {
+            --ink: #15100c; --bedrock: #211710; --bedrock-2: #2c2014;
+            --hairline: #3a2c1c; --quartz: #f3ecdf; --quartz-dim: #c2b8a4;
+            --ochre: #d9802c; --ochre-soft: #8c5420; --verdite: #4f9468;
+            --gold-vein: #c9a227;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --max-width: 1180px; --edge: clamp(24px, 5vw, 64px);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body); background: var(--ink);
+            color: var(--quartz); margin: 0; line-height: 1.72;
+        }
+        body[data-lang="en"] .lang-fr,
+        body[data-lang="fr"] .lang-en { display: none !important; }
+        .nav-shell {
+            position: sticky; top: 0; z-index: 900;
+            background: rgba(21,16,12,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .primary {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: 14px var(--edge);
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand img { height: 36px; }
+        .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-main { font-family: var(--font-display); font-weight: 700; font-size: 1.14rem; color: var(--quartz); }
+        .brand-sub { font-family: var(--font-mono); font-size: 0.58rem; color: var(--ochre); letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+        .nav-links a { color: var(--quartz-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--ochre); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-toggle {
+            background: none; border: 1px solid var(--hairline); color: var(--quartz-dim);
+            font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px;
+            border-radius: 4px; cursor: pointer; letter-spacing: 0.06em;
+        }
+        .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.88rem; border-radius: 6px; padding: 10px 22px; transition: 0.15s; }
+        .btn-primary { background: var(--ochre); color: var(--ink); }
+        .btn-primary:hover { background: var(--gold-vein); }
+        .btn-ghost { background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline); padding: 10px 22px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; text-decoration: none; }
+        .btn-ghost:hover { color: var(--quartz); border-color: var(--quartz-dim); }
+        .nav-burger { display: none; background: none; border: none; color: var(--quartz); font-size: 1.3rem; cursor: pointer; }
+        .article-hero {
+            max-width: 780px; margin: 0 auto; padding: 60px var(--edge) 20px;
+        }
+        .article-category {
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .article-hero h1 {
+            font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700; color: var(--quartz); line-height: 1.2; margin: 0 0 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+            font-size: 0.82rem; color: var(--quartz-dim); margin-bottom: 32px;
+            padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+        }
+        .article-body {
+            max-width: 780px; margin: 0 auto; padding: 0 var(--edge) 48px;
+            font-size: 1.02rem; line-height: 1.82;
+        }
+        .article-body h2 {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+            color: var(--ochre); margin: 48px 0 16px; padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+        }
+        .article-body h3 {
+            font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+            color: var(--gold-vein); margin: 32px 0 10px;
+        }
+        .article-body p { margin: 0 0 18px; }
+        .article-body ul, .article-body ol { margin: 0 0 18px; padding-left: 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body strong { color: var(--quartz); }
+        .article-body em { color: var(--quartz-dim); font-style: italic; }
+        .article-body blockquote {
+            border-left: 3px solid var(--ochre); margin: 24px 0; padding: 16px 24px;
+            background: var(--bedrock); border-radius: 0 8px 8px 0; font-style: italic;
+            color: var(--quartz-dim);
+        }
+        .article-body code {
+            font-family: var(--font-mono); font-size: 0.88em; background: var(--bedrock);
+            padding: 2px 6px; border-radius: 3px; color: var(--verdite);
+        }
+        .tip-box {
+            background: rgba(79,148,104,0.1); border: 1px solid rgba(79,148,104,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .tip-box strong { color: var(--verdite); }
+        .warning-box {
+            background: rgba(217,128,44,0.1); border: 1px solid rgba(217,128,44,0.3);
+            border-radius: 8px; padding: 18px 22px; margin: 24px 0;
+        }
+        .warning-box strong { color: var(--ochre); }
+        .author-bio {
+            max-width: 780px; margin: 0 auto 40px; padding: 24px var(--edge);
+        }
+        .author-bio-inner {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--bedrock); padding: 24px; border-radius: 12px;
+            border: 1px solid var(--hairline);
+        }
+        .author-bio h4 { margin: 0 0 4px; color: var(--quartz); font-size: 0.95rem; }
+        .author-bio p { margin: 0; font-size: 0.84rem; color: var(--quartz-dim); line-height: 1.6; }
+        .related-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px var(--edge) 60px;
+            border-top: 1px solid var(--hairline);
+        }
+        .related-section h2 {
+            font-family: var(--font-display); font-size: 1.3rem; color: var(--quartz);
+            margin: 0 0 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .related-card {
+            background: var(--bedrock); border: 1px solid var(--hairline);
+            border-radius: 10px; padding: 20px; text-decoration: none;
+            transition: 0.15s;
+        }
+        .related-card:hover { border-color: var(--ochre-soft); transform: translateY(-2px); }
+        .related-card h3 { font-family: var(--font-display); font-size: 1rem; color: var(--quartz); margin: 0 0 8px; line-height: 1.3; }
+        .related-card p { font-size: 0.82rem; color: var(--quartz-dim); margin: 0; line-height: 1.5; }
+        .related-card .rc-cat {
+            font-family: var(--font-mono); font-size: 0.66rem; color: var(--verdite);
+            letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        footer {
+            background: var(--bedrock); padding: 40px var(--edge) 24px;
+            border-top: 1px solid var(--hairline);
+        }
+        .footer-grid {
+            max-width: var(--max-width); margin: 0 auto;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-grid a {
+            color: var(--quartz-dim); text-decoration: none; font-size: 0.82rem;
+            display: block; margin-bottom: 6px;
+        }
+        .footer-grid a:hover { color: var(--ochre); }
+        .footer-grid > div:last-child { font-size: 0.78rem; color: var(--quartz-dim); }
+        .footer-coords {
+            text-align: center; font-family: var(--font-mono); font-size: 0.68rem;
+            color: var(--quartz-dim); letter-spacing: 0.08em; margin-top: 20px;
+        }
+        .trust-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--verdite);
+            letter-spacing: 0.04em;
+        }
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000;
+            background: var(--bedrock); border-top: 1px solid var(--hairline);
+            padding: 16px var(--edge); display: flex; align-items: center;
+            justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+        .cookie-banner.hidden { display: none; }
+        .cookie-text { font-size: 0.8rem; color: var(--quartz-dim); margin: 0; max-width: 600px; }
+        .cookie-text a { color: var(--ochre); }
+        .cookie-actions { display: flex; gap: 10px; }
+        .btn-cookie-accept {
+            background: var(--ochre); color: var(--ink); border: none;
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 600;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        .btn-cookie-reject {
+            background: transparent; color: var(--quartz-dim); border: 1px solid var(--hairline);
+            padding: 9px 20px; font-family: var(--font-body); font-weight: 500;
+            font-size: 0.84rem; border-radius: 6px; cursor: pointer;
+        }
+        @media (max-width: 880px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .nav-shell.open .nav-links {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: var(--ink);
+                padding: 18px var(--edge) 24px; border-bottom: 1px solid var(--hairline); gap: 16px;
+            }
+            .author-bio-inner { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="nav-shell" id="navShell">
+        <nav class="primary">
+            <a href="index.html" class="brand">
+                <img src="diomine logo.png" alt="Diomine Digital Systems logo">
+                <span class="brand-name">
+                    <span class="brand-main">Diomine</span>
+                    <span class="brand-sub">Digital&nbsp;Systems</span>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="lang-en">Company</a><a href="index.html#about" class="lang-fr">Société</a></li>
+                <li><a href="blog.html" class="lang-en" style="color:var(--ochre)">Blog</a><a href="blog.html" class="lang-fr" style="color:var(--ochre)">Blog</a></li>
+                <li><a href="index.html#training" class="lang-en" style="color:var(--verdite)">Training</a><a href="index.html#training" class="lang-fr" style="color:var(--verdite)">Formation</a></li>
+                <li><a href="index.html#downloads" class="lang-en">Solutions</a><a href="index.html#downloads" class="lang-fr">Solutions</a></li>
+                <li><a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a></li>
+                <li><a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" onclick="toggleLang()">EN / FR</button>
+                <a href="index.html#downloads" class="btn btn-primary lang-en">Download</a>
+                <a href="index.html#downloads" class="btn btn-primary lang-fr">Télécharger</a>
+                <button class="nav-burger" id="burgerBtn">☰</button>
+            </div>
+        </nav>
+    </div>
+    <article>
+        <div class="article-hero">
+            <div class="article-category">
+                <span class="lang-en">GEOSTATISTICS</span>
+                <span class="lang-fr">GÉOSTATISTIQUE</span>
+            </div>
+            <h1>
+                <span class="lang-en">Kriging in Resource Estimation — Principle, Types and Role</span>
+                <span class="lang-fr">Le krigeage en estimation de ressources — Principe, types et rôle</span>
+            </h1>
+            <div class="article-meta">
+                <span>Newton Ibrahim Diomandé</span>
+                <span>2026-12-28</span>
+                <span class="lang-en">16 min read</span>
+                <span class="lang-fr">16 min de lecture</span>
+            </div>
+        </div>
+        <div class="article-body">
+            <img src="https://raw.githubusercontent.com/diominedigitalsystems-ship-it/Diomine-web-site/main/kriging.png" alt="Kriging in Resource Estimation — Principle, Types and Role" style="width:100%;border-radius:10px;margin-bottom:32px;" loading="lazy">
+            <div class="lang-en">
+
+<h2>Introduction</h2>
+<p>In resource estimation, the method used to assign grades to blocks can make or break the credibility of a mineral resource statement. Among all available estimation techniques, <strong>Kriging</strong> stands as the gold standard — a mathematically rigorous method that provides not only an estimated value but also a measure of confidence in that estimate.</p>
+<p>Developed by French mathematician Georges Matheron in the 1960s and named after South African mining engineer Danie Krige, Kriging is a family of geostatistical interpolation techniques that use spatial correlation — captured in the variogram — to compute optimal weights for each sample contributing to a block estimate.</p>
+
+<h2>1. The Fundamental Principle</h2>
+<p>Kriging is based on the theory of <strong>regionalized variables</strong> — the idea that geological attributes like grade are neither purely random nor purely deterministic, but exhibit spatial structure. Nearby samples tend to be more similar than distant ones, and this spatial continuity can be modelled mathematically.</p>
+<p>The core principle of Kriging is to find the set of weights λᵢ that:</p>
+<ul>
+<li><strong>Minimizes the estimation variance</strong> — the expected squared difference between the estimated and true value</li>
+<li><strong>Ensures unbiasedness</strong> — the expected value of the estimate equals the expected true value</li>
+</ul>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="320" fill="#1a1510" rx="6"/>
+  <!-- Block to estimate -->
+  <rect x="250" y="110" width="100" height="80" fill="none" stroke="#d9802c" stroke-width="2.5" stroke-dasharray="8 4" rx="4"/>
+  <text x="300" y="155" text-anchor="middle" fill="#d9802c" font-size="13" font-family="IBM Plex Sans">Z* = ?</text>
+  <!-- Sample points with weights -->
+  <circle cx="150" cy="80" r="10" fill="#4f9468"/>
+  <text x="150" y="84" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S1</text>
+  <text x="150" y="62" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₁=0.35</text>
+  <line x1="160" y1="85" x2="250" y2="130" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="420" cy="70" r="10" fill="#4f9468"/>
+  <text x="420" y="74" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S2</text>
+  <text x="420" y="52" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₂=0.25</text>
+  <line x1="410" y1="78" x2="350" y2="125" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="480" cy="200" r="10" fill="#4f9468"/>
+  <text x="480" y="204" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S3</text>
+  <text x="480" y="222" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₃=0.15</text>
+  <line x1="470" y1="195" x2="350" y2="165" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="120" cy="230" r="10" fill="#4f9468"/>
+  <text x="120" y="234" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S4</text>
+  <text x="120" y="252" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₄=0.25</text>
+  <line x1="130" y1="225" x2="250" y2="175" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Formula -->
+  <text x="300" y="290" text-anchor="middle" fill="#f3ecdf" font-size="14" font-family="IBM Plex Mono">Z* = Σ λᵢ · Z(xᵢ)   where Σλᵢ = 1</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Kriging assigns optimal weights λᵢ to surrounding samples to estimate the unknown block grade Z*.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Le krigeage attribue des poids optimaux λᵢ aux échantillons environnants pour estimer la teneur inconnue Z* du bloc.</span></div>
+
+<p>Unlike simpler methods such as inverse distance weighting, Kriging weights depend on <strong>three factors simultaneously</strong>:</p>
+<ul>
+<li>The distance between each sample and the block being estimated</li>
+<li>The spatial continuity model (variogram) — how grade correlation decays with distance and direction</li>
+<li>The mutual distances between samples — accounting for data clustering and redundancy</li>
+</ul>
+
+<div class="tip-box">
+<strong>Key insight:</strong> Two samples at the same distance from a block will receive different Kriging weights if one is clustered with other samples (redundant information) while the other is isolated (unique information). This automatic declustering is what makes Kriging superior to distance-based methods.
+</div>
+
+<h2>2. How Kriging Works — The Kriging System</h2>
+<p>Kriging solves a system of linear equations known as the <strong>Kriging system</strong>. For Ordinary Kriging (the most common variant), this system can be expressed as:</p>
+<ul>
+<li>For each sample i: Σⱼ λⱼ · γ(xᵢ, xⱼ) + μ = γ(xᵢ, x₀) — where γ is the semi-variogram value, x₀ is the block centroid, and μ is the Lagrange multiplier</li>
+<li>Unbiasedness constraint: Σᵢ λᵢ = 1</li>
+</ul>
+<p>The solution yields the <strong>optimal weights</strong> and the <strong>Kriging variance</strong> σ²ₖ, which measures the uncertainty of the estimate at each location. This dual output — estimate plus uncertainty — is a unique advantage of Kriging over all other interpolation methods.</p>
+
+<h3>The Variogram: Kriging's Engine</h3>
+<p>The variogram is the mathematical function that quantifies spatial continuity. It captures:</p>
+<ul>
+<li><strong>Nugget (C₀):</strong> Short-range variability or measurement error</li>
+<li><strong>Sill (C₀ + C₁):</strong> Total variance — where correlation effectively ends</li>
+<li><strong>Range (a):</strong> The distance beyond which samples are no longer correlated</li>
+<li><strong>Anisotropy:</strong> Directional differences in spatial continuity (critical in tabular deposits)</li>
+</ul>
+
+<div class="warning-box">
+<strong>Common pitfall:</strong> Running Kriging with a poorly fitted variogram is worse than using inverse distance. The variogram must be computed from declustered composites, modelled with a licit mathematical function (spherical, exponential, Gaussian), and validated through cross-validation before being used in estimation.
+</div>
+
+<h2>3. Types of Kriging</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="350" fill="#1a1510" rx="6"/>
+  <!-- OK box -->
+  <rect x="20" y="20" width="170" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="105" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Ordinary Kriging</text>
+  <text x="105" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ unknown, constant</text>
+  <text x="105" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Σλᵢ = 1</text>
+  <rect x="45" y="100" width="120" height="22" fill="#4f9468" rx="4" opacity="0.9"/>
+  <text x="105" y="115" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="600" font-family="IBM Plex Sans">Most common</text>
+
+  <!-- SK box -->
+  <rect x="210" y="20" width="170" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="295" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Simple Kriging</text>
+  <text x="295" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ known &amp; fixed</text>
+  <text x="295" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Σλᵢ ≤ 1</text>
+  <rect x="235" y="100" width="120" height="22" fill="#c9a227" rx="4" opacity="0.8"/>
+  <text x="295" y="115" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="600" font-family="IBM Plex Sans">Less smoothing</text>
+
+  <!-- UK box -->
+  <rect x="400" y="20" width="180" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="490" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Universal Kriging</text>
+  <text x="490" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ = trend f(x,y,z)</text>
+  <text x="490" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Drift + residual</text>
+  <rect x="425" y="100" width="130" height="22" fill="#8c5420" rx="4" opacity="0.9"/>
+  <text x="490" y="115" text-anchor="middle" fill="#f3ecdf" font-size="10" font-weight="600" font-family="IBM Plex Sans">For trend data</text>
+
+  <!-- IK box -->
+  <rect x="20" y="180" width="270" height="145" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="155" y="205" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Indicator Kriging</text>
+  <text x="155" y="225" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">Binary: I(x) = 1 if Z(x) ≥ zc, else 0</text>
+  <text x="155" y="250" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">P(Z ≥ cutoff)</text>
+  <rect x="50" y="270" width="210" height="22" fill="rgba(79,148,104,0.3)" stroke="#4f9468" rx="4"/>
+  <text x="155" y="285" text-anchor="middle" fill="#4f9468" font-size="10" font-weight="600" font-family="IBM Plex Sans">Probabilistic — multiple cutoffs</text>
+
+  <!-- MIK box -->
+  <rect x="310" y="180" width="270" height="145" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="445" y="205" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Multiple Indicator Kriging</text>
+  <text x="445" y="225" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">IK at multiple thresholds</text>
+  <text x="445" y="250" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Full CDF recovery</text>
+  <rect x="345" y="270" width="200" height="22" fill="rgba(217,128,44,0.15)" stroke="#d9802c" rx="4"/>
+  <text x="445" y="285" text-anchor="middle" fill="#d9802c" font-size="10" font-weight="600" font-family="IBM Plex Sans">Best for highly skewed data</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — The five main types of Kriging and their distinguishing characteristics.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Les cinq principaux types de krigeage et leurs caractéristiques distinctives.</span></div>
+
+<h3>3.1 Ordinary Kriging (OK)</h3>
+<p>The most widely used variant in the mining industry. Ordinary Kriging assumes that the local mean is unknown but constant within the search neighbourhood. The unbiasedness constraint (Σλᵢ = 1) ensures that the estimate is not biased by an unknown mean.</p>
+<p><strong>When to use:</strong> Most resource estimation scenarios — gold, copper, iron ore deposits where grade shows spatial continuity without a strong regional trend.</p>
+
+<h3>3.2 Simple Kriging (SK)</h3>
+<p>Simple Kriging assumes the global mean μ is <strong>known and fixed</strong>. Because the mean is specified, the weights do not need to sum to 1 — they can sum to any value, with the remainder attributed to the known mean: Z* = Σλᵢ·Z(xᵢ) + (1 - Σλᵢ)·μ.</p>
+<p><strong>Key advantage:</strong> SK produces less smoothing than OK because it anchors to the known mean in areas with sparse data. This is why SK is often used to generate conditional simulations.</p>
+<p><strong>When to use:</strong> When the population mean is well established (large dataset, stationary domain) and you want less smoothing in peripheral areas.</p>
+
+<h3>3.3 Universal Kriging (UK)</h3>
+<p>When grade shows a systematic trend — a drift in a particular direction — Ordinary Kriging's assumption of a locally constant mean breaks down. Universal Kriging models the mean as a polynomial function of the coordinates: μ(x) = a₀ + a₁x + a₂y + a₃z + ...</p>
+<p><strong>When to use:</strong> Deposits with a known and persistent grade trend that cannot be removed by domaining. Example: disseminated copper deposits where grade decreases systematically with depth.</p>
+
+<h3>3.4 Indicator Kriging (IK)</h3>
+<p>Instead of estimating grade directly, Indicator Kriging estimates the <strong>probability that the grade exceeds a cut-off</strong>. The data is first transformed into binary indicators: I(x) = 1 if Z(x) ≥ zc, else 0. Kriging these indicators produces probability maps at each cut-off threshold.</p>
+<p><strong>When to use:</strong> Highly skewed grade distributions, nugget-dominant deposits, or when you need to quantify the probability of a block exceeding a specific economic cut-off. Commonly used for gold deposits with erratic high grades.</p>
+
+<h3>3.5 Multiple Indicator Kriging (MIK)</h3>
+<p>An extension of IK that estimates indicator functions at <strong>multiple cut-off thresholds simultaneously</strong>, recovering the full conditional cumulative distribution function (CCDF) of grade within each block. The block grade is then derived by integrating this distribution.</p>
+<p><strong>When to use:</strong> Extreme grade distributions (CV > 2), deposits where traditional Kriging smoothing would significantly bias the grade-tonnage relationship. MIK is favoured by several major mining companies for gold resource estimation.</p>
+
+<h2>4. Kriging Variance and Classification</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="280" fill="#1a1510" rx="6"/>
+  <!-- Axes -->
+  <line x1="60" y1="230" x2="560" y2="230" stroke="#3a2c1c" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="230" stroke="#3a2c1c" stroke-width="1.5"/>
+  <text x="310" y="265" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans">Distance along profile</text>
+  <text x="20" y="130" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans" transform="rotate(-90,20,130)">Kriging variance σ²ₖ</text>
+  <!-- Sample positions -->
+  <circle cx="120" cy="230" r="5" fill="#4f9468"/>
+  <circle cx="260" cy="230" r="5" fill="#4f9468"/>
+  <circle cx="450" cy="230" r="5" fill="#4f9468"/>
+  <text x="120" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S1</text>
+  <text x="260" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S2</text>
+  <text x="450" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S3</text>
+  <!-- Variance curve — rises between samples -->
+  <path d="M80,210 Q120,180 120,210 Q140,80 190,70 Q230,70 260,210 Q290,70 355,55 Q420,55 450,210 Q470,100 530,80" fill="none" stroke="#d9802c" stroke-width="2.5"/>
+  <!-- Annotations -->
+  <line x1="190" y1="70" x2="190" y2="230" stroke="#c9a227" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="190" y="58" text-anchor="middle" fill="#c9a227" font-size="10" font-family="IBM Plex Mono">σ²max</text>
+  <text x="120" y="200" text-anchor="middle" fill="#4f9468" font-size="10" font-family="IBM Plex Mono">σ²≈0</text>
+  <!-- Legend -->
+  <line x1="380" y1="30" x2="410" y2="30" stroke="#d9802c" stroke-width="2.5"/>
+  <text x="415" y="34" fill="#c2b8a4" font-size="10" font-family="IBM Plex Sans">Kriging variance</text>
+  <circle cx="395" cy="50" r="4" fill="#4f9468"/>
+  <text x="415" y="54" fill="#c2b8a4" font-size="10" font-family="IBM Plex Sans">Sample locations</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Kriging variance rises between samples and drops at sample locations — a direct measure of estimation confidence.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — La variance de krigeage augmente entre les échantillons et diminue aux emplacements d'échantillons — mesure directe de la confiance de l'estimation.</span></div>
+
+<p>The Kriging variance σ²ₖ is a byproduct of the Kriging system. It depends solely on the <strong>data configuration and the variogram model</strong>, not on the actual grade values. This means:</p>
+<ul>
+<li>Kriging variance is higher in areas with sparse data and between widely spaced samples</li>
+<li>It drops to near zero at sample locations</li>
+<li>It is used (sometimes controversially) for <strong>resource classification</strong> — separating Measured, Indicated and Inferred resources based on estimation confidence</li>
+</ul>
+
+<div class="warning-box">
+<strong>Important limitation:</strong> Kriging variance is NOT a measure of local estimation error. It assumes the variogram model is correct and does not account for data quality issues, domain boundary uncertainty, or model misspecification. Many Competent Persons use it alongside other criteria (number of samples, slope of regression, search pass) for classification.
+</div>
+
+<h2>5. The Role of Kriging in Resource Estimation</h2>
+<p>Kriging plays several critical roles in the resource estimation workflow:</p>
+<ul>
+<li><strong>Block model population:</strong> The primary method for assigning estimated grades to blocks in the block model</li>
+<li><strong>Resource classification:</strong> Kriging variance and related metrics (slope of regression, kriging efficiency) support the classification of resources</li>
+<li><strong>Conditional simulation:</strong> Simple Kriging is the foundation of sequential Gaussian simulation (SGS), which generates multiple equally probable realisations for risk assessment</li>
+<li><strong>Grade-tonnage analysis:</strong> Kriged models feed into grade-tonnage curves for economic evaluation</li>
+<li><strong>Mine planning:</strong> Kriged estimates drive short-term and long-term mine plans, ore-waste discrimination, and stockpile management</li>
+</ul>
+
+<h2>6. Practical Tips from the Field</h2>
+<ul>
+<li><strong>Always validate your variogram</strong> with cross-validation (leave-one-out) before running the final estimate</li>
+<li><strong>Use an appropriate search neighbourhood</strong> — too large induces smoothing, too small creates artefacts. As a rule of thumb, the search radius should be 1.5 to 2 times the variogram range</li>
+<li><strong>Compare OK with ID² and NN</strong> in a swath plot to ensure your Kriging model is not over-smoothing</li>
+<li><strong>Domain first, estimate second</strong> — running Kriging across geological domain boundaries produces meaningless results</li>
+<li><strong>Check the negative weights</strong> — excessive negative Kriging weights indicate screen-effect problems or an ill-conditioned search strategy</li>
+</ul>
+
+<div class="tip-box">
+<strong>Diomine 27 Pro</strong> will include full Kriging estimation capabilities — Ordinary Kriging, block model creation, and estimation report generation — bringing professional-grade geostatistical tools to exploration geologists.
+</div>
+
+<h2>Conclusion</h2>
+<p>Kriging is not simply an interpolation method — it is an estimation framework that integrates spatial correlation, data redundancy, and uncertainty quantification into a mathematically optimal solution. When properly applied, with a sound variogram model and appropriate geological domaining, Kriging remains the most reliable method for mineral resource estimation.</p>
+<p>However, Kriging is only as good as its inputs. A well-fitted variogram on clean, properly composited data within geologically meaningful domains is the foundation. Without it, even the most sophisticated Kriging variant will produce misleading results.</p>
+
+            </div>
+            <div class="lang-fr">
+
+<h2>Introduction</h2>
+<p>En estimation de ressources, la méthode utilisée pour attribuer les teneurs aux blocs peut faire ou défaire la crédibilité d'un rapport de ressources minérales. Parmi toutes les techniques d'estimation disponibles, le <strong>krigeage</strong> est la référence — une méthode mathématiquement rigoureuse qui fournit non seulement une valeur estimée mais aussi une mesure de confiance dans cette estimation.</p>
+<p>Développé par le mathématicien français Georges Matheron dans les années 1960 et nommé d'après l'ingénieur minier sud-africain Danie Krige, le krigeage est une famille de techniques d'interpolation géostatistique qui utilisent la corrélation spatiale — capturée dans le variogramme — pour calculer les poids optimaux de chaque échantillon contribuant à l'estimation d'un bloc.</p>
+
+<h2>1. Le principe fondamental</h2>
+<p>Le krigeage est basé sur la théorie des <strong>variables régionalisées</strong> — l'idée que les attributs géologiques comme la teneur ne sont ni purement aléatoires ni purement déterministes, mais présentent une structure spatiale. Les échantillons proches tendent à être plus similaires que les échantillons éloignés, et cette continuité spatiale peut être modélisée mathématiquement.</p>
+<p>Le principe fondamental du krigeage est de trouver l'ensemble de poids λᵢ qui :</p>
+<ul>
+<li><strong>Minimise la variance d'estimation</strong> — la différence quadratique attendue entre la valeur estimée et la valeur vraie</li>
+<li><strong>Assure le non-biais</strong> — l'espérance de l'estimation est égale à l'espérance de la vraie valeur</li>
+</ul>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="320" fill="#1a1510" rx="6"/>
+  <!-- Block to estimate -->
+  <rect x="250" y="110" width="100" height="80" fill="none" stroke="#d9802c" stroke-width="2.5" stroke-dasharray="8 4" rx="4"/>
+  <text x="300" y="155" text-anchor="middle" fill="#d9802c" font-size="13" font-family="IBM Plex Sans">Z* = ?</text>
+  <!-- Sample points with weights -->
+  <circle cx="150" cy="80" r="10" fill="#4f9468"/>
+  <text x="150" y="84" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S1</text>
+  <text x="150" y="62" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₁=0.35</text>
+  <line x1="160" y1="85" x2="250" y2="130" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="420" cy="70" r="10" fill="#4f9468"/>
+  <text x="420" y="74" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S2</text>
+  <text x="420" y="52" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₂=0.25</text>
+  <line x1="410" y1="78" x2="350" y2="125" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="480" cy="200" r="10" fill="#4f9468"/>
+  <text x="480" y="204" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S3</text>
+  <text x="480" y="222" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₃=0.15</text>
+  <line x1="470" y1="195" x2="350" y2="165" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <circle cx="120" cy="230" r="10" fill="#4f9468"/>
+  <text x="120" y="234" text-anchor="middle" fill="#1a1510" font-size="9" font-weight="600" font-family="IBM Plex Mono">S4</text>
+  <text x="120" y="252" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">λ₄=0.25</text>
+  <line x1="130" y1="225" x2="250" y2="175" stroke="#4f9468" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Formula -->
+  <text x="300" y="290" text-anchor="middle" fill="#f3ecdf" font-size="14" font-family="IBM Plex Mono">Z* = Σ λᵢ · Z(xᵢ)   where Σλᵢ = 1</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Kriging assigns optimal weights λᵢ to surrounding samples to estimate the unknown block grade Z*.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 1 — Le krigeage attribue des poids optimaux λᵢ aux échantillons environnants pour estimer la teneur inconnue Z* du bloc.</span></div>
+
+<p>Contrairement aux méthodes plus simples comme l'inverse de la distance, les poids de krigeage dépendent de <strong>trois facteurs simultanément</strong> :</p>
+<ul>
+<li>La distance entre chaque échantillon et le bloc à estimer</li>
+<li>Le modèle de continuité spatiale (variogramme) — comment la corrélation de la teneur décroît avec la distance et la direction</li>
+<li>Les distances mutuelles entre échantillons — prenant en compte le regroupement des données et la redondance</li>
+</ul>
+
+<div class="tip-box">
+<strong>Point clé :</strong> Deux échantillons à la même distance d'un bloc recevront des poids de krigeage différents si l'un est regroupé avec d'autres échantillons (information redondante) tandis que l'autre est isolé (information unique). Ce déregroupement automatique est ce qui rend le krigeage supérieur aux méthodes basées sur la distance.
+</div>
+
+<h2>2. Comment fonctionne le krigeage — Le système de krigeage</h2>
+<p>Le krigeage résout un système d'équations linéaires connu sous le nom de <strong>système de krigeage</strong>. Pour le krigeage ordinaire (la variante la plus courante), ce système peut s'exprimer ainsi :</p>
+<ul>
+<li>Pour chaque échantillon i : Σⱼ λⱼ · γ(xᵢ, xⱼ) + μ = γ(xᵢ, x₀) — où γ est la valeur du semi-variogramme, x₀ est le centroïde du bloc, et μ est le multiplicateur de Lagrange</li>
+<li>Contrainte de non-biais : Σᵢ λᵢ = 1</li>
+</ul>
+<p>La solution donne les <strong>poids optimaux</strong> et la <strong>variance de krigeage</strong> σ²ₖ, qui mesure l'incertitude de l'estimation à chaque emplacement. Ce double résultat — estimation plus incertitude — est un avantage unique du krigeage par rapport à toutes les autres méthodes d'interpolation.</p>
+
+<h3>Le variogramme : le moteur du krigeage</h3>
+<p>Le variogramme est la fonction mathématique qui quantifie la continuité spatiale. Il capture :</p>
+<ul>
+<li><strong>Effet de pépite (C₀) :</strong> Variabilité à courte portée ou erreur de mesure</li>
+<li><strong>Palier (C₀ + C₁) :</strong> Variance totale — là où la corrélation prend fin</li>
+<li><strong>Portée (a) :</strong> La distance au-delà de laquelle les échantillons ne sont plus corrélés</li>
+<li><strong>Anisotropie :</strong> Différences directionnelles de continuité spatiale (critique dans les gisements tabulaires)</li>
+</ul>
+
+<div class="warning-box">
+<strong>Erreur fréquente :</strong> Exécuter un krigeage avec un variogramme mal ajusté est pire qu'utiliser l'inverse de la distance. Le variogramme doit être calculé à partir de composites déregroupés, modélisé avec une fonction mathématique licite (sphérique, exponentielle, gaussienne) et validé par validation croisée avant d'être utilisé en estimation.
+</div>
+
+<h2>3. Les types de krigeage</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="350" fill="#1a1510" rx="6"/>
+  <!-- OK box -->
+  <rect x="20" y="20" width="170" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="105" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Ordinary Kriging</text>
+  <text x="105" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ unknown, constant</text>
+  <text x="105" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Σλᵢ = 1</text>
+  <rect x="45" y="100" width="120" height="22" fill="#4f9468" rx="4" opacity="0.9"/>
+  <text x="105" y="115" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="600" font-family="IBM Plex Sans">Most common</text>
+
+  <!-- SK box -->
+  <rect x="210" y="20" width="170" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="295" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Simple Kriging</text>
+  <text x="295" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ known &amp; fixed</text>
+  <text x="295" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Σλᵢ ≤ 1</text>
+  <rect x="235" y="100" width="120" height="22" fill="#c9a227" rx="4" opacity="0.8"/>
+  <text x="295" y="115" text-anchor="middle" fill="#1a1510" font-size="10" font-weight="600" font-family="IBM Plex Sans">Less smoothing</text>
+
+  <!-- UK box -->
+  <rect x="400" y="20" width="180" height="135" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="490" y="45" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Universal Kriging</text>
+  <text x="490" y="65" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">μ = trend f(x,y,z)</text>
+  <text x="490" y="85" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Drift + residual</text>
+  <rect x="425" y="100" width="130" height="22" fill="#8c5420" rx="4" opacity="0.9"/>
+  <text x="490" y="115" text-anchor="middle" fill="#f3ecdf" font-size="10" font-weight="600" font-family="IBM Plex Sans">For trend data</text>
+
+  <!-- IK box -->
+  <rect x="20" y="180" width="270" height="145" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="155" y="205" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Indicator Kriging</text>
+  <text x="155" y="225" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">Binary: I(x) = 1 if Z(x) ≥ zc, else 0</text>
+  <text x="155" y="250" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">P(Z ≥ cutoff)</text>
+  <rect x="50" y="270" width="210" height="22" fill="rgba(79,148,104,0.3)" stroke="#4f9468" rx="4"/>
+  <text x="155" y="285" text-anchor="middle" fill="#4f9468" font-size="10" font-weight="600" font-family="IBM Plex Sans">Probabilistic — multiple cutoffs</text>
+
+  <!-- MIK box -->
+  <rect x="310" y="180" width="270" height="145" fill="#211710" stroke="#3a2c1c" rx="6"/>
+  <text x="445" y="205" text-anchor="middle" fill="#d9802c" font-size="12" font-weight="600" font-family="IBM Plex Sans">Multiple Indicator Kriging</text>
+  <text x="445" y="225" text-anchor="middle" fill="#c2b8a4" font-size="10" font-family="IBM Plex Mono">IK at multiple thresholds</text>
+  <text x="445" y="250" text-anchor="middle" fill="#c9a227" font-size="11" font-family="IBM Plex Mono">Full CDF recovery</text>
+  <rect x="345" y="270" width="200" height="22" fill="rgba(217,128,44,0.15)" stroke="#d9802c" rx="4"/>
+  <text x="445" y="285" text-anchor="middle" fill="#d9802c" font-size="10" font-weight="600" font-family="IBM Plex Sans">Best for highly skewed data</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — The five main types of Kriging and their distinguishing characteristics.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 2 — Les cinq principaux types de krigeage et leurs caractéristiques distinctives.</span></div>
+
+<h3>3.1 Krigeage ordinaire (OK)</h3>
+<p>La variante la plus utilisée dans l'industrie minière. Le krigeage ordinaire suppose que la moyenne locale est inconnue mais constante dans le voisinage de recherche. La contrainte de non-biais (Σλᵢ = 1) garantit que l'estimation n'est pas biaisée par une moyenne inconnue.</p>
+<p><strong>Quand l'utiliser :</strong> La plupart des scénarios d'estimation de ressources — gisements d'or, de cuivre, de minerai de fer où la teneur montre une continuité spatiale sans tendance régionale forte.</p>
+
+<h3>3.2 Krigeage simple (SK)</h3>
+<p>Le krigeage simple suppose que la moyenne globale μ est <strong>connue et fixe</strong>. Puisque la moyenne est spécifiée, les poids n'ont pas besoin de sommer à 1 — le reste est attribué à la moyenne connue : Z* = Σλᵢ·Z(xᵢ) + (1 - Σλᵢ)·μ.</p>
+<p><strong>Avantage clé :</strong> Le SK produit moins de lissage que l'OK car il s'ancre à la moyenne connue dans les zones à données éparses. C'est pourquoi le SK est souvent utilisé pour générer des simulations conditionnelles.</p>
+<p><strong>Quand l'utiliser :</strong> Lorsque la moyenne de la population est bien établie (grand jeu de données, domaine stationnaire) et que vous voulez moins de lissage dans les zones périphériques.</p>
+
+<h3>3.3 Krigeage universel (UK)</h3>
+<p>Lorsque la teneur montre une tendance systématique — une dérive dans une direction particulière — l'hypothèse de moyenne localement constante du krigeage ordinaire ne tient plus. Le krigeage universel modélise la moyenne comme une fonction polynomiale des coordonnées : μ(x) = a₀ + a₁x + a₂y + a₃z + ...</p>
+<p><strong>Quand l'utiliser :</strong> Gisements avec une tendance de teneur connue et persistante qui ne peut pas être éliminée par la définition de domaines. Exemple : gisements de cuivre disséminés où la teneur diminue systématiquement avec la profondeur.</p>
+
+<h3>3.4 Krigeage d'indicatrices (IK)</h3>
+<p>Au lieu d'estimer la teneur directement, le krigeage d'indicatrices estime la <strong>probabilité que la teneur dépasse une teneur de coupure</strong>. Les données sont d'abord transformées en indicateurs binaires : I(x) = 1 si Z(x) ≥ zc, sinon 0. Le krigeage de ces indicateurs produit des cartes de probabilité à chaque seuil de coupure.</p>
+<p><strong>Quand l'utiliser :</strong> Distributions de teneur très asymétriques, gisements à effet pépitique dominant, ou lorsque vous devez quantifier la probabilité qu'un bloc dépasse une teneur de coupure économique. Couramment utilisé pour les gisements d'or à teneurs erratiques.</p>
+
+<h3>3.5 Krigeage d'indicatrices multiples (MIK)</h3>
+<p>Une extension de l'IK qui estime les fonctions d'indicatrices à <strong>plusieurs seuils de coupure simultanément</strong>, récupérant la fonction de distribution cumulative conditionnelle (CCDF) complète de la teneur dans chaque bloc. La teneur du bloc est ensuite dérivée par intégration de cette distribution.</p>
+<p><strong>Quand l'utiliser :</strong> Distributions de teneur extrêmes (CV > 2), gisements où le lissage du krigeage traditionnel biaiserait significativement la relation teneur-tonnage. Le MIK est privilégié par plusieurs grandes sociétés minières pour l'estimation de ressources aurifères.</p>
+
+<h2>4. Variance de krigeage et classification</h2>
+
+<div style="background:#1a1510;border:1px solid #3a2c1c;border-radius:8px;padding:20px 20px 8px;margin:32px 0;text-align:center;"><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+  <rect width="600" height="280" fill="#1a1510" rx="6"/>
+  <!-- Axes -->
+  <line x1="60" y1="230" x2="560" y2="230" stroke="#3a2c1c" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="230" stroke="#3a2c1c" stroke-width="1.5"/>
+  <text x="310" y="265" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans">Distance along profile</text>
+  <text x="20" y="130" text-anchor="middle" fill="#c2b8a4" font-size="11" font-family="IBM Plex Sans" transform="rotate(-90,20,130)">Kriging variance σ²ₖ</text>
+  <!-- Sample positions -->
+  <circle cx="120" cy="230" r="5" fill="#4f9468"/>
+  <circle cx="260" cy="230" r="5" fill="#4f9468"/>
+  <circle cx="450" cy="230" r="5" fill="#4f9468"/>
+  <text x="120" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S1</text>
+  <text x="260" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S2</text>
+  <text x="450" y="250" text-anchor="middle" fill="#4f9468" font-size="9" font-family="IBM Plex Mono">S3</text>
+  <!-- Variance curve — rises between samples -->
+  <path d="M80,210 Q120,180 120,210 Q140,80 190,70 Q230,70 260,210 Q290,70 355,55 Q420,55 450,210 Q470,100 530,80" fill="none" stroke="#d9802c" stroke-width="2.5"/>
+  <!-- Annotations -->
+  <line x1="190" y1="70" x2="190" y2="230" stroke="#c9a227" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="190" y="58" text-anchor="middle" fill="#c9a227" font-size="10" font-family="IBM Plex Mono">σ²max</text>
+  <text x="120" y="200" text-anchor="middle" fill="#4f9468" font-size="10" font-family="IBM Plex Mono">σ²≈0</text>
+  <!-- Legend -->
+  <line x1="380" y1="30" x2="410" y2="30" stroke="#d9802c" stroke-width="2.5"/>
+  <text x="415" y="34" fill="#c2b8a4" font-size="10" font-family="IBM Plex Sans">Kriging variance</text>
+  <circle cx="395" cy="50" r="4" fill="#4f9468"/>
+  <text x="415" y="54" fill="#c2b8a4" font-size="10" font-family="IBM Plex Sans">Sample locations</text>
+</svg><span class="lang-en" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — Kriging variance rises between samples and drops at sample locations — a direct measure of estimation confidence.</span><span class="lang-fr" style="color:#c2b8a4;font-size:0.85rem;font-style:italic;margin-top:10px;display:block;">Fig. 3 — La variance de krigeage augmente entre les échantillons et diminue aux emplacements d'échantillons — mesure directe de la confiance de l'estimation.</span></div>
+
+<p>La variance de krigeage σ²ₖ est un sous-produit du système de krigeage. Elle dépend uniquement de la <strong>configuration des données et du modèle de variogramme</strong>, pas des valeurs réelles de teneur. Cela signifie :</p>
+<ul>
+<li>La variance de krigeage est plus élevée dans les zones à données éparses et entre des échantillons très espacés</li>
+<li>Elle tombe proche de zéro aux emplacements d'échantillons</li>
+<li>Elle est utilisée (parfois de manière controversée) pour la <strong>classification des ressources</strong> — séparant les ressources mesurées, indiquées et présumées en fonction de la confiance de l'estimation</li>
+</ul>
+
+<div class="warning-box">
+<strong>Limitation importante :</strong> La variance de krigeage N'EST PAS une mesure de l'erreur d'estimation locale. Elle suppose que le modèle de variogramme est correct et ne prend pas en compte les problèmes de qualité des données, l'incertitude des limites de domaines ou les erreurs de spécification du modèle. De nombreuses personnes compétentes l'utilisent conjointement avec d'autres critères (nombre d'échantillons, pente de régression, passe de recherche) pour la classification.
+</div>
+
+<h2>5. Le rôle du krigeage en estimation de ressources</h2>
+<p>Le krigeage joue plusieurs rôles critiques dans le workflow d'estimation de ressources :</p>
+<ul>
+<li><strong>Remplissage du modèle de blocs :</strong> La méthode principale pour attribuer les teneurs estimées aux blocs du modèle</li>
+<li><strong>Classification des ressources :</strong> La variance de krigeage et les métriques associées (pente de régression, efficacité de krigeage) supportent la classification des ressources</li>
+<li><strong>Simulation conditionnelle :</strong> Le krigeage simple est le fondement de la simulation gaussienne séquentielle (SGS), qui génère de multiples réalisations équiprobables pour l'évaluation des risques</li>
+<li><strong>Analyse teneur-tonnage :</strong> Les modèles krigés alimentent les courbes teneur-tonnage pour l'évaluation économique</li>
+<li><strong>Planification minière :</strong> Les estimations krigées pilotent les plans miniers à court et long terme, la discrimination minerai-stérile et la gestion des stocks</li>
+</ul>
+
+<h2>6. Conseils pratiques du terrain</h2>
+<ul>
+<li><strong>Validez toujours votre variogramme</strong> par validation croisée (leave-one-out) avant l'estimation finale</li>
+<li><strong>Utilisez un voisinage de recherche approprié</strong> — trop grand induit du lissage, trop petit crée des artefacts. En règle générale, le rayon de recherche doit être de 1,5 à 2 fois la portée du variogramme</li>
+<li><strong>Comparez l'OK avec l'ID² et le NN</strong> dans un swath plot pour vous assurer que votre modèle de krigeage ne sur-lisse pas</li>
+<li><strong>Domaines d'abord, estimation ensuite</strong> — exécuter un krigeage à travers les limites de domaines géologiques produit des résultats aberrants</li>
+<li><strong>Vérifiez les poids négatifs</strong> — des poids de krigeage négatifs excessifs indiquent des problèmes d'effet d'écran ou une stratégie de recherche mal conditionnée</li>
+</ul>
+
+<div class="tip-box">
+<strong>Diomine 27 Pro</strong> inclura des capacités complètes d'estimation par krigeage — krigeage ordinaire, création de modèles de blocs et génération de rapports d'estimation — apportant des outils géostatistiques de niveau professionnel aux géologues d'exploration.
+</div>
+
+<h2>Conclusion</h2>
+<p>Le krigeage n'est pas simplement une méthode d'interpolation — c'est un cadre d'estimation qui intègre la corrélation spatiale, la redondance des données et la quantification de l'incertitude dans une solution mathématiquement optimale. Lorsqu'il est correctement appliqué, avec un modèle de variogramme solide et un domaining géologique approprié, le krigeage reste la méthode la plus fiable pour l'estimation de ressources minérales.</p>
+<p>Cependant, le krigeage n'est aussi bon que ses entrées. Un variogramme bien ajusté sur des données propres, correctement compositées dans des domaines géologiquement significatifs est le fondement. Sans cela, même la variante de krigeage la plus sophistiquée produira des résultats trompeurs.</p>
+
+            </div>
+        </div>
+    </article>
+    <div class="author-bio">
+        <div class="author-bio-inner">
+            <div>
+                <h4>Newton Ibrahim Diomandé</h4>
+                <p class="lang-en">Mining geologist with over a decade of field experience across West Africa (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Founder of Diomine Digital Systems and creator of Diomine 27, a free geological data management platform. MSc from Université Félix Houphouët-Boigny, advanced diplomas from IIT Kanpur and IIT Kharagpur.</p>
+                <p class="lang-fr">Géologue minier avec plus d'une décennie d'expérience de terrain en Afrique de l'Ouest (Barrick Gold, Endeavour Mining, Perseus Mining, Resolute Mining). Fondateur de Diomine Digital Systems et créateur de Diomine 27, une plateforme gratuite de gestion des données géologiques. Master de l'Université Félix Houphouët-Boigny, diplômes avancés de l'IIT Kanpur et l'IIT Kharagpur.</p>
+            </div>
+        </div>
+    </div>
+    <section class="related-section">
+        <h2><span class="lang-en">Related Articles</span><span class="lang-fr">Articles connexes</span></h2>
+        <div class="related-grid">
+        <a href="inverse-distance-weighting-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">GEOSTATISTICS</span><span class="lang-fr">GÉOSTATISTIQUE</span></div>
+            <h3><span class="lang-en">Inverse Distance Weighting in Resource Estimation — Principle, Types and Role</span><span class="lang-fr">L'inverse de la distance en estimation de ressources — Principe, types et rôle</span></h3>
+            <p><span class="lang-en">Inverse Distance Weighting (IDW) assigns weights based on proximity alone. Learn the mathematics, power exponent selection, and when IDW outperforms or complements geostatistical methods.</span><span class="lang-fr">L'inverse de la distance (IDW) attribue des poids basés uniquement sur la proximité. Découvrez les mathématiques, le choix de l'exposant et quand l'IDW surpasse ou complète les méthodes géostatistiques.</span></p>
+        </a>
+        <a href="nearest-neighbor-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">GEOSTATISTICS</span><span class="lang-fr">GÉOSTATISTIQUE</span></div>
+            <h3><span class="lang-en">Nearest Neighbor in Resource Estimation — Principle, Functioning and Role</span><span class="lang-fr">Le plus proche voisin en estimation de ressources — Principe, fonctionnement et rôle</span></h3>
+            <p><span class="lang-en">The Nearest Neighbor (NN) method assigns each block the value of its closest sample. Understand its role as a benchmark, its variants, and why every resource estimate needs an NN model.</span><span class="lang-fr">La méthode du plus proche voisin (NN) attribue à chaque bloc la valeur de l'échantillon le plus proche. Comprenez son rôle de référence, ses variantes et pourquoi toute estimation a besoin d'un modèle NN.</span></p>
+        </a>
+        <a href="variographic-analysis-resource-estimation.html" class="related-card">
+            <div class="rc-cat"><span class="lang-en">VARIOGRAPHIC ANALYSIS</span><span class="lang-fr">ANALYSE VARIOGRAPHIQUE</span></div>
+            <h3><span class="lang-en">Variographic Analysis in Resource Estimation</span><span class="lang-fr">Analyse variographique en estimation de ressources</span></h3>
+            <p><span class="lang-en">Master semi-variograms, variogram maps, 3D anisotropy, and model fitting.</span><span class="lang-fr">Maîtrisez les semi-variogrammes, les cartes variographiques, l'anisotropie 3D et l'ajustement de modèles.</span></p>
+        </a>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-fr">Accueil</a>
+                <a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-fr">À propos</a>
+                <a href="blog.html" class="lang-en">Blog</a><a href="blog.html" class="lang-fr">Blog</a>
+                <a href="expertise.html" class="lang-en">Expertise</a><a href="expertise.html" class="lang-fr">Expertise</a>
+                <a href="contact.html" class="lang-en">Contact</a><a href="contact.html" class="lang-fr">Contact</a>
+                <a href="privacy.html" class="lang-en">Privacy Policy</a><a href="privacy.html" class="lang-fr">Politique de confidentialité</a>
+                <a href="terms.html" class="lang-en">Terms of Use</a><a href="terms.html" class="lang-fr">Conditions d'utilisation</a>
+            </div>
+            <div>
+                <span class="lang-en">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+                <span class="lang-fr">📧 diominedigitalsystems@gmail.com · Yamoussoukro, Côte d'Ivoire 🇨🇮</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <span class="trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--verdite)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                RCCM : CI-ABJ-03-2026-B13-10758
+            </span>
+        </div>
+        <p class="footer-coords">06°48'N 05°16'W · © 2026 DIOMINE DIGITAL SYSTEMS SARL</p>
+    </footer>
+    <div id="cookieBanner" class="cookie-banner">
+        <p class="cookie-text">
+            <span class="lang-en">This website uses cookies and Google AdSense to serve ads. By continuing, you agree to our <a href="privacy.html">Privacy Policy</a> and the use of cookies for analytics and advertising.</span>
+            <span class="lang-fr">Ce site utilise des cookies et Google AdSense pour diffuser des annonces. En continuant, vous acceptez notre <a href="privacy.html">Politique de confidentialité</a> et l'utilisation de cookies à des fins d'analyse et de publicité.</span>
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-accept" onclick="acceptCookies()">
+                <span class="lang-en">Accept</span><span class="lang-fr">Accepter</span>
+            </button>
+            <button class="btn-cookie-reject" onclick="rejectCookies()">
+                <span class="lang-en">Reject</span><span class="lang-fr">Refuser</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        function toggleLang() {
+            const b = document.body;
+            b.setAttribute('data-lang', b.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const navShell = document.getElementById('navShell');
+            const burger = document.getElementById('burgerBtn');
+            burger.addEventListener('click', () => navShell.classList.toggle('open'));
+        });
+        function acceptCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
+        }
+        function rejectCookies() {
+            document.getElementById('cookieBanner').classList.add('hidden');
+            try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+        }
+        (function() {
+            try {
+                var consent = localStorage.getItem('cookie-consent');
+                if (consent) document.getElementById('cookieBanner').classList.add('hidden');
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>
